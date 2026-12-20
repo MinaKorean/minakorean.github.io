@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mina Korean lesson calendar</title>
+<meta name="claude:search" content="Clickable prototype of a lesson calendar for one-on-one Korean speaking calls. Students see their monthly lessons and click a date to put a lesson on hold, teachers mark attended, no-show or hold, and an admin view lists every student with hold alerts. Includes a sign-up form with a recording consent checkbox. Bright yellow attendance tracker, like a class register."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+--bg:light-dark(#fffdf2,#fffdf2);--sun:light-dark(#ffe46b,#ffe46b);--card:light-dark(#ffffff,#221d0d);
+--ink:light-dark(#1d1a12,#fbf3d2);--mute:light-dark(#5b5442,#c9bf9c);--line:light-dark(#efe2a8,#3a3218);
+--red:#e8443a;--blue:light-dark(#1f4fd1,#8fb0ff);--soft:light-dark(#fff6cc,#fff6cc);
+--ok:light-dark(#1d7a46,#6fd39a);--okbg:light-dark(#dff5e7,#173323);
+--hold:light-dark(#1f4fd1,#9db8ff);--holdbg:light-dark(#e3eaff,#1c2442);
+--no:light-dark(#c0332b,#ff8d86);--nobg:light-dark(#fde3e1,#3a1a18)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Noto Sans KR",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .35em}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em;max-width:68ch}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:is(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{font-size:13px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:62px;padding:8px max(5vw,16px)}
+.logo{font:800 24px "Baloo 2",sans-serif;text-decoration:none;color:inherit;white-space:nowrap}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+.tabs a[aria-current]{background:var(--ink);color:var(--sun)}
+.badge{background:var(--red);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;line-height:20px}
+header.top{background:var(--sun);padding:20px max(5vw,16px) 26px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.wrap{max-width:1240px;margin:0 auto}
+main{padding:24px max(5vw,16px) 60px}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who select{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin:6px 0 16px}
+.stats b{display:block;font:800 30px/1 "Baloo 2",sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:13px;color:var(--mute);text-align:center;font-weight:700}
+.day{min-height:84px;border-radius:12px;background:var(--soft);padding:6px;display:flex;flex-direction:column;gap:4px}
+.day.out{background:transparent;border:1px dashed var(--line)}
+.day.today{box-shadow:inset 0 0 0 2px var(--red)}
+.day .n{font-size:13px;font-weight:700}
+.les{all:unset;cursor:pointer;display:block;border-radius:8px;padding:4px 6px;font-size:13px;line-height:1.25;background:var(--card);border:2px solid var(--ink)}
+.les:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.les i{font-style:normal;display:block;font-weight:700}.les .sh{display:none}
+.les.attended{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.les.noshow{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.les.hold{background:var(--holdbg);border-color:var(--hold);color:var(--hold);border-style:dashed}
+.les.todo{border-color:var(--red)}
+.les.locked{cursor:default}
+@media(max-width:560px){.day{min-height:64px;padding:4px}.les{padding:3px;font-size:11px}.les .t,.les .lg{display:none}.les .sh{display:block;text-align:center;font-size:14px}.cal{gap:3px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;border:2px solid;display:inline-block}
+ul.feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.feed li{padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+ul.feed li.new{box-shadow:inset 4px 0 0 var(--red)}
+ul.feed time{display:block;font-size:12px;color:var(--mute)}
+.rules{margin:0;padding-left:20px;font-size:14px}.rules li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.pill.y{background:var(--okbg);color:var(--ok)}.pill.n{background:var(--nobg);color:var(--no)}
+.stu-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.stu-list button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:4px 14px;cursor:pointer;text-align:left}
+.stu-list button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stu-list small{display:block;font-size:12px;opacity:.8}
+.side{display:grid;gap:24px}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.modal .card{max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.field{display:grid;gap:4px;margin-bottom:12px;font-size:14px;font-weight:500}
+.field input,.field select{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);padding:0 12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0;padding:12px;border-radius:12px;background:var(--soft)}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:90vw}
+.toast.on{display:block}
+.secret{border:2px dashed var(--red);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.err{color:var(--no);font-size:13px;min-height:1em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="https://minakorean.github.io/">Mina Korean</a>
+  <div class="tabs" role="tablist">
+    <a href="#student" id="tab-student">Student</a>
+    <a href="#teacher" id="tab-teacher">Teacher <span class="badge" id="b-teacher" hidden></span></a>
+    <a href="#admin" id="tab-admin">Admin <span class="badge" id="b-admin" hidden></span></a>
+  </div>
+</div></nav>
+
+<header class="top"><div class="wrap">
+  <div>
+    <h1 id="title">My lessons</h1>
+    <p id="sub" style="margin:0"></p>
+  </div>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main><div class="wrap" id="view"></div>
+<p class="small wrap" style="margin-top:28px">Prototype with sample students. Changes stay in this browser only. <button class="btn line" id="reset" style="min-height:36px;font-size:14px;padding:0 12px">Reset sample data</button></p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="card" id="m-body"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='minaHoldDemo.v1';
+const STUDENT_LIMIT=2;   // shown to students
+const TEACHER_LIMIT=3;   // known only to teachers
+const CUTOFF_H=12;
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const KDOW=['일','월','화','수','목','금','토'];
+const ST={scheduled:'Scheduled',attended:'Attended',noshow:'No-show',hold:'Hold'};
+const SH={scheduled:'○',attended:'✓',noshow:'✕',hold:'H'};
+const KST={scheduled:'예정',attended:'출석',noshow:'결석',hold:'홀드'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+// ---- dates (all lesson times are Korea time) ----
+const kstToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const parts=s=>s.split('-').map(Number);
+const addDays=(s,n)=>{const[y,m,d]=parts(s);const t=new Date(Date.UTC(y,m-1,d+n));return t.toISOString().slice(0,10)};
+const dow=s=>{const[y,m,d]=parts(s);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
+const abs=(date,time)=>{const[y,m,d]=parts(date);const[h,mi]=time.split(':').map(Number);return Date.UTC(y,m-1,d,h-9,mi)};
+const fmtD=s=>{const[y,m,d]=parts(s);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})};
+const fmtK=s=>{const[,m,d]=parts(s);return `${m}월 ${d}일 (${KDOW[dow(s)]})`};
+const local=(l,tz)=>new Date(abs(l.date,l.time)).toLocaleString('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+
+// ---- sample data ----
+function seed(){
+  const today=kstToday();
+  let mon=addDays(today,-((dow(today)+6)%7)-14); // Monday two weeks ago
+  const teachers=[{id:'t1',name:'Jiwoo'},{id:'t2',name:'Hana'}];
+  const students=[
+    {id:'s1',name:'Emma Carter',country:'United States',tz:'America/New_York',teacher:'t1',len:30,days:[2,4],time:'08:00',count:8,consent:true,app:'Teams',start:mon},
+    {id:'s2',name:'Liam Walsh',country:'Australia',tz:'Australia/Sydney',teacher:'t1',len:20,days:[1,3,5],time:'19:00',count:12,consent:true,app:'KakaoTalk',start:mon},
+    {id:'s3',name:'Sofia Becker',country:'Germany',tz:'Europe/Berlin',teacher:'t2',len:30,days:[3,6],time:'21:00',count:8,consent:true,app:'Teams',start:addDays(mon,2)},
+    {id:'s4',name:'Chloe Martin',country:'France',tz:'Europe/Paris',teacher:'t2',len:20,days:[2,6],time:'20:30',count:8,consent:false,app:'KakaoTalk',start:addDays(mon,1)}
+  ];
+  const lessons=[];const now=Date.now();
+  for(const s of students){
+    let d=s.start,k=0;
+    while(k<s.count){if(s.days.includes(dow(d))){lessons.push({id:s.id+'-'+k,sid:s.id,date:d,time:s.time,status:'scheduled'});k++}d=addDays(d,1)}
+  }
+  const past=lessons.filter(l=>abs(l.date,l.time)<now);
+  past.forEach(l=>l.status='attended');
+  const bySid=id=>past.filter(l=>l.sid===id);
+  const mark=(id,i,st,by)=>{const a=bySid(id);const l=a[i<0?a.length+i:i];if(l){l.status=st;if(st==='hold')l.by=by}};
+  mark('s1',-1,'scheduled');            // teacher still needs to mark this one
+  mark('s2',1,'hold','student');
+  mark('s3',0,'noshow');
+  mark('s4',0,'hold','student');mark('s4',-1,'hold','student');
+  const st={teachers,students,lessons,notes:[],seen:{admin:0,t1:0,t2:0},ver:1};
+  for(const l of lessons.filter(l=>l.status==='hold'))addMakeup(st,l.sid,true);
+  note(st,['admin','t1'],`Liam Walsh 학생이 ${fmtK(bySid('s2')[1].date)} 수업을 홀드했어요. 이번 달 홀드 1회.`,now-26*3600e3);
+  note(st,['admin','t2'],`Chloe Martin 학생이 ${fmtK(bySid('s4').at(-1).date)} 수업을 홀드했어요. 이번 달 홀드 2회.`,now-5*3600e3);
+  st.seen={admin:0,t1:0,t2:0};
+  return st;
+}
+function addMakeup(st,sid,silent){
+  const s=st.students.find(x=>x.id===sid);const ls=st.lessons.filter(l=>l.sid===sid).sort(cmp);
+  let d=addDays(ls.at(-1).date,1);while(!s.days.includes(dow(d)))d=addDays(d,1);
+  st.lessons.push({id:sid+'-m'+Date.now()+Math.random().toString(36).slice(2,5),sid,date:d,time:s.time,status:'scheduled',makeup:true});
+}
+function removeMakeup(st,sid){
+  const ls=st.lessons.filter(l=>l.sid===sid&&l.makeup&&l.status==='scheduled').sort(cmp);
+  const last=ls.at(-1);if(last)st.lessons=st.lessons.filter(l=>l!==last);
+}
+const cmp=(a,b)=>abs(a.date,a.time)-abs(b.date,b.time);
+function note(st,to,text,at=Date.now()){st.notes.unshift({to,text,at})}
+
+// ---- state ----
+let S;let ui={view:'student',sid:'s1',tid:'t1',tsid:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const holds=sid=>S.lessons.filter(l=>l.sid===sid&&l.status==='hold').length;
+const lessonsOf=sid=>S.lessons.filter(l=>l.sid===sid).sort(cmp);
+const T=id=>S.teachers.find(t=>t.id===id)||{name:'Unassigned'};
+const unread=who=>S.notes.filter(n=>n.to.includes(who)&&n.at>(S.seen[who]||0)).length;
+
+// ---- calendar ----
+function calendar(sid,mode){
+  const ls=lessonsOf(sid);const today=kstToday();const now=Date.now();
+  if(!ls.length)return '<p>No lessons yet.</p>';
+  let a=ls[0].date;a=addDays(a,-((dow(a)+6)%7));
+  let b=ls.at(-1).date;b=addDays(b,(7-dow(b))%7);
+  const map={};ls.forEach(l=>(map[l.date]??=[]).push(l));
+  const first=ls[0].date,last=ls.at(-1).date;
+  const head=[1,2,3,4,5,6,0].map(i=>`<div class="dow">${mode==='student'?DOW[i]:KDOW[i]}</div>`).join('');
+  let cells='';
+  for(let d=a;d<=b;d=addDays(d,1)){
+    const [,m,dd]=parts(d);
+    const inP=d>=first&&d<=last;
+    const items=(map[d]||[]).map(l=>{
+      const past=abs(l.date,l.time)<now;
+      const todo=mode!=='student'&&past&&l.status==='scheduled';
+      const lab=mode==='student'?ST[l.status]:(todo?'체크 필요':KST[l.status]);
+      const lock=mode==='student'&&l.status!=='scheduled';
+      return `<button class="les ${l.status}${todo?' todo':''}${lock?' locked':''}" data-l="${esc(l.id)}" aria-label="${esc(fmtD(l.date)+' '+l.time+' '+ST[l.status])}"><span class="t">${esc(l.time)}</span><i class="lg">${esc(lab)}</i><i class="sh" aria-hidden="true">${todo?'!':SH[l.status]}</i></button>`}).join('');
+    cells+=`<div class="day${inP?'':' out'}${d===today?' today':''}"><span class="n">${dd===1||d===a?m+'/':''}${dd}</span>${items}</div>`;
+  }
+  return `<div class="cal">${head}${cells}</div>
+  <div class="legend">
+    <span><i style="border-color:var(--ink)"></i>${mode==='student'?'Scheduled':'예정'}</span>
+    <span><i style="border-color:var(--ok);background:var(--okbg)"></i>${mode==='student'?'Attended':'출석'}</span>
+    <span><i style="border-color:var(--no);background:var(--nobg)"></i>${mode==='student'?'No-show':'결석'}</span>
+    <span><i style="border-color:var(--hold);background:var(--holdbg);border-style:dashed"></i>${mode==='student'?'Hold (lesson moved to the end)':'홀드 (기간 끝에 보강 추가)'}</span>
+    ${mode==='student'?'':'<span><i style="border-color:var(--red)"></i>지난 수업, 체크 필요</span>'}
+  </div>`;
+}
+function stats(sid,ko){
+  const ls=lessonsOf(sid);const c=k=>ls.filter(l=>l.status===k).length;
+  const lim=ko?TEACHER_LIMIT:STUDENT_LIMIT;const h=holds(sid);
+  const L=ko?['출석','결석','홀드','남은 수업','기간']:['Attended','No-shows','Holds used','Lessons left','Period'];
+  const left=ls.filter(l=>l.status==='scheduled'&&abs(l.date,l.time)>Date.now()).length;
+  const per=ko?`${fmtK(ls[0].date)} ~ ${fmtK(ls.at(-1).date)}`:`${fmtD(ls[0].date)} – ${fmtD(ls.at(-1).date)}`;
+  return `<div class="stats">
+    <div><b>${c('attended')}</b><span>${L[0]}</span></div>
+    <div><b>${c('noshow')}</b><span>${L[1]}</span></div>
+    <div><b>${Math.min(h,lim)} / ${lim}</b><span>${L[2]}</span></div>
+    <div><b>${left}</b><span>${L[3]}</span></div>
+    <div><b style="font-size:18px;line-height:30px">${esc(per)}</b><span>${L[4]}${h?(ko?` (홀드로 ${h}회 연장)`:` (extended by ${h} hold${h>1?'s':''})`):''}</span></div>
+  </div>`;
+}
+function feed(who,ko){
+  const n=S.notes.filter(x=>x.to.includes(who));const seen=S.seen[who]||0;
+  if(!n.length)return `<p class="small">${ko?'아직 알림이 없어요.':'No updates yet.'}</p>`;
+  return `<ul class="feed">${n.slice(0,12).map(x=>`<li class="${x.at>seen?'new':''}">${esc(x.text)}<time>${ago(x.at)}</time></li>`).join('')}</ul>`;
+}
+
+// ---- views ----
+function vStudent(){
+  const s=S.students.find(x=>x.id===ui.sid)||S.students[0];ui.sid=s.id;
+  $('title').textContent='My lessons';
+  $('sub').textContent=`${s.len}-min calls with ${T(s.teacher).name} on ${s.app} · times shown in Korea time and ${s.country} time`;
+  $('who').innerHTML=`<label class="small" for="pick-s">Viewing as</label><select id="pick-s">${S.students.map(x=>`<option value="${x.id}"${x.id===s.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn red" id="signup">New student sign-up</button>`;
+  const h=holds(s.id);const left=Math.max(0,STUDENT_LIMIT-h);
+  const next=lessonsOf(s.id).find(l=>l.status==='scheduled'&&abs(l.date,l.time)>Date.now());
+  $('view').innerHTML=`<div class="grid">
+    <section class="card"><h2>This month</h2>${stats(s.id,false)}${calendar(s.id,'student')}
+    <p class="small" style="margin-top:12px">Tap a scheduled lesson to put it on hold.</p></section>
+    <div class="side">
+      <section class="card"><h3>Next call</h3>${next?`<p style="margin:0"><b>${esc(local(next,s.tz))}</b> your time<br><span class="small">${esc(fmtD(next.date))}, ${esc(next.time)} Korea time</span></p>`:'<p>No upcoming calls.</p>'}</section>
+      <section class="card"><h3>Hold policy</h3>
+        <p><b>${left}</b> hold${left===1?'':'s'} left this month.</p>
+        <ol class="rules">
+          <li>You can hold up to ${STUDENT_LIMIT} lessons a month.</li>
+          <li>Place a hold at least ${CUTOFF_H} hours before the call.</li>
+          <li>A held lesson is not lost. It moves to the end of your month.</li>
+          <li>Missing a call without a hold counts as a used lesson.</li>
+          <li>Something urgent? Message your teacher directly.</li>
+        </ol></section>
+    </div></div>`;
+  $('pick-s').onchange=e=>{ui.sid=e.target.value;render()};
+  $('signup').onclick=signup;
+}
+function vTeacher(){
+  const t=T(ui.tid);
+  const mine=S.students.filter(s=>s.teacher===ui.tid);
+  if(!mine.find(s=>s.id===ui.tsid))ui.tsid=mine[0]?.id||null;
+  $('title').textContent=`${t.name} 티처 · 내 학생`;
+  $('sub').textContent='수업을 눌러 출석, 결석, 홀드를 표시하세요. 학생도 같은 달력을 봐요.';
+  $('who').innerHTML=`<label class="small" for="pick-t">티처</label><select id="pick-t">${S.teachers.map(x=>`<option value="${x.id}"${x.id===ui.tid?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const now=Date.now();
+  const list=mine.map(s=>{const todo=lessonsOf(s.id).filter(l=>l.status==='scheduled'&&abs(l.date,l.time)<now).length;
+    return `<button data-s="${s.id}" aria-pressed="${s.id===ui.tsid}">${esc(s.name)}${todo?` <span class="badge">${todo}</span>`:''}<small>${esc(s.country)} · ${s.len}분 · ${s.days.map(d=>KDOW[d]).join('/')} ${esc(s.time)} · 홀드 ${holds(s.id)}/${TEACHER_LIMIT}</small></button>`}).join('');
+  const s=S.students.find(x=>x.id===ui.tsid);
+  $('view').innerHTML=`<div class="grid">
+    <section class="card"><div class="stu-list">${list||'<p>담당 학생이 없어요.</p>'}</div>
+      ${s?`<h2>${esc(s.name)}</h2><p class="small">${esc(s.country)} · ${esc(s.app)} · 녹음 동의 ${s.consent?'<span class="pill y">동의</span>':'<span class="pill n">미동의, 녹음하지 마세요</span>'}</p>${stats(s.id,true)}${calendar(s.id,'teacher')}`:''}
+    </section>
+    <div class="side">
+      <section class="card"><h3>알림</h3>${feed(ui.tid,true)}</section>
+      <section class="card"><h3>티처 안내</h3>
+        <ol class="rules">
+          <li>지난 수업은 당일 안에 출석 또는 결석으로 표시해 주세요.</li>
+          <li>학생이 홀드 없이 안 들어오면 <b>결석</b>으로 표시해요. 결석도 급여가 나가요.</li>
+          <li>홀드한 수업은 급여가 없고, 기간 끝에 보강 1회가 자동으로 붙어요.</li>
+          <li>학생이 긴급하게 연락하면 직접 <b>홀드</b>로 표시해 주세요.</li>
+        </ol>
+        <div class="secret"><b>티처에게만 보여요.</b> 사유와 관계없이 홀드는 월 최대 ${TEACHER_LIMIT}회까지 가능해요. 학생 화면에는 월 ${STUDENT_LIMIT}회로 안내되고, ${STUDENT_LIMIT}회를 다 쓴 학생은 티처에게 연락하도록 되어 있어요.</div>
+      </section>
+    </div></div>`;
+  $('pick-t').onchange=e=>{ui.tid=e.target.value;ui.tsid=null;render()};
+  document.querySelectorAll('.stu-list button').forEach(b=>b.onclick=()=>{ui.tsid=b.dataset.s;render()});
+  S.seen[ui.tid]=Date.now();save();
+}
+function vAdmin(){
+  $('title').textContent='전체 현황';
+  $('sub').textContent='모든 학생의 이번 달 출석과 홀드, 그리고 홀드 알림을 봐요.';
+  $('who').innerHTML='';
+  const now=Date.now();
+  const rows=S.students.map(s=>{const ls=lessonsOf(s.id);const c=k=>ls.filter(l=>l.status===k).length;
+    const next=ls.find(l=>l.status==='scheduled'&&abs(l.date,l.time)>now);const todo=ls.filter(l=>l.status==='scheduled'&&abs(l.date,l.time)<now).length;const h=holds(s.id);
+    return `<tr><td><b>${esc(s.name)}</b><br><span class="small">${esc(s.country)}</span></td><td>${esc(T(s.teacher).name)}</td><td>${s.len}분 × ${s.count}</td><td>${c('attended')}</td><td>${c('noshow')}</td><td>${h>=TEACHER_LIMIT?`<span class="pill n">${h}/${TEACHER_LIMIT}</span>`:h>=STUDENT_LIMIT?`<b>${h}</b>/${TEACHER_LIMIT}`:`${h}/${TEACHER_LIMIT}`}</td><td>${todo?`<span class="pill n">${todo}건</span>`:'없음'}</td><td>${s.consent?'<span class="pill y">동의</span>':'<span class="pill n">미동의</span>'}</td><td>${next?esc(fmtK(next.date)+' '+next.time):'끝'}</td></tr>`}).join('');
+  const pay=S.teachers.map(t=>{const ls=S.lessons.filter(l=>S.students.find(s=>s.id===l.sid)?.teacher===t.id);
+    const p=ls.filter(l=>l.status==='attended'||l.status==='noshow').length;const h=ls.filter(l=>l.status==='hold').length;
+    return `<tr><td>${esc(t.name)}</td><td>${S.students.filter(s=>s.teacher===t.id).length}</td><td><b>${p}</b></td><td>${h}</td></tr>`}).join('');
+  $('view').innerHTML=`<div class="grid">
+    <div class="side" style="gap:24px">
+      <section class="card"><h2>학생별 현황</h2><div class="scroll"><table class="stack"><thead><tr><th>학생</th><th>티처</th><th>플랜</th><th>출석</th><th>결석</th><th>홀드</th><th>체크 필요</th><th>녹음 동의</th><th>다음 수업</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+      <section class="card"><h2>티처별 급여 대상</h2><p class="small">출석과 결석(학생 노쇼)은 급여 대상, 홀드는 제외예요.</p><table><thead><tr><th>티처</th><th>학생 수</th><th>급여 대상 수업</th><th>홀드</th></tr></thead><tbody>${pay}</tbody></table></section>
+    </div>
+    <section class="card"><h3>홀드 알림</h3><p class="small">실제 버전에서는 같은 내용이 비호님과 담당 티처에게 이메일로 가요.</p>${feed('admin',true)}</section>
+  </div>`;
+  S.seen.admin=Date.now();save();
+}
+
+// ---- lesson click ----
+function openLesson(id){
+  const l=S.lessons.find(x=>x.id===id);if(!l)return;
+  const s=S.students.find(x=>x.id===l.sid);
+  if(ui.view==='student')studentHold(l,s);else teacherMark(l,s);
+}
+function studentHold(l,s){
+  if(l.status!=='scheduled')return;
+  const until=(abs(l.date,l.time)-Date.now())/3600e3;
+  const h=holds(s.id);
+  let why='';
+  if(until<0)why='This call has already started.';
+  else if(until<CUTOFF_H)why=`Holds close ${CUTOFF_H} hours before the call. Please message your teacher.`;
+  else if(h>=STUDENT_LIMIT)why=`You have used your ${STUDENT_LIMIT} holds this month. Please message your teacher.`;
+  modal(`<h3 id="m-title">Hold this lesson?</h3>
+    <p><b>${esc(local(l,s.tz))}</b> your time<br><span class="small">${esc(fmtD(l.date))}, ${esc(l.time)} Korea time</span></p>
+    ${why?`<p class="err" style="font-size:15px">${esc(why)}</p>`:`<p>The lesson moves to the end of your month. You will have <b>${STUDENT_LIMIT-h-1}</b> hold${STUDENT_LIMIT-h-1===1?'':'s'} left. Your teacher is told right away.</p>`}
+    <div class="acts">${why?'':'<button class="btn red" id="m-ok">Hold lesson</button>'}<button class="btn line" id="m-x">${why?'OK':'Cancel'}</button></div>`);
+  if(!why)$('m-ok').onclick=()=>{
+    l.status='hold';l.by='student';addMakeup(S,s.id);
+    note(S,['admin',s.teacher],`${s.name} 학생이 ${fmtK(l.date)} ${l.time} 수업을 홀드했어요. 이번 달 홀드 ${holds(s.id)}회.`);
+    save();close();render();toast(`Held. ${T(s.teacher).name} has been notified.`);
+  };
+}
+function teacherMark(l,s){
+  const h=holds(s.id);const past=abs(l.date,l.time)<Date.now();
+  const can=l.status==='hold'||h<TEACHER_LIMIT;
+  const opts=[['attended','출석'],['noshow','결석 (학생 노쇼)'],['hold','홀드'],['scheduled','예정으로 되돌리기']].filter(([k])=>k!==l.status&&(past||k!=='attended'&&k!=='noshow'));
+  modal(`<h3 id="m-title">${esc(s.name)} · ${esc(fmtK(l.date))} ${esc(l.time)}</h3>
+    <p>지금 상태: <b>${KST[l.status]}</b>${l.status==='hold'&&l.by?` (${l.by==='student'?'학생이 신청':'티처가 표시'})`:''}<br><span class="small">학생 시간: ${esc(local(l,s.tz))} · 홀드 ${h}/${TEACHER_LIMIT}</span></p>
+    ${!can?`<p class="err">이번 달 홀드 ${TEACHER_LIMIT}회를 모두 썼어요. 더 필요하면 비호님께 문의하세요.</p>`:''}
+    <div class="acts">${opts.map(([k,t])=>`<button class="btn${k==='hold'?' red':k==='scheduled'?' line':''}" data-k="${k}"${k==='hold'&&!can?' disabled':''}>${t}</button>`).join('')}<button class="btn line" id="m-x">닫기</button></div>`);
+  document.querySelectorAll('#m-body [data-k]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,was=l.status;
+    if(was==='hold')removeMakeup(S,s.id);
+    l.status=k;
+    if(k==='hold'){l.by='teacher';addMakeup(S,s.id);note(S,['admin'],`${T(s.teacher).name} 티처가 ${s.name}의 ${fmtK(l.date)} ${l.time} 수업을 홀드했어요 (긴급). 이번 달 홀드 ${holds(s.id)}회.`)}
+    else delete l.by;
+    save();close();render();toast(`${KST[k]}(으)로 표시했어요.`);
+  });
+}
+
+// ---- sign-up ----
+function signup(){
+  modal(`<h3 id="m-title">Join Mina Korean</h3>
+  <form id="f-su" novalidate>
+    <label class="field">Name<input id="su-name" autocomplete="name" required></label>
+    <label class="field">Email<input id="su-email" type="email" autocomplete="email" required></label>
+    <label class="field">Where do you live?<select id="su-tz">
+      <option value="America/New_York|United States (East)">United States (East)</option>
+      <option value="America/Los_Angeles|United States (West)">United States (West)</option>
+      <option value="Australia/Sydney|Australia">Australia</option>
+      <option value="Europe/London|United Kingdom">United Kingdom</option>
+      <option value="Europe/Berlin|Europe (Central)">Europe (Central)</option></select></label>
+    <label class="field">Plan<select id="su-plan">
+      <option value="20|8">20-min calls · 8 a month</option><option value="20|12">20-min calls · 12 a month</option>
+      <option value="30|8">30-min calls · 8 a month</option><option value="30|12">30-min calls · 12 a month</option></select></label>
+    <label class="field">Call app<select id="su-app"><option>KakaoTalk</option><option>Teams</option></select></label>
+    <label class="check"><input type="checkbox" id="su-rec"><span><b>Some lessons may be recorded for quality control.</b> I agree to this. Recordings are only used to train and check teachers, and are never shared.</span></label>
+    <label class="check"><input type="checkbox" id="su-policy"><span>I have read the hold policy: up to ${STUDENT_LIMIT} holds a month, at least ${CUTOFF_H} hours before the call.</span></label>
+    <p class="err" id="su-err"></p>
+    <div class="acts" style="margin-top:4px"><button class="btn red" type="submit">Sign up</button><button class="btn line" type="button" id="m-x">Cancel</button></div>
+  </form>`);
+  $('f-su').onsubmit=e=>{
+    e.preventDefault();
+    const name=$('su-name').value.trim(),email=$('su-email').value.trim();
+    let err=!name?'Please enter your name.':!/^\S+@\S+\.\S+$/.test(email)?'Please enter a valid email.':!$('su-rec').checked?'Please agree to the recording notice to continue.':!$('su-policy').checked?'Please confirm the hold policy.':'';
+    $('su-err').textContent=err;if(err)return;
+    const[tz,country]=$('su-tz').value.split('|');const[len,count]=$('su-plan').value.split('|').map(Number);
+    const id='s'+Date.now();
+    let start=addDays(kstToday(),1);
+    const days=count===12?[1,3,5]:[2,4];
+    S.students.push({id,name,country,tz,teacher:null,len,days,time:'09:00',count,consent:true,app:$('su-app').value,start});
+    let d=start,k=0;while(k<count){if(days.includes(dow(d))){S.lessons.push({id:id+'-'+k,sid:id,date:d,time:'09:00',status:'scheduled'});k++}d=addDays(d,1)}
+    note(S,['admin'],`새 학생 가입: ${name} (${country}, ${len}분 × ${count}). 녹음 동의함. 레벨 테스트와 티처 배정이 필요해요.`);
+    ui.sid=id;save();close();render();toast('Welcome! Mina will reach out to book your level test.');
+  };
+}
+
+// ---- modal / toast ----
+let lastFocus=null;
+function modal(html){lastFocus=document.activeElement;$('m-body').innerHTML=html;$('modal').classList.add('on');const x=$('m-x');if(x)x.onclick=close;($('m-body').querySelector('input,button'))?.focus()}
+function close(){$('modal').classList.remove('on');lastFocus?.focus?.()}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('on'))close()});
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)}
+
+// ---- render / route ----
+function render(){
+  const v=(location.hash.slice(1)||'student');ui.view=['student','teacher','admin'].includes(v)?v:'student';
+  document.documentElement.lang=ui.view==='student'?'en':'ko';
+  ['student','teacher','admin'].forEach(k=>{const a=$('tab-'+k);if(k===ui.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  ({student:vStudent,teacher:vTeacher,admin:vAdmin})[ui.view]();
+  const bt=S.teachers.reduce((n,t)=>n+unread(t.id),0),ba=unread('admin');
+  $('b-teacher').hidden=!bt;$('b-teacher').textContent=bt;$('b-admin').hidden=!ba;$('b-admin').textContent=ba;
+  document.querySelectorAll('.les').forEach(b=>b.onclick=()=>openLesson(b.dataset.l));
+}
+$('reset').onclick=()=>{S=seed();save();render();toast('Sample data reset.')};
+addEventListener('hashchange',render);
+addEventListener('claude:export',e=>e.detail.setRows('.cal',S.lessons.sort(cmp).map(l=>{const s=S.students.find(x=>x.id===l.sid);return{Student:s?.name||'',Teacher:T(s?.teacher).name,Date:l.date,'Time (KST)':l.time,Status:ST[l.status]}})));
+
+function start(d){
+  try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+  if(!S||S.ver!==1||!S.lessons)S=seed();
+  if(d&&d.ui)Object.assign(ui,d.ui);
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>({ui}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
