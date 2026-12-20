@@ -91,6 +91,31 @@ th{font-size:13px;color:var(--mute)}
 .toast.on{display:block}
 .secret{border:2px dashed var(--red);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
 .err{color:var(--no);font-size:13px;min-height:1em}
+.modal .card.wide{max-width:640px}
+.pt{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px}
+.pt th{width:34%;background:var(--soft);color:var(--ink);font-weight:700;font-size:13px}
+.pt th,.pt td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.pt .hl{color:var(--red);font-weight:700}
+.sec{font-weight:800;font-size:15px;margin:14px 0 6px;display:flex;gap:6px;align-items:center}
+.sec::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--red)}
+.fb{white-space:pre-wrap;font-size:14px;line-height:1.7;background:var(--soft);border-radius:12px;padding:14px;margin:0 0 12px;overflow-wrap:anywhere}
+.fb.empty{color:var(--mute)}
+.down{text-align:center;color:var(--red);font-size:20px;line-height:1;margin:-4px 0 6px}
+.notice{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.info{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+@media(max-width:640px){.info{grid-template-columns:minmax(0,1fr)}}
+.info ul{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:4px}
+.info li b{display:inline-block;min-width:7.5em;color:var(--mute);font-weight:500}
+.prog{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut span{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;color:var(--red)}
+.ptab{border-collapse:collapse;font-size:13px;flex:1;min-width:140px}
+.ptab td,.ptab th{border:1px solid var(--line);padding:5px 8px;text-align:center}
+.ptab th{background:var(--soft);font-weight:500}
+.ptab .hl{color:var(--red);font-weight:800}
+.field textarea{border-radius:10px;border:2px solid var(--ink);background:var(--card);padding:10px 12px;font:inherit;font-size:15px;min-height:180px;resize:vertical}
+.field textarea.s{min-height:70px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -143,7 +168,17 @@ window.I18N={
 "This call has already started.":"이미 시작된 통화예요.",
 "Holds close 12 hours before the call. Please message your teacher.":"홀드는 통화 12시간 전에 마감돼요. 티처에게 메시지를 보내 주세요.",
 "You have used your 2 holds this month. Please message your teacher.":"이번 달 홀드 2회를 모두 썼어요. 티처에게 메시지를 보내 주세요.",
-"Language":"언어"
+"Language":"언어",
+"Plan":"요금제","Teacher":"티처","Lessons":"수업 횟수","Days":"수업 요일","Time":"수업 시간","Call tool":"통화 도구","Progress":"수업 진행률","Total":"전체 횟수","Left":"남은 횟수",
+"Tap a lesson to see its feedback, hold details, or to request a hold.":"수업을 누르면 피드백, 홀드 내역을 보거나 홀드를 신청할 수 있어요.",
+"Daily lesson report":"일일 수업 평가서","Lesson time":"수업 시간","Status":"출결 상태","Minutes":"출결 분","Score":"수업 점수",
+"Today's feedback":"오늘 수업 코멘트","Next lesson":"다음 수업 코멘트","Close":"닫기",
+"Your teacher has not posted feedback yet.":"아직 티처가 피드백을 올리지 않았어요.","No feedback for a missed lesson.":"결석한 수업은 피드백이 없어요.","No comment yet.":"아직 코멘트가 없어요.",
+"Hold details":"홀드 내역","Original lesson":"원본 수업","Lesson date":"수업 날짜","Hold placed":"홀드 신청 시각","Makeup lesson":"홀드 수업 (보강)","Hold type":"홀드 유형","Makeup date":"보강 날짜","Teacher hold":"티처 홀드","Student hold":"학생 홀드",
+"Request a hold":"홀드 신청","Holds":"홀드 정보","Allowed per month":"신청 가능 횟수","Used":"사용 횟수","Please note":"확인 사항",
+"Holds close 12 hours before the call.":"홀드는 수업 시작 12시간 전까지 신청할 수 있어요.",
+"The held lesson is added on your next lesson day after your last lesson.":"홀드한 수업은 마지막 수업 다음 수업 요일로 배정돼요.",
+"Your teacher is told right away.":"티처에게 바로 알려요.","Request hold":"홀드 신청"
 };
 (()=>{
 const D={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'},M={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
@@ -155,14 +190,19 @@ window.I18N_RE=[
  [new RegExp('^'+DT+', (\\d\\d:\\d\\d) Korea time$'),(m,a,b,c,tm)=>d(a,b,c)+' '+tm+' (한국 시간)'],
  [new RegExp('^'+DT+'(?:, (\\d+:\\d\\d [AP]M))?$'),(m,a,b,c,tm)=>d(a,b,c,tm)],
  [/^(\d+)-min calls with (.+) on (.+) · times shown in Korea time and (.+) time$/,"$2 티처와 $1분 통화 · $3 · 한국 시간과 $4 시간으로 표시"],
- [/^Held\. (.+) has been notified\.$/,"홀드했어요. $1 티처에게 알렸어요."]
+ [/^Held\. (.+) has been notified\.$/,"홀드했어요. $1 티처에게 알렸어요."],
+ [new RegExp('^'+DT+', (\\d+:\\d\\d [AP]M) your time(?: · (\\d+)-min call)?$'),(m,a,b,c,tm,n)=>d(a,b,c,tm)+' (내 시간)'+(n?` · ${n}분 수업`:'')],
+ [new RegExp('^\\('+DT+', (\\d\\d:\\d\\d) Korea time\\)$'),(m,a,b,c,tm)=>'('+d(a,b,c)+' '+tm+' 한국 시간)'],
+ [new RegExp('^\\('+DT+'\\)$'),(m,a,b,c)=>'('+d(a,b,c)+')'],
+ [/^(\d+)-min calls$/,"$1분 통화"],[/^(\d+) \((\d) a week\)$/,"$1회 (주 $2회)"],[/^(\d\d:\d\d) Korea time$/,"$1 (한국 시간)"],[/^(\d+) min$/,"$1분"],
+ [/^((Sun|Mon|Tue|Wed|Thu|Fri|Sat)(, |$))+$/,m=>m.split(', ').map(x=>D[x]).join(', ')]
 ];
 })();
 </script>
 <script src="../i18n.js"></script>
 <script>
 {
-const KEY='minaHoldDemo.v1';
+const KEY='minaHoldDemo.v2';
 const STUDENT_LIMIT=2;   // shown to students
 const TEACHER_LIMIT=3;   // known only to teachers
 const CUTOFF_H=12;
@@ -209,17 +249,24 @@ function seed(){
   mark('s2',1,'hold','student');
   mark('s3',0,'noshow');
   mark('s4',0,'hold','student');mark('s4',-1,'hold','student');
-  const st={teachers,students,lessons,notes:[],seen:{admin:0,t1:0,t2:0},ver:1};
-  for(const l of lessons.filter(l=>l.status==='hold'))addMakeup(st,l.sid,true);
+  const st={teachers,students,lessons,notes:[],seen:{admin:0,t1:0,t2:0},ver:2};
+  for(const l of lessons.filter(l=>l.status==='hold')){l.heldAt=abs(l.date,l.time)-(30+Math.round(Math.random()*40))*3600e3;addMakeup(st,l.sid,l)}
+  lessons.filter(l=>l.status==='attended').forEach((l,i)=>{const r=REPORTS[i%REPORTS.length];l.score=r.score;l.fb=r.fb;l.nx=r.nx});
   note(st,['admin','t1'],`Liam Walsh 학생이 ${fmtK(bySid('s2')[1].date)} 수업을 홀드했어요. 이번 달 홀드 1회.`,now-26*3600e3);
   note(st,['admin','t2'],`Chloe Martin 학생이 ${fmtK(bySid('s4').at(-1).date)} 수업을 홀드했어요. 이번 달 홀드 2회.`,now-5*3600e3);
   st.seen={admin:0,t1:0,t2:0};
   return st;
 }
-function addMakeup(st,sid,silent){
+function nextSlot(st,sid){
   const s=st.students.find(x=>x.id===sid);const ls=st.lessons.filter(l=>l.sid===sid).sort(cmp);
-  let d=addDays(ls.at(-1).date,1);while(!s.days.includes(dow(d)))d=addDays(d,1);
-  st.lessons.push({id:sid+'-m'+Date.now()+Math.random().toString(36).slice(2,5),sid,date:d,time:s.time,status:'scheduled',makeup:true});
+  let d=addDays(ls.at(-1).date,1);while(!s.days.includes(dow(d)))d=addDays(d,1);return d;
+}
+function addMakeup(st,sid,held){
+  const s=st.students.find(x=>x.id===sid);const d=nextSlot(st,sid);
+  const m={id:sid+'-m'+Date.now()+Math.random().toString(36).slice(2,5),sid,date:d,time:s.time,status:'scheduled',makeup:true};
+  st.lessons.push(m);
+  if(held){held.mk=m.id;held.heldAt??=Date.now()}
+  return m;
 }
 function removeMakeup(st,sid){
   const ls=st.lessons.filter(l=>l.sid===sid&&l.makeup&&l.status==='scheduled').sort(cmp);
@@ -227,6 +274,57 @@ function removeMakeup(st,sid){
 }
 const cmp=(a,b)=>abs(a.date,a.time)-abs(b.date,b.time);
 function note(st,to,text,at=Date.now()){st.notes.unshift({to,text,at})}
+const REPORTS=[
+{score:85,fb:`Today's Class Feedback
+Topic: About last weekend
+
+Grammar
+❌ 어제 친구가 만났어요.
+✅ 어제 친구를 만났어요.
+
+❌ 날씨가 추워서 집에 있었어요 했어요.
+✅ 날씨가 추워서 집에 있었어요.
+
+Pronunciation
+읽어요 [일거요]
+
+Sentence / Vocabulary
+You said: 영화가 재미없어서 잤어요.
+Better sentence: 영화가 너무 지루해서 잠들어 버렸어요.
+
+📌 지루하다 – boring, dull
+Sample sentence: 회의가 너무 지루했어요.`,nx:'Next time: your holiday plans. Try -(으)ㄹ 거예요.'},
+{score:90,fb:`Today's Class Feedback
+Topic: Ordering food
+
+Grammar
+❌ 김치찌개 하나 주세요 해요.
+✅ 김치찌개 하나 주세요.
+
+❌ 맵지 않게 할 수 있어요?
+✅ 덜 맵게 해 주실 수 있어요?
+
+Pronunciation
+맛있어요 [마시써요]
+
+📌 포장 – takeout
+Sample sentence: 이거 포장해 주세요.`,nx:'Great energy today! Next: talking about your favorite Korean food.'},
+{score:80,fb:`Today's Class Feedback
+Topic: My job
+
+Grammar
+❌ 저는 회사에서 일해요 있어요.
+✅ 저는 회사에서 일하고 있어요.
+
+Pronunciation
+회사 [회사], not [호사]
+
+Sentence / Vocabulary
+You said: 일이 많아요, 그래서 피곤해요.
+Better sentence: 일이 많아서 피곤해요.
+
+📌 야근하다 – to work overtime`,nx:'Next: describe a normal day at work using -고 and -아서/어서.'}
+];
 
 // ---- state ----
 let S;let ui={view:'student',sid:'s1',tid:'t1',tsid:null};
@@ -287,6 +385,66 @@ function feed(who,ko){
 }
 
 // ---- views ----
+function info(s){
+  const ls=lessonsOf(s.id);const c=k=>ls.filter(l=>l.status===k).length;
+  const done=c('attended')+c('noshow');const pct=Math.round(done/s.count*100);
+  const left=Math.max(0,s.count-done);
+  return `<div class="info">
+    <ul>
+      <li><b>Plan</b><span>${s.len}-min calls</span></li>
+      <li><b>Teacher</b><span>${esc(T(s.teacher).name)}</span></li>
+      <li><b>Period</b><span>${esc(fmtD(ls[0].date))} – ${esc(fmtD(ls.at(-1).date))}</span></li>
+      <li><b>Lessons</b><span>${s.count} (${s.days.length} a week)</span></li>
+      <li><b>Days</b><span>${s.days.map(d=>DOW[d]).join(', ')}</span></li>
+      <li><b>Time</b><span>${esc(s.time)} Korea time</span></li>
+      <li><b>Call tool</b><span>${esc(s.app)}</span></li>
+    </ul>
+    <div class="prog">
+      <div class="donut" style="background:conic-gradient(var(--red) ${pct}%,var(--line) 0)" role="img" aria-label="${pct}% done"><span>${pct}%</span></div>
+      <table class="ptab"><tr><th colspan="2">Progress</th></tr>
+        <tr><td><span>Total</span></td><td>${s.count}</td></tr>
+        <tr><td><span>Attended</span></td><td>${c('attended')}</td></tr>
+        <tr><td><span>No-show</span></td><td>${c('noshow')}</td></tr>
+        <tr><td><span>Hold</span></td><td>${c('hold')}</td></tr>
+        <tr><td><span>Left</span></td><td class="hl">${left}</td></tr></table>
+    </div></div>`;
+}
+const kdt=l=>`${fmtD(l.date)}, ${l.time} Korea time`;
+const stamp=t=>{const d=new Date(t);const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d);const g=k=>p.find(x=>x.type===k).value;return fmtD(`${g('year')}-${g('month')}-${g('day')}`)+`, ${g('hour')}:${g('minute')} Korea time`};
+function report(l,s){
+  const att=l.status==='attended';
+  modal(`<h3 id="m-title">Daily lesson report</h3>
+    <table class="pt">
+      <tr><th>Lesson time</th><td><span>${esc(kdt(l))}</span><br><span class="small">${esc(local(l,s.tz))} your time</span></td></tr>
+      <tr><th>Teacher</th><td>${esc(T(s.teacher).name)}</td></tr>
+      <tr><th>Status</th><td><span class="pill ${att?'y':'n'}">${att?'Attended':'No-show'}</span></td></tr>
+      <tr><th>Minutes</th><td>${att?s.len:0} min</td></tr>
+      <tr><th>Score</th><td>${l.score!=null&&att?`<b>${esc(l.score)}</b> / 100`:'<span>–</span>'}</td></tr>
+    </table>
+    <div class="sec">Today's feedback</div>
+    ${l.fb?`<div class="fb" data-no-i18n>${esc(l.fb)}</div>`:`<div class="fb empty">${att?'Your teacher has not posted feedback yet.':'No feedback for a missed lesson.'}</div>`}
+    <div class="sec">Next lesson</div>
+    ${l.nx?`<div class="fb" data-no-i18n>${esc(l.nx)}</div>`:'<div class="fb empty">No comment yet.</div>'}
+    <div class="acts"><button class="btn line" id="m-x">Close</button></div>`,true);
+}
+function holdInfo(l,s){
+  const m=S.lessons.find(x=>x.id===l.mk);
+  modal(`<h3 id="m-title">Hold details</h3>
+    <div class="sec">Original lesson</div>
+    <table class="pt">
+      <tr><th>Lesson date</th><td>${esc(kdt(l))}</td></tr>
+      <tr><th>Hold placed</th><td>${l.heldAt?esc(stamp(l.heldAt)):'<span>–</span>'}</td></tr>
+      <tr><th>Teacher</th><td>${esc(T(s.teacher).name)}</td></tr>
+    </table>
+    <div class="down" aria-hidden="true">⌄⌄</div>
+    <div class="sec">Makeup lesson</div>
+    <table class="pt">
+      <tr><th>Hold type</th><td>${l.by==='teacher'?'Teacher hold':'Student hold'}</td></tr>
+      <tr><th>Makeup date</th><td>${m?`<span>${esc(kdt(m))}</span><br><span class="small">${esc(local(m,s.tz))} your time</span>`:'<span>–</span>'}</td></tr>
+      <tr><th>Teacher</th><td>${esc(T(s.teacher).name)}</td></tr>
+    </table>
+    <div class="acts"><button class="btn line" id="m-x">Close</button></div>`);
+}
 function vStudent(){
   const s=S.students.find(x=>x.id===ui.sid)||S.students[0];ui.sid=s.id;
   $('title').textContent='My lessons';
@@ -295,8 +453,8 @@ function vStudent(){
   const h=holds(s.id);const left=Math.max(0,STUDENT_LIMIT-h);
   const next=lessonsOf(s.id).find(l=>l.status==='scheduled'&&abs(l.date,l.time)>Date.now());
   $('view').innerHTML=`<div class="grid">
-    <section class="card"><h2>This month</h2>${stats(s.id,false)}${calendar(s.id,'student')}
-    <p class="small" style="margin-top:12px">Tap a scheduled lesson to put it on hold.</p></section>
+    <section class="card"><h2>This month</h2>${info(s)}${calendar(s.id,'student')}
+    <p class="small" style="margin-top:12px">Tap a lesson to see its feedback, hold details, or to request a hold.</p></section>
     <div class="side">
       <section class="card"><h3>Next call</h3>${next?`<p style="margin:0"><b>${esc(local(next,s.tz))}</b> your time<br><span class="small">${esc(fmtD(next.date))}, ${esc(next.time)} Korea time</span></p>`:'<p>No upcoming calls.</p>'}</section>
       <section class="card"><h3>Hold policy</h3>
@@ -367,7 +525,10 @@ function vAdmin(){
 function openLesson(id){
   const l=S.lessons.find(x=>x.id===id);if(!l)return;
   const s=S.students.find(x=>x.id===l.sid);
-  if(ui.view==='student')studentHold(l,s);else teacherMark(l,s);
+  if(ui.view!=='student')return teacherMark(l,s);
+  if(l.status==='attended'||l.status==='noshow')report(l,s);
+  else if(l.status==='hold')holdInfo(l,s);
+  else studentHold(l,s);
 }
 function studentHold(l,s){
   if(l.status!=='scheduled')return;
@@ -377,12 +538,21 @@ function studentHold(l,s){
   if(until<0)why='This call has already started.';
   else if(until<CUTOFF_H)why=`Holds close ${CUTOFF_H} hours before the call. Please message your teacher.`;
   else if(h>=STUDENT_LIMIT)why=`You have used your ${STUDENT_LIMIT} holds this month. Please message your teacher.`;
-  modal(`<h3 id="m-title">Hold this lesson?</h3>
-    <p><b>${esc(local(l,s.tz))}</b> your time<br><span class="small">${esc(fmtD(l.date))}, ${esc(l.time)} Korea time</span></p>
-    ${why?`<p class="err" style="font-size:15px">${esc(why)}</p>`:`<p>The lesson moves to the end of your month. You will have <b>${STUDENT_LIMIT-h-1}</b> hold${STUDENT_LIMIT-h-1===1?'':'s'} left. Your teacher is told right away.</p>`}
-    <div class="acts">${why?'':'<button class="btn red" id="m-ok">Hold lesson</button>'}<button class="btn line" id="m-x">${why?'OK':'Cancel'}</button></div>`);
+  const dt=abs(l.date,l.time)-CUTOFF_H*3600e3;
+  const md=nextSlot(S,s.id);
+  modal(`<h3 id="m-title">Request a hold</h3>
+    <table class="pt">
+      <tr><th>Lesson time</th><td><span>${esc(kdt(l))}</span><br><span class="small">${esc(local(l,s.tz))} your time · ${s.len}-min call</span></td></tr>
+      <tr><th>Holds</th><td><span>Allowed per month</span>: ${STUDENT_LIMIT}<br><span>Used</span>: ${Math.min(h,STUDENT_LIMIT)}<br><span>Left</span>: <span class="hl">${Math.max(0,STUDENT_LIMIT-h)}</span></td></tr>
+    </table>
+    <div class="notice"><b>Please note</b><ul>
+      <li><span>Holds close 12 hours before the call.</span> <span class="small">(${esc(stamp(dt))})</span></li>
+      <li><span>The held lesson is added on your next lesson day after your last lesson.</span> <span class="small">(${esc(fmtD(md))})</span></li>
+      <li>Your teacher is told right away.</li></ul></div>
+    ${why?`<p class="err" style="font-size:15px;margin-top:12px">${esc(why)}</p>`:''}
+    <div class="acts">${why?'':'<button class="btn red" id="m-ok">Request hold</button>'}<button class="btn line" id="m-x">${why?'OK':'Cancel'}</button></div>`);
   if(!why)$('m-ok').onclick=()=>{
-    l.status='hold';l.by='student';addMakeup(S,s.id);
+    l.status='hold';l.by='student';l.heldAt=Date.now();addMakeup(S,s.id,l);
     note(S,['admin',s.teacher],`${s.name} 학생이 ${fmtK(l.date)} ${l.time} 수업을 홀드했어요. 이번 달 홀드 ${holds(s.id)}회.`);
     save();close();render();toast(`Held. ${T(s.teacher).name} has been notified.`);
   };
@@ -394,14 +564,27 @@ function teacherMark(l,s){
   modal(`<h3 id="m-title">${esc(s.name)} · ${esc(fmtK(l.date))} ${esc(l.time)}</h3>
     <p>지금 상태: <b>${KST[l.status]}</b>${l.status==='hold'&&l.by?` (${l.by==='student'?'학생이 신청':'티처가 표시'})`:''}<br><span class="small">학생 시간: ${esc(local(l,s.tz))} · 홀드 ${h}/${TEACHER_LIMIT}</span></p>
     ${!can?`<p class="err">이번 달 홀드 ${TEACHER_LIMIT}회를 모두 썼어요. 더 필요하면 비호님께 문의하세요.</p>`:''}
-    <div class="acts">${opts.map(([k,t])=>`<button class="btn${k==='hold'?' red':k==='scheduled'?' line':''}" data-k="${k}"${k==='hold'&&!can?' disabled':''}>${t}</button>`).join('')}<button class="btn line" id="m-x">닫기</button></div>`);
+    <div class="acts">${opts.map(([k,t])=>`<button class="btn${k==='hold'?' red':k==='scheduled'?' line':''}" data-k="${k}"${k==='hold'&&!can?' disabled':''}>${t}</button>`).join('')}<button class="btn line" id="m-x">닫기</button></div>
+    ${l.status==='attended'?`<form id="f-fb" style="margin-top:20px;border-top:2px solid var(--line);padding-top:16px">
+      <h3>수업 피드백</h3>
+      <p class="small">디스코드로 보낸 피드백을 그대로 붙여 넣으면 학생의 일일 수업 평가서에 똑같이 보여요.</p>
+      <label class="field">수업 점수 (0~100)<input id="fb-score" type="number" min="0" max="100" inputmode="numeric" value="${l.score??''}"></label>
+      <label class="field">오늘 수업 코멘트 (디스코드 피드백)<textarea id="fb-text" data-no-i18n placeholder="Today's Class Feedback&#10;Topic: ...&#10;&#10;Grammar&#10;❌ ...&#10;✅ ...">${esc(l.fb||'')}</textarea></label>
+      <label class="field">다음 수업 코멘트<textarea id="fb-next" class="s" data-no-i18n>${esc(l.nx||'')}</textarea></label>
+      <div class="acts" style="margin-top:4px"><button class="btn red" type="submit">피드백 저장</button></div>
+    </form>`:''}`,l.status==='attended');
+  const f=$('f-fb');if(f)f.onsubmit=e=>{e.preventDefault();
+    const v=$('fb-score').value.trim();l.score=v===''?null:Math.max(0,Math.min(100,Number(v)));
+    l.fb=$('fb-text').value.trim();l.nx=$('fb-next').value.trim();
+    save();close();render();toast('피드백을 저장했어요. 학생 화면에 바로 보여요.')};
   document.querySelectorAll('#m-body [data-k]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.k,was=l.status;
-    if(was==='hold')removeMakeup(S,s.id);
+    if(was==='hold'){S.lessons=S.lessons.filter(x=>x.id!==l.mk||x.status!=='scheduled');delete l.mk;delete l.heldAt}
     l.status=k;
-    if(k==='hold'){l.by='teacher';addMakeup(S,s.id);note(S,['admin'],`${T(s.teacher).name} 티처가 ${s.name}의 ${fmtK(l.date)} ${l.time} 수업을 홀드했어요 (긴급). 이번 달 홀드 ${holds(s.id)}회.`)}
+    if(k==='hold'){l.by='teacher';l.heldAt=Date.now();addMakeup(S,s.id,l);note(S,['admin'],`${T(s.teacher).name} 티처가 ${s.name}의 ${fmtK(l.date)} ${l.time} 수업을 홀드했어요 (긴급). 이번 달 홀드 ${holds(s.id)}회.`)}
     else delete l.by;
-    save();close();render();toast(`${KST[k]}(으)로 표시했어요.`);
+    save();render();toast(`${KST[k]}(으)로 표시했어요.`);
+    if(k==='attended')teacherMark(l,s);else close();
   });
 }
 
@@ -444,7 +627,7 @@ function signup(){
 
 // ---- modal / toast ----
 let lastFocus=null;
-function modal(html){lastFocus=document.activeElement;$('m-body').innerHTML=html;$('modal').classList.add('on');const x=$('m-x');if(x)x.onclick=close;($('m-body').querySelector('input,button'))?.focus()}
+function modal(html,wide){if(!$('modal').classList.contains('on'))lastFocus=document.activeElement;$('m-body').innerHTML=html;$('m-body').classList.toggle('wide',!!wide);$('modal').classList.add('on');const x=$('m-x');if(x)x.onclick=close;($('m-body').querySelector('input,button'))?.focus()}
 function close(){$('modal').classList.remove('on');lastFocus?.focus?.()}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('on'))close()});
@@ -466,7 +649,7 @@ addEventListener('claude:export',e=>e.detail.setRows('.cal',S.lessons.sort(cmp).
 
 function start(d){
   try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
-  if(!S||S.ver!==1||!S.lessons)S=seed();
+  if(!S||S.ver!==2||!S.lessons)S=seed();
   if(d&&d.ui)Object.assign(ui,d.ui);
   render();
 }
