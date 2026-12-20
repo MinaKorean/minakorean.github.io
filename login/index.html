@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mina Korean log in</title>
+<meta name="claude:search" content="Log in and My page prototype for Mina Korean phone conversation calls. A student logs in, or picks a sample account, and sees their level, plan, fixed call times, next call, holds left and notes from the last call, with a link to the lesson calendar. Bright yellow and white student dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{--bg:#fff8d4;--sun:#ffd43b;--card:#fff;--ink:#1d1a12;--mute:#5b5442;--line:#efe2a8;--red:#e8443a;--soft:#fff0a8;--blue:#1f4fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Noto Sans KR",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,4.6vw,48px)}h2{font-size:24px}
+p{margin:0 0 1em}a{color:inherit}
+:is(a,button,input):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
+nav .in{display:flex;align-items:center;gap:16px;min-height:62px;padding-inline:max(5vw,16px)}
+.logo{font:800 26px "Baloo 2",sans-serif;text-decoration:none;white-space:nowrap}
+nav .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+nav .r a{text-decoration:none;font-weight:500}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.note{font-size:13px;color:var(--mute)}
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.login{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,30px)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.err{color:var(--red);font-size:14px;margin:0;min-height:1em}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.demo button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--sun);font:700 15px "Noto Sans KR";cursor:pointer;color:var(--ink)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:18px 0 6px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+.lv{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.tile.big{background:var(--sun);border-color:var(--ink)}
+.tile b.n{display:block;font:800 34px/1.05 "Baloo 2"}
+.tile span{color:var(--mute);font-size:15px}
+.tile.big span{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-top:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.fix{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fix s{color:var(--mute);text-decoration-color:var(--red)}
+.fix em{font-style:normal;font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="../">Mina Korean</a>
+  <div class="r"><a href="../calendar/">My lessons</a><a href="#" id="out" hidden>Log out</a></div>
+</div></nav>
+
+<main class="band">
+  <div class="wrap">
+    <section class="login" id="loginV">
+      <div>
+        <h1>Welcome back</h1>
+        <p class="ko" style="color:var(--mute)">다시 오신 걸 환영해요</p>
+        <p style="margin-top:16px;max-width:52ch">Log in to see your next call, your partner’s notes and your score card. New here? <a href="../#book">Book a level check</a> first.</p>
+      </div>
+      <div class="card">
+        <form id="f" novalidate>
+          <label>Email<input id="em" type="email" autocomplete="email" placeholder="emma@example.com"></label>
+          <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+        <div class="or">or try a sample student</div>
+        <div class="demo" id="demo"></div>
+        <p class="note" style="margin-top:14px">Prototype: sample accounts only. Nothing is sent to a server.</p>
+      </div>
+    </section>
+
+    <section id="meV" hidden>
+      <div class="hello">
+        <div><h1 id="hi"></h1><span class="lv" id="lv"></span></div>
+        <a class="btn line" href="../calendar/">Open my lesson calendar</a>
+      </div>
+      <div class="grid">
+        <div class="tile big"><span>Next call</span><b class="n" id="next"></b><span id="with"></span></div>
+        <div class="tile"><span>My plan</span><b class="n" id="plan"></b><span id="slot"></span></div>
+        <div class="tile"><span>Holds left this month</span><b class="n" id="holds"></b><span>Tell us 12 hours before</span></div>
+      </div>
+      <div class="two">
+        <div class="tile"><h2>Notes from your last call</h2><div id="fixes"></div></div>
+        <div class="tile"><h2>Score card</h2><div class="bars" id="bars"></div><p class="note" style="margin-top:12px" id="sc"></p></div>
+      </div>
+      <p class="note" style="margin-top:16px">Sample student data.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const users={
+ "emma@example.com":{name:"Emma",level:"Intermediate 1",len:20,days:[1,3,5],h:7,m:30,partner:"Jiwoo",holds:2,used:9,
+  fixes:[["친구가 만나서","친구를 만나서","만나다 takes 을/를."],["매워서 맛있었어요","매웠는데 맛있었어요","Use -는데 for “but”."]],
+  sc:[["Vocabulary",6],["Grammar",5],["Fluency",7],["Pronunciation",6],["Listening",7],["Confidence",8]],date:"Dec 1"},
+ "lucas@example.com":{name:"Lucas",level:"Beginner 2",len:30,days:[2,4],h:21,m:0,partner:"Minseo",holds:1,used:5,
+  fixes:[["저는 학생이에요 회사원","저는 회사원이에요","Keep one noun before 이에요/예요."],["어제 가요","어제 갔어요","Past events need the past tense -았/었어요."]],
+  sc:[["Vocabulary",3],["Grammar",2],["Fluency",3],["Pronunciation",4],["Listening",4],["Confidence",5]],date:"Nov 24"},
+ "sofia@example.com":{name:"Sofia",level:"Advanced 1",len:20,days:[0,2,6],h:9,m:0,partner:"Hyunwoo",holds:2,used:10,
+  fixes:[["회의가 연기됐어서","회의가 연기돼서","With -어서, don’t add the past tense."]],
+  sc:[["Vocabulary",8],["Grammar",7],["Fluency",8],["Pronunciation",7],["Listening",8],["Confidence",9]],date:"Dec 8"}
+};
+$('demo').innerHTML=Object.entries(users).map(([e,u])=>`<button type="button" data-e="${e}">${u.name} · ${u.level}</button>`).join('');
+
+const pad=n=>String(n).padStart(2,'0');
+const nextCall=u=>{
+  const k=new Date(Date.now()+9*3600e3);
+  for(let i=0;i<8;i++){
+    const d=new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()+i,u.h,u.m));
+    if(u.days.includes(d.getUTCDay())&&d>k)return `${i===0?'Today':i===1?'Tomorrow':DAYS[d.getUTCDay()]+' '+(d.getUTCMonth()+1)+'/'+d.getUTCDate()}, ${pad(u.h)}:${pad(u.m)}`;
+  }
+  return '';
+};
+const show=e=>{
+  const u=users[e];
+  if(!u){$('loginV').hidden=false;$('meV').hidden=true;$('out').hidden=true;return;}
+  const per=u.days.length*4;
+  $('hi').textContent=`안녕하세요, ${u.name}!`;
+  $('lv').textContent=u.level;
+  $('next').textContent=nextCall(u);
+  $('with').textContent=`with ${u.partner} · Korea time (KST) · on Discord`;
+  $('plan').textContent=`${u.days.length}× a week`;
+  $('slot').textContent=`${u.len} min · ${u.days.map(d=>DAYS[d]).join(', ')} ${pad(u.h)}:${pad(u.m)} KST · ${per-u.used} of ${per} calls left`;
+  $('holds').textContent=u.holds;
+  $('fixes').innerHTML=u.fixes.map(([a,b,c])=>`<div class="fix"><s>${esc(a)}</s><b>→ ${esc(b)}</b><em>${esc(c)}</em></div>`).join('');
+  $('bars').innerHTML=u.sc.map(([n,v])=>`<div class="bar"><span>${n}</span><i><u style="width:${v*10}%"></u></i><b>${v}</b></div>`).join('');
+  $('sc').textContent=`Last updated ${u.date}`;
+  $('loginV').hidden=true;$('meV').hidden=false;$('out').hidden=false;
+  try{localStorage.setItem('mk-user',e)}catch(_){}
+};
+$('demo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.e);});
+$('f').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const e=$('em').value.trim().toLowerCase();
+  if(!e||!$('pw').value){$('err').textContent='Please enter your email and password.';return;}
+  if(!users[e]){$('err').textContent='This prototype only knows the sample students below.';return;}
+  $('err').textContent='';$('pw').value='';show(e);
+});
+$('out').addEventListener('click',ev=>{ev.preventDefault();try{localStorage.removeItem('mk-user')}catch(_){}show('');});
+let saved='';try{saved=localStorage.getItem('mk-user')||''}catch(_){}
+show(saved);
+}
+</script>
+</body>
+</html>

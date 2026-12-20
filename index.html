@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mina Korean</title>
-<meta name="claude:search" content="Website for Mina Korean, phone conversation practice in 100% Korean with trained Korean university students, for foreign learners. Visitors pick a talk style, try a sample call with after-call notes, preview a level check score card from Beginner 1 to Advanced 2, compare 20 and 30 minute monthly plans in US dollars and book a $5 level check. Bright yellow language school landing page.">
+<meta name="claude:search" content="Website for Mina Korean, phone conversation practice almost entirely in Korean with real Koreans selected and trained by tutor Mina, for foreign learners. Visitors read why phone Korean helps, pick a talk style, try a sample call with after-call notes, preview a level check score card from Beginner 1 to Advanced 2, compare 20 and 30 minute monthly plans in US dollars and book a $5 level check. Bright yellow language school landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -33,7 +33,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .alt{background:var(--card)}
 
-nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
 nav .in{display:flex;align-items:center;gap:20px;min-height:62px;padding-inline:max(5vw,16px)}
 .logo{font:800 26px "Baloo 2",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo svg{width:32px;height:32px;flex:none}
@@ -41,7 +41,8 @@ nav .in{display:flex;align-items:center;gap:20px;min-height:62px;padding-inline:
 .links a{text-decoration:none;font-weight:500;white-space:nowrap;padding:8px 0}
 .links a:hover{text-decoration:underline}
 .links .cta{background:var(--red);color:#fff;padding:8px 16px;border-radius:999px}
-@media(max-width:760px){.links a:not(.cta,.mine){display:none}}
+.links .in-btn{border:2px solid var(--ink);padding:6px 14px;border-radius:999px}
+@media(max-width:760px){.links a:not(.cta,.in-btn){display:none}}
 
 .hero{background:var(--sun)}
 .hero .two{align-items:center}
@@ -60,6 +61,18 @@ nav .in{display:flex;align-items:center;gap:20px;min-height:62px;padding-inline:
 .vs ul{margin:8px 0 0;padding-left:18px}
 .vs div:not(.me) ul{color:var(--mute)}
 
+.pains{display:grid;gap:12px}
+.pains div{background:var(--bg);border:2px solid var(--line);border-left:6px solid var(--red);border-radius:16px;padding:16px 18px;display:grid;gap:2px}
+.pains span,.checks li{color:var(--mute);font-size:15px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px 14px 52px;position:relative}
+.checks li::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:#ffd43b;border:2px solid var(--ink)}
+.checks b{display:block;color:var(--ink);font-size:16px}
+.routine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:860px){.routine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.routine div{background:#ffd43b;color:#1d1a12;border:2px solid var(--ink);border-radius:20px;padding:20px}
+.routine b{display:block;font:800 30px/1 "Baloo 2"}
+.routine span{font-size:15px}
 .styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 @media(max-width:960px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.styles{grid-template-columns:minmax(0,1fr)}}
@@ -164,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="in">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e8443a"/><path d="M10 9c1-1 2.5-1 3 .3l1.2 3c.3.8 0 1.6-.6 2l-1.2.9a11 11 0 0 0 5 5l.9-1.2c.5-.6 1.3-.9 2-.6l3 1.2c1.3.5 1.3 2 .3 3l-1.3 1.3c-1 1-2.6 1.3-4 .7A18 18 0 0 1 8.4 14.2c-.6-1.4-.3-3 .7-4z" fill="#fff"/></svg>Mina Korean</a>
     <div class="links">
-      <a href="#styles">Talk styles</a><a href="#sample">Sample call</a><a href="#level">Level check</a><a href="#price">Pricing</a><a class="mine" href="https://minakorean.github.io/calendar/">My lessons</a>
+      <a href="#why">Why phone Korean</a><a href="#partners">Our partners</a><a href="#sample">Sample call</a><a href="#price">Pricing</a><a class="in-btn" href="login/">Log in</a>
       <a class="cta" href="#book">Book a level check</a>
     </div>
   </div>
@@ -173,17 +186,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <header class="band hero" id="top">
   <div class="wrap two">
     <div>
-      <h1>Phone Korean with a real Korean.</h1>
-      <span class="ko">진짜 한국 사람과 하는 전화 한국어</span>
-      <p class="lead">Not an app, not a lesson. A 20 or 30-minute phone call, 100% in Korean, with a trained Korean university student. You use the Korean you already learned, and it feels like you’re in Korea, wherever you are.</p>
+      <h1>You’ve learned so much Korean. Where do you get to use it?</h1>
+      <span class="ko">배운 한국어, 어디서 써 보세요?</span>
+      <p class="lead">Mina Korean is phone Korean: short calls with real Koreans who are selected and trained by Mina. Twenty or thirty minutes, almost all in Korean, slotted into your day like a morning coffee.</p>
       <div class="acts">
         <a class="btn red" href="#book">Book a $5 level check</a>
-        <a class="btn line" href="#sample">Try a sample call</a>
+        <a class="btn line" href="#why">See how it works</a>
       </div>
       <div class="facts">
-        <div><b>100%</b><span>In Korean</span></div>
-        <div><b>20 or 30</b><span>Minutes per call</span></div>
-        <div><b>7am–10pm</b><span>Korea time, weekends too</span></div>
+        <div><b>Real Koreans</b><span>Selected by Mina</span></div>
+        <div><b>95%+</b><span>Spoken in Korean</span></div>
+        <div><b>20 or 30</b><span>Minutes, 7am–10pm KST</span></div>
       </div>
     </div>
 
@@ -236,21 +249,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </header>
 
-<section class="band alt">
+<section class="band alt" id="why">
   <div class="wrap two">
     <div>
-      <h2>Speaking apps can’t surprise you. People can.</h2>
-      <span class="ko">배우는 시간이 아니라, 배운 걸 써먹는 시간</span>
-      <p style="margin-top:16px">Speaking apps are everywhere now, but real conversations are messy: people laugh, change the subject and ask things you didn’t expect. Our calls are not lessons. You already learned Korean, and this is where you use it with someone who speaks it every day.</p>
+      <h2>Lots of input. Nowhere to output.</h2>
+      <span class="ko">배우기는 많이 배우는데, 쓸 데가 없어요</span>
+      <p style="margin-top:16px">This started with Mina’s own students. They learned a lot in their 1:1 lessons, but outside class there was no one to talk to. No Korean friends nearby, not living in Korea, and the vocabulary slowly faded.</p>
+      <p>Many tried language-exchange apps. What they found was a different problem.</p>
     </div>
-    <div class="vs">
-      <div><h3>Speaking app</h3><ul><li>Predictable replies</li><li>Forgets you after the chat</li><li>You practise lines</li></ul></div>
-      <div class="me"><h3>Mina Korean call</h3><ul><li>A real Korean student</li><li>Remembers your week and your plans</li><li>You have a conversation</li></ul></div>
+    <div class="pains">
+      <div><b>Creepy messages</b><span>People who aren’t there to talk about Korean.</span></div>
+      <div><b>Ghost accounts</b><span>Profiles that never reply, however excited you were to write.</span></div>
+      <div><b>No structure</b><span>Chats that fizzle out after “hi, where are you from?”</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="styles">
+<section class="band" id="partners">
+  <div class="wrap two">
+    <div>
+      <h2>So we built a safe place to talk with real Koreans.</h2>
+      <span class="ko">믿을 수 있는 한국 사람과의 대화</span>
+      <p style="margin-top:16px">Every partner is chosen by Mina through an interview and trained in her way of teaching before their first call. They are not here to lecture. They are here to talk with you, back and forth, the way Koreans really talk.</p>
+    </div>
+    <ul class="checks">
+      <li><b>Selected by Mina</b>Every partner passes an interview with her.</li>
+      <li><b>Trained by Mina</b>They learn how to keep you talking and when to correct you.</li>
+      <li><b>Patient and kind</b>Pauses and mistakes are welcome. Nobody rushes you.</li>
+      <li><b>Careful feedback</b>Notes after every call, so you know what to fix.</li>
+      <li><b>95%+ in Korean</b>A little English when you’re truly stuck, then straight back to Korean.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap two">
+    <div>
+      <h2>Why a real person, not an AI app?</h2>
+      <span class="ko">진짜 사람이라서 다른 점</span>
+      <p style="margin-top:16px">AI speaking apps are everywhere, and they are useful for drills. But the Korean you’ll hear in Korea comes with nuance, slang, jokes and a mood that changes with the person. You only learn to handle that by talking to people.</p>
+    </div>
+    <div class="vs">
+      <div><h3>AI speaking app</h3><ul><li>Polite, predictable replies</li><li>Textbook expressions</li><li>Forgets you after the chat</li></ul></div>
+      <div class="me"><h3>A real Korean</h3><ul><li>Reacts, laughs, changes the subject</li><li>Real nuance and everyday expressions</li><li>Remembers your week and your plans</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Why the phone? Ask any Korean.</h2>
+    <span class="ko">한국에서 전화 영어가 인기인 이유</span>
+    <p style="margin-top:16px">In Korea, “phone English” is a habit for busy people. No commute to a school, no camera, no setting up a laptop. Koreans do it on the way to work, while driving, or while getting ready in the morning. It is the efficient Korean way to speak more, and now it works for Korean too.</p>
+    <div class="routine" id="routine"></div>
+  </div>
+</section>
+
+<section class="band alt" id="styles">
   <div class="wrap">
     <h2>Choose how you want to talk</h2>
     <span class="ko">대화 스타일 고르기</span>
@@ -260,7 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </section>
 
-<section class="band alt" id="sample">
+<section class="band" id="sample">
   <div class="wrap">
     <h2>Try a sample call</h2>
     <span class="ko">통화 맛보기와 통화 후 피드백</span>
@@ -284,7 +339,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <p style="margin-top:16px">A 20-minute call for $5. With your consent it is recorded, and each skill gets a score from 0 to 10. Your average places you on one of six levels, with a short note on every skill.</p>
       <p>Book a plan within 7 days and the $5 comes off your first month.</p>
       <div class="ladder" id="ladder" aria-hidden="true"></div>
-      <div class="rule"><b>Open to Beginner 2 and up</b><span>Calls are 100% in Korean, so you need to follow Korean spoken slowly. If your result is Beginner 1, we’ll point you to Mina’s regular lessons to build up first.</span></div>
+      <div class="rule"><b>Open to Beginner 2 and up</b><span>Calls are almost all in Korean, so you need to follow Korean spoken slowly. If your result is Beginner 1, we’ll point you to Mina’s regular lessons to build up first.</span></div>
     </div>
     <div class="res">
       <div class="top">
@@ -357,7 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <footer class="band" style="padding-block:32px">
   <div class="wrap">
     <a class="logo" href="#top">Mina Korean</a>
-    <span>Phone Korean with a real Korean.</span>
+    <span>Phone Korean with real Koreans, selected by Mina.</span>
     <span>© 2026 Mina Korean</span>
   </div>
 </footer>
@@ -373,6 +428,7 @@ const sty=[
  ["Real-life situations","Practise the calls you’ll make in Korea: booking, ordering, deliveries, the doctor.","여보세요, 예약하려고 하는데요.","Hello, I’d like to make a booking."],
  ["My interests","K-dramas, K-pop, your job, your hobby. Talk about what you already love.","요즘 무슨 드라마 봐요?","What drama are you watching these days?"]
 ];
+$('routine').innerHTML=[["7:30","On the bus or train to work"],["8:10","Driving, hands free"],["7:00","Getting ready in the morning"],["21:00","A walk after dinner"]].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
 $('sty').innerHTML=sty.map(([n,d,k,e])=>`<div class="sty"><h3>${n}</h3><p>${d}</p><div class="say">${k}<small>${e}</small></div></div>`).join('');
 
 const topics={
@@ -434,7 +490,7 @@ $('l30').addEventListener('click',()=>{len=30;drawPlans();});
 drawPlans();
 
 const qs=[
- ["Who will I talk to?","Korean university students who we interview and train. You keep the same partner each week, so they get to know you."],
+ ["Who will I talk to?","A real Korean who passed an interview with Mina and was trained by her. You keep the same partner each week, so they get to know you."],
  ["Why only in Korean?","These calls are for using Korean, not learning it from scratch. Staying in Korean the whole time is what makes it feel like being in Korea."],
  ["What if my level is Beginner 1?","Calls would be hard to follow for now. We’ll suggest Mina’s regular lessons, and you can take the level check again later."],
  ["Why Discord?","It’s free, works on phones and computers, and keeps your call times and notes in one place."],
