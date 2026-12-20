@@ -27,7 +27,7 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 .btn.red{background:var(--red);color:#fff}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .small{font-size:13px;color:var(--mute)}
-nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--ink)}
 nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:62px;padding:8px max(5vw,16px)}
 .logo{font:800 24px "Baloo 2",sans-serif;text-decoration:none;color:inherit;white-space:nowrap}
 .tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
@@ -97,7 +97,7 @@ th{font-size:13px;color:var(--mute)}
 </head>
 <body>
 <nav><div class="in">
-  <a class="logo" href="https://minakorean.github.io/">Mina Korean</a>
+  <a class="logo" href="../">Mina Korean</a>
   <div class="tabs" role="tablist">
     <a href="#student" id="tab-student">Student</a>
     <a href="#teacher" id="tab-teacher">Teacher <span class="badge" id="b-teacher" hidden></span></a>
@@ -120,6 +120,46 @@ th{font-size:13px;color:var(--mute)}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="card" id="m-body"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+window.I18N={
+"@title":"Mina Korean 내 수업",
+"Student":"학생","Teacher":"티처","Admin":"관리자","My lessons":"내 수업","Viewing as":"학생 보기","New student sign-up":"신규 학생 가입",
+"This month":"이번 달","Attended":"출석","No-shows":"결석","Holds used":"사용한 홀드","Lessons left":"남은 수업","Period":"기간",
+"Mon":"월","Tue":"화","Wed":"수","Thu":"목","Fri":"금","Sat":"토","Sun":"일",
+"Scheduled":"예정","No-show":"결석","Hold":"홀드","Hold (lesson moved to the end)":"홀드 (기간 끝으로 이동)",
+"Tap a scheduled lesson to put it on hold.":"예정된 수업을 누르면 홀드할 수 있어요.",
+"Next call":"다음 통화","your time":"(내 시간)","No upcoming calls.":"예정된 통화가 없어요.","No lessons yet.":"아직 수업이 없어요.",
+"Hold policy":"홀드 규정","holds left this month.":"회 남았어요 (이번 달 홀드).","hold left this month.":"회 남았어요 (이번 달 홀드).",
+"You can hold up to 2 lessons a month.":"한 달에 2회까지 홀드할 수 있어요.",
+"Place a hold at least 12 hours before the call.":"통화 12시간 전까지 홀드해 주세요.",
+"A held lesson is not lost. It moves to the end of your month.":"홀드한 수업은 없어지지 않고 그달 끝으로 옮겨져요.",
+"Missing a call without a hold counts as a used lesson.":"홀드 없이 빠진 통화는 사용한 것으로 쳐요.",
+"Something urgent? Message your teacher directly.":"급한 일이 있으면 티처에게 바로 메시지를 보내 주세요.",
+"Prototype with sample students. Changes stay in this browser only.":"예시 학생으로 만든 시안이에요. 변경 내용은 이 브라우저에만 저장돼요.",
+"Reset sample data":"예시 데이터 초기화","Sample data reset.":"예시 데이터를 초기화했어요.",
+"Hold this lesson?":"이 수업을 홀드할까요?","Hold lesson":"홀드하기","Cancel":"취소","OK":"확인",
+"The lesson moves to the end of your month. You will have":"수업은 그달 끝으로 옮겨져요. 남는 홀드:",
+"holds left. Your teacher is told right away.":"회. 티처에게 바로 알려요.","hold left. Your teacher is told right away.":"회. 티처에게 바로 알려요.",
+"This call has already started.":"이미 시작된 통화예요.",
+"Holds close 12 hours before the call. Please message your teacher.":"홀드는 통화 12시간 전에 마감돼요. 티처에게 메시지를 보내 주세요.",
+"You have used your 2 holds this month. Please message your teacher.":"이번 달 홀드 2회를 모두 썼어요. 티처에게 메시지를 보내 주세요.",
+"Language":"언어"
+};
+(()=>{
+const D={Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'},M={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+const t=x=>!x?'':' '+x.replace(/^(\d+):(\d\d) (AM|PM)$/,(m,h,mi,ap)=>`${ap==='AM'?'오전':'오후'} ${h}:${mi}`);
+const d=(w,mo,dd,tm)=>`${M[mo]}/${dd} (${D[w]})${t(tm)}`;
+const DT='(Sun|Mon|Tue|Wed|Thu|Fri|Sat), (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d+)';
+window.I18N_RE=[
+ [new RegExp('^'+DT+' – '+DT+'$'),(m,a,b,c,e,f,g)=>d(a,b,c)+' – '+d(e,f,g)],
+ [new RegExp('^'+DT+', (\\d\\d:\\d\\d) Korea time$'),(m,a,b,c,tm)=>d(a,b,c)+' '+tm+' (한국 시간)'],
+ [new RegExp('^'+DT+'(?:, (\\d+:\\d\\d [AP]M))?$'),(m,a,b,c,tm)=>d(a,b,c,tm)],
+ [/^(\d+)-min calls with (.+) on (.+) · times shown in Korea time and (.+) time$/,"$2 티처와 $1분 통화 · $3 · 한국 시간과 $4 시간으로 표시"],
+ [/^Held\. (.+) has been notified\.$/,"홀드했어요. $1 티처에게 알렸어요."]
+];
+})();
+</script>
+<script src="../i18n.js"></script>
 <script>
 {
 const KEY='minaHoldDemo.v1';
@@ -151,10 +191,10 @@ function seed(){
   let mon=addDays(today,-((dow(today)+6)%7)-14); // Monday two weeks ago
   const teachers=[{id:'t1',name:'Jiwoo'},{id:'t2',name:'Hana'}];
   const students=[
-    {id:'s1',name:'Emma Carter',country:'United States',tz:'America/New_York',teacher:'t1',len:30,days:[2,4],time:'08:00',count:8,consent:true,app:'Teams',start:mon},
-    {id:'s2',name:'Liam Walsh',country:'Australia',tz:'Australia/Sydney',teacher:'t1',len:20,days:[1,3,5],time:'19:00',count:12,consent:true,app:'KakaoTalk',start:mon},
-    {id:'s3',name:'Sofia Becker',country:'Germany',tz:'Europe/Berlin',teacher:'t2',len:30,days:[3,6],time:'21:00',count:8,consent:true,app:'Teams',start:addDays(mon,2)},
-    {id:'s4',name:'Chloe Martin',country:'France',tz:'Europe/Paris',teacher:'t2',len:20,days:[2,6],time:'20:30',count:8,consent:false,app:'KakaoTalk',start:addDays(mon,1)}
+    {id:'s1',name:'Emma Carter',country:'United States',tz:'America/New_York',teacher:'t1',len:30,days:[2,4],time:'08:00',count:8,consent:true,app:'Discord',start:mon},
+    {id:'s2',name:'Liam Walsh',country:'Australia',tz:'Australia/Sydney',teacher:'t1',len:20,days:[1,3,5],time:'19:00',count:12,consent:true,app:'Discord',start:mon},
+    {id:'s3',name:'Sofia Becker',country:'Germany',tz:'Europe/Berlin',teacher:'t2',len:30,days:[3,6],time:'21:00',count:8,consent:true,app:'Discord',start:addDays(mon,2)},
+    {id:'s4',name:'Chloe Martin',country:'France',tz:'Europe/Paris',teacher:'t2',len:20,days:[2,6],time:'20:30',count:8,consent:false,app:'Discord',start:addDays(mon,1)}
   ];
   const lessons=[];const now=Date.now();
   for(const s of students){
@@ -251,7 +291,7 @@ function vStudent(){
   const s=S.students.find(x=>x.id===ui.sid)||S.students[0];ui.sid=s.id;
   $('title').textContent='My lessons';
   $('sub').textContent=`${s.len}-min calls with ${T(s.teacher).name} on ${s.app} · times shown in Korea time and ${s.country} time`;
-  $('who').innerHTML=`<label class="small" for="pick-s">Viewing as</label><select id="pick-s">${S.students.map(x=>`<option value="${x.id}"${x.id===s.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn red" id="signup">New student sign-up</button>`;
+  $('who').innerHTML=`<label class="small" for="pick-s">Viewing as</label><select id="pick-s">${S.students.map(x=>`<option value="${x.id}"${x.id===s.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select><a class="btn red" href="../login/#signup">New student sign-up</a>`;
   const h=holds(s.id);const left=Math.max(0,STUDENT_LIMIT-h);
   const next=lessonsOf(s.id).find(l=>l.status==='scheduled'&&abs(l.date,l.time)>Date.now());
   $('view').innerHTML=`<div class="grid">
@@ -270,7 +310,6 @@ function vStudent(){
         </ol></section>
     </div></div>`;
   $('pick-s').onchange=e=>{ui.sid=e.target.value;render()};
-  $('signup').onclick=signup;
 }
 function vTeacher(){
   const t=T(ui.tid);

@@ -42,7 +42,7 @@ nav .in{display:flex;align-items:center;gap:20px;min-height:62px;padding-inline:
 .links a:hover{text-decoration:underline}
 .links .cta{background:var(--red);color:#fff;padding:8px 16px;border-radius:999px}
 .links .in-btn{border:2px solid var(--ink);padding:6px 14px;border-radius:999px}
-@media(max-width:760px){.links a:not(.cta,.in-btn){display:none}}
+@media(max-width:760px){.links a:not(.cta,.in-btn){display:none}.links{gap:12px}}
 
 .hero{background:var(--sun)}
 .hero .two{align-items:center}
@@ -177,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="in">
     <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e8443a"/><path d="M10 9c1-1 2.5-1 3 .3l1.2 3c.3.8 0 1.6-.6 2l-1.2.9a11 11 0 0 0 5 5l.9-1.2c.5-.6 1.3-.9 2-.6l3 1.2c1.3.5 1.3 2 .3 3l-1.3 1.3c-1 1-2.6 1.3-4 .7A18 18 0 0 1 8.4 14.2c-.6-1.4-.3-3 .7-4z" fill="#fff"/></svg>Mina Korean</a>
     <div class="links">
-      <a href="#why">Why phone Korean</a><a href="#partners">Our partners</a><a href="#sample">Sample call</a><a href="#price">Pricing</a><a class="in-btn" href="login/">Log in</a>
+      <a href="#why">Why phone Korean</a><a href="#partners">Our partners</a><a href="#sample">Sample call</a><a href="#price">Pricing</a><a class="in-btn" href="login/#login">Log in</a><a href="login/#signup">Sign up</a><span data-lang-slot></span>
       <a class="cta" href="#book">Book a level check</a>
     </div>
   </div>
@@ -418,6 +418,108 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </footer>
 
 <script>
+window.I18N={
+"@title":"Mina Korean 전화 한국어",
+"Why phone Korean":"왜 전화 한국어인가","Our partners":"파트너 소개","Sample call":"샘플 통화","Pricing":"요금","Log in":"로그인","Sign up":"회원가입","Book a level check":"레벨 테스트 신청",
+"You’ve learned so much Korean. Where do you get to use it?":"한국어, 열심히 배웠는데 어디서 써 보세요?",
+"Mina Korean is phone Korean: short calls with real Koreans who are selected and trained by Mina. Twenty or thirty minutes, almost all in Korean, slotted into your day like a morning coffee.":"Mina Korean은 전화 한국어예요. 미나쌤이 직접 뽑고 훈련한 진짜 한국 사람과 짧게 통화해요. 20분이나 30분, 거의 한국어로만, 아침 커피처럼 하루 일과 속에 쏙 들어가요.",
+"Book a $5 level check":"$5 레벨 테스트 신청","See how it works":"어떻게 하는지 보기",
+"Real Koreans":"진짜 한국 사람","Selected by Mina":"미나쌤이 직접 선발","Spoken in Korean":"한국어로 대화","Minutes, 7am–10pm KST":"분, 한국 시간 오전 7시~오후 10시",
+"Talk partner":"대화 파트너","On call · 12:48":"통화 중 · 12:48",
+"Lots of input. Nowhere to output.":"인풋은 많은데, 아웃풋할 곳이 없어요.",
+"This started with Mina’s own students. They learned a lot in their 1:1 lessons, but outside class there was no one to talk to. No Korean friends nearby, not living in Korea, and the vocabulary slowly faded.":"시작은 미나쌤의 학생들이었어요. 1:1 수업에서 많이 배우지만 수업 밖에서는 말할 상대가 없었어요. 주변에 한국인 친구도 없고, 한국에 사는 것도 아니어서 배운 단어가 점점 잊혀 갔죠.",
+"Many tried language-exchange apps. What they found was a different problem.":"그래서 언어교환 앱을 써 봤지만, 거기엔 다른 문제가 있었어요.",
+"Creepy messages":"불쾌한 메시지","People who aren’t there to talk about Korean.":"한국어가 아닌 다른 목적으로 접근하는 사람들",
+"Ghost accounts":"유령 계정","Profiles that never reply, however excited you were to write.":"설레서 먼저 연락해도 답이 없는 계정들",
+"No structure":"흐지부지 끝나는 대화","Chats that fizzle out after “hi, where are you from?”":"“안녕, 어디서 왔어?” 다음엔 이어지지 않는 대화",
+"So we built a safe place to talk with real Koreans.":"그래서 믿을 수 있는 한국 사람과 대화하는 곳을 만들었어요.",
+"Every partner is chosen by Mina through an interview and trained in her way of teaching before their first call. They are not here to lecture. They are here to talk with you, back and forth, the way Koreans really talk.":"모든 파트너는 미나쌤과의 면접으로 선발되고, 첫 통화 전에 미나쌤의 방식으로 훈련을 받아요. 일방적으로 가르치는 사람이 아니라, 한국 사람끼리 하듯 티키타카로 대화하는 사람이에요.",
+"Every partner passes an interview with her.":"모든 파트너가 미나쌤의 면접을 통과해요.","Trained by Mina":"미나쌤의 트레이닝",
+"They learn how to keep you talking and when to correct you.":"학생이 계속 말하게 하는 법과 고쳐 줄 타이밍을 배워요.",
+"Patient and kind":"인내심과 친절함","Pauses and mistakes are welcome. Nobody rushes you.":"머뭇거려도, 틀려도 괜찮아요. 아무도 재촉하지 않아요.",
+"Careful feedback":"꼼꼼한 피드백","Notes after every call, so you know what to fix.":"통화마다 피드백을 보내 드려서 무엇을 고칠지 알 수 있어요.",
+"95%+ in Korean":"95% 이상 한국어","A little English when you’re truly stuck, then straight back to Korean.":"정말 막힐 때만 영어를 조금 쓰고, 바로 한국어로 돌아와요.",
+"Why a real person, not an AI app?":"왜 AI 앱이 아니라 사람일까요?",
+"AI speaking apps are everywhere, and they are useful for drills. But the Korean you’ll hear in Korea comes with nuance, slang, jokes and a mood that changes with the person. You only learn to handle that by talking to people.":"AI 스피킹 앱은 많고, 반복 연습에는 좋아요. 하지만 한국에서 실제로 듣는 한국어에는 뉘앙스, 유행어, 농담, 사람마다 다른 분위기가 있어요. 그건 사람과 이야기해야만 익힐 수 있어요.",
+"AI speaking app":"AI 스피킹 앱","Polite, predictable replies":"예의 바르고 뻔한 대답","Textbook expressions":"교과서 같은 표현","Forgets you after the chat":"대화가 끝나면 나를 잊어요",
+"A real Korean":"진짜 한국 사람","Reacts, laughs, changes the subject":"반응하고, 웃고, 화제를 바꿔요","Real nuance and everyday expressions":"진짜 뉘앙스와 일상 표현","Remembers your week and your plans":"내 한 주와 계획을 기억해요",
+"Why the phone? Ask any Korean.":"왜 전화일까요? 한국 사람에게 물어보세요.",
+"In Korea, “phone English” is a habit for busy people. No commute to a school, no camera, no setting up a laptop. Koreans do it on the way to work, while driving, or while getting ready in the morning. It is the efficient Korean way to speak more, and now it works for Korean too.":"한국에서 ‘전화 영어’는 바쁜 사람들의 습관이에요. 학원에 갈 필요도, 카메라도, 노트북도 필요 없어요. 출근길에, 운전하면서, 아침 준비를 하면서 해요. 효율을 중시하는 한국식 말하기 연습을 이제 한국어로 해 보세요.",
+"On the bus or train to work":"출근길 버스나 지하철에서","Driving, hands free":"운전하면서 핸즈프리로","Getting ready in the morning":"아침에 준비하면서","A walk after dinner":"저녁 먹고 산책하면서",
+"Choose how you want to talk":"대화 스타일 고르기","Pick a style when you sign up. You can switch any time with your partner.":"가입할 때 스타일을 고르고, 언제든 파트너와 바꿀 수 있어요.",
+"Diary talk":"일기처럼 말하기","Talk about your day, yesterday or last week, like keeping a diary out loud.":"오늘, 어제, 지난주 이야기를 소리 내어 쓰는 일기처럼 나눠요.",
+"Random topics":"랜덤 주제","Your partner brings a new topic each call. Food, travel, dating, school, anything.":"파트너가 매번 새 주제를 가져와요. 음식, 여행, 연애, 학교, 뭐든지요.",
+"Real-life situations":"실생활 상황","Practise the calls you’ll make in Korea: booking, ordering, deliveries, the doctor.":"한국에서 하게 될 전화를 연습해요. 예약, 주문, 택배, 병원.",
+"My interests":"내 관심사","K-dramas, K-pop, your job, your hobby. Talk about what you already love.":"드라마, K-pop, 일, 취미. 이미 좋아하는 것으로 이야기해요.",
+"Every call ends with a few minutes of corrections, so you know what to say better next time.":"모든 통화는 몇 분간의 교정으로 마무리해서, 다음엔 더 잘 말할 수 있어요.",
+"Try a sample call":"샘플 통화 들어 보기","Tap a bubble to see the meaning":"말풍선을 누르면 영어 뜻이 보여요","After-call notes":"통화 후 피드백","sent after every call":"통화마다 보내 드려요",
+"Start with a level check":"레벨 테스트부터 시작해요",
+"A 20-minute call for $5. With your consent it is recorded, and each skill gets a score from 0 to 10. Your average places you on one of six levels, with a short note on every skill.":"20분 통화, $5예요. 동의하시면 녹음하고, 항목별로 0~10점을 매겨요. 평균 점수로 여섯 단계 중 레벨이 정해지고, 항목마다 짧은 피드백을 드려요.",
+"Book a plan within 7 days and the $5 comes off your first month.":"7일 안에 요금제를 신청하면 $5를 첫 달 요금에서 빼 드려요.",
+"Open to Beginner 2 and up":"Beginner 2 이상부터 참여할 수 있어요",
+"Calls are almost all in Korean, so you need to follow Korean spoken slowly. If your result is Beginner 1, we’ll point you to Mina’s regular lessons to build up first.":"통화는 거의 한국어로만 하기 때문에 천천히 말하면 알아들을 수 있어야 해요. Beginner 1이 나오면 미나쌤 정규 수업으로 먼저 안내해 드려요.",
+"Sample score card · move the sliders":"점수표 예시 · 슬라이더를 움직여 보세요","/ 10 average":"/ 10 평균",
+"Vocabulary":"어휘","Grammar":"문법","Fluency":"유창성","Pronunciation":"발음","Listening":"듣기","Confidence":"자신감",
+"Build everyday words first: food, time, family, places.":"음식, 시간, 가족, 장소 같은 일상 단어부터 늘려요.",
+"Good range. Start using linking words like 그래서 and 그런데.":"어휘가 넉넉해요. 그래서, 그런데 같은 연결어를 써 보세요.",
+"Rich vocabulary. Try idioms and set phrases to sound native.":"어휘가 풍부해요. 관용 표현으로 더 자연스럽게 말해 보세요.",
+"Practise the -요 present and past endings until they feel automatic.":"-요 현재형과 과거형이 자연스럽게 나올 때까지 연습해요.",
+"Solid basics. Work on connecting clauses with -고, -서 and -는데.":"기초가 탄탄해요. -고, -서, -는데로 문장을 이어 보세요.",
+"Accurate and flexible. Polish honorifics and indirect speech.":"정확하고 유연해요. 높임말과 간접 화법을 다듬어 보세요.",
+"Pauses are long. Regular calls will build your speaking rhythm.":"멈추는 시간이 길어요. 꾸준한 통화로 말하는 리듬을 만들어요.",
+"You keep the conversation going. Aim for longer answers.":"대화를 잘 이어가요. 대답을 조금 더 길게 해 보세요.",
+"Smooth and natural. Push into debates and storytelling.":"매끄럽고 자연스러워요. 토론과 이야기하기에 도전해 보세요.",
+"Focus on vowel pairs like ㅓ/ㅗ and ㅐ/ㅔ.":"ㅓ/ㅗ, ㅐ/ㅔ 같은 모음 구분에 집중해요.",
+"Clear overall. Watch sound changes such as 합니다 → [함니다].":"전체적으로 또렷해요. 합니다 → [함니다] 같은 발음 변화에 주의해요.",
+"Very clear. Work on natural intonation at the end of sentences.":"아주 또렷해요. 문장 끝 억양을 자연스럽게 다듬어 보세요.",
+"Ask your partner to slow down: 천천히 말해 주세요.":"‘천천히 말해 주세요’라고 부탁해도 괜찮아요.",
+"You follow most of the call. Practise with faster speech.":"대부분 알아들어요. 더 빠른 말로 연습해 보세요.",
+"You catch almost everything, even casual speech.":"편한 말투까지 거의 다 알아들어요.",
+"Mistakes are fine. Try answering before translating in your head.":"틀려도 괜찮아요. 머릿속으로 번역하기 전에 먼저 대답해 보세요.",
+"You respond well. Try asking your partner questions back.":"대답을 잘해요. 파트너에게 질문도 해 보세요.",
+"Confident and engaging. You lead the conversation.":"자신감 있고 대화를 이끌어요.",
+"Ready for calls. Pick a plan and a talk style.":"통화를 시작할 수 있어요. 요금제와 대화 스타일을 골라 보세요.",
+"Not ready for calls yet. Mina’s regular lessons are the best next step.":"아직 통화는 어려워요. 미나쌤 정규 수업을 먼저 추천해요.",
+"Monthly plans":"월 요금제","20-minute calls":"20분 통화","30-minute calls":"30분 통화",
+"Twice a week":"주 2회","Three times a week":"주 3회","/ month":"/ 월",
+"Same partner, fixed times":"같은 파트너, 고정 시간","Notes after every call":"통화마다 피드백","Monthly score card":"매달 점수표","Book a level check first":"레벨 테스트 먼저 신청하기",
+"Most talk time":"가장 많이 말해요","Coming soon":"준비 중","Plus call report":"Plus 통화 리포트","Optional add-on":"선택 추가 옵션",
+"How much you talked compared with your partner":"파트너와 비교한 나의 발화량","Grammar you got wrong, and whether it keeps coming back":"틀린 문법과, 같은 실수가 반복되는지","Better ways to say what you said":"내가 한 말을 더 자연스럽게 하는 법","New words from the call":"통화에서 나온 새 단어",
+"Calls are recorded only if you opt in, and recordings are used only for your report.":"원하는 분만 녹음하고, 녹음은 리포트에만 사용해요.",
+"Same partner, same time every week. Choose times from 7am to 10pm Korea time, weekends included.":"매주 같은 파트너, 같은 시간. 한국 시간 오전 7시~오후 10시, 주말도 가능해요.",
+"Level check":"레벨 테스트","A 20-minute call for $5, with your score card afterward.":"20분 통화 $5, 끝나면 점수표를 드려요.",
+"Pick a plan":"요금제 고르기","20 or 30 minutes, two or three times a week, at fixed times.":"20분 또는 30분, 주 2회나 3회, 고정 시간으로.",
+"Join on Discord":"Discord로 참여","Free voice calls on your phone or computer. Just pick up.":"휴대폰이나 컴퓨터로 무료 음성 통화. 받기만 하면 돼요.",
+"Talk and improve":"말하면서 늘기","Notes after every call, and a new score card each month.":"통화마다 피드백, 매달 새 점수표.",
+"Questions":"자주 묻는 질문",
+"Who will I talk to?":"누구와 통화하나요?","A real Korean who passed an interview with Mina and was trained by her. You keep the same partner each week, so they get to know you.":"미나쌤의 면접을 통과하고 트레이닝을 받은 한국 사람이에요. 매주 같은 파트너라서 서로 잘 알게 돼요.",
+"Why only in Korean?":"왜 한국어로만 하나요?","These calls are for using Korean, not learning it from scratch. Staying in Korean the whole time is what makes it feel like being in Korea.":"처음부터 배우는 시간이 아니라 배운 한국어를 써 보는 시간이에요. 끝까지 한국어로 해야 한국에 있는 것 같은 느낌이 나요.",
+"What if my level is Beginner 1?":"Beginner 1이 나오면요?","Calls would be hard to follow for now. We’ll suggest Mina’s regular lessons, and you can take the level check again later.":"지금은 통화를 따라가기 어려워요. 미나쌤 정규 수업을 안내해 드리고, 나중에 다시 레벨 테스트를 볼 수 있어요.",
+"Why Discord?":"왜 Discord인가요?","It’s free, works on phones and computers, and keeps your call times and notes in one place.":"무료이고, 휴대폰과 컴퓨터에서 모두 되며, 통화 시간과 피드백을 한곳에서 볼 수 있어요.",
+"What if I can’t make a call?":"통화를 못 하게 되면요?","You can put up to 2 calls a month on hold if you tell us at least 12 hours before. Held calls are added at the end of your month. A missed call without notice counts as used.":"12시간 전까지 알려 주시면 한 달에 2회까지 홀드할 수 있어요. 홀드한 통화는 그달 끝에 추가돼요. 연락 없이 빠진 통화는 사용한 것으로 쳐요.",
+"Can I change my time or partner?":"시간이나 파트너를 바꿀 수 있나요?","Yes. Message us before your call and we’ll help you find a new slot or partner.":"네. 통화 전에 메시지를 주시면 새 시간이나 파트너를 찾아 드려요.",
+"Do I need a camera?":"카메라가 필요한가요?","No. It’s a voice call, so you can talk from the bus, a walk, or your kitchen.":"아니요. 음성 통화라서 버스에서도, 산책하면서도, 부엌에서도 할 수 있어요.",
+"Book your level check":"레벨 테스트 신청","Tell us a little about you. We’ll reply within a day with a time for your 20-minute level check and a payment link.":"간단히 알려 주세요. 하루 안에 20분 레벨 테스트 시간과 결제 링크를 보내 드려요.",
+"Your name":"이름","Email or Discord username":"이메일 또는 Discord 아이디","Your Korean now":"지금 한국어 실력","Your time zone":"사는 곳 시간대","Talk style you’d like":"원하는 대화 스타일","Anything you want your partner to know?":"파트너에게 알려 주고 싶은 것",
+"I agree that my level check call is recorded. The recording is used only to prepare my score card.":"레벨 테스트 통화 녹음에 동의합니다. 녹음은 점수표 작성에만 사용됩니다.",
+"Request my level check":"레벨 테스트 신청하기","Phone Korean with real Koreans, selected by Mina.":"미나쌤이 선발한 진짜 한국 사람과 하는 전화 한국어",
+"Choose one":"선택해 주세요","I understand slow, simple Korean":"천천히 말하는 쉬운 한국어는 알아들어요","I can handle everyday conversations":"일상 대화는 할 수 있어요","I’m comfortable but want to sound natural":"편하게 말하지만 더 자연스러워지고 싶어요","Not sure":"잘 모르겠어요",
+"US Eastern (ET)":"미국 동부 (ET)","US Central (CT)":"미국 중부 (CT)","US Pacific (PT)":"미국 서부 (PT)","UK (GMT)":"영국 (GMT)","Central Europe (CET)":"중부 유럽 (CET)","Australia East (AEST)":"호주 동부 (AEST)","Korea (KST)":"한국 (KST)","Other":"기타",
+"Please agree to the recording so we can prepare your score card.":"점수표를 만들 수 있도록 녹음에 동의해 주세요.",
+"We’ll contact you at":"","This is a preview site, so the form is not sent yet.":"미리보기 사이트라 신청서는 아직 전송되지 않아요.",
+"Talk styles":"대화 스타일","Language":"언어","Call length":"통화 길이","Topic":"주제","Talk style":"대화 스타일","Main":"메인"
+};
+window.I18N_RE=[
+[/^(\d+) calls a month · (\d+) minutes each$/,"월 $1회 · 회당 $2분"],
+[/^\$(\d+) per call$/,"회당 $$$1"],
+[/^Partner: (.+)$/,"파트너: $1"],[/^You: (.+)$/,"나: $1"],
+[/^Please add (.+)\.$/,(m,l)=>l.replace('your name','이름').replace('an email or Discord username','이메일 또는 Discord 아이디').replace('your level','현재 실력')+'을(를) 입력해 주세요.'],
+[/^Thanks, (.+)!$/,"$1님, 감사해요!"],
+[/^We’ll contact you at (.+) within a day\.$/,"하루 안에 $1(으)로 연락드릴게요."]
+];
+</script>
+<script src="i18n.js"></script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -429,7 +531,7 @@ const sty=[
  ["My interests","K-dramas, K-pop, your job, your hobby. Talk about what you already love.","요즘 무슨 드라마 봐요?","What drama are you watching these days?"]
 ];
 $('routine').innerHTML=[["7:30","On the bus or train to work"],["8:10","Driving, hands free"],["7:00","Getting ready in the morning"],["21:00","A walk after dinner"]].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
-$('sty').innerHTML=sty.map(([n,d,k,e])=>`<div class="sty"><h3>${n}</h3><p>${d}</p><div class="say">${k}<small>${e}</small></div></div>`).join('');
+$('sty').innerHTML=sty.map(([n,d,k,e])=>`<div class="sty"><h3>${n}</h3><p>${d}</p><div class="say">${k}<small data-no-i18n>${e}</small></div></div>`).join('');
 
 const topics={
  "Diary talk":{c:[["t","어제 뭐 했어요?","What did you do yesterday?"],["s","어제 친구가 만나서 떡볶이를 먹었어요.","I met a friend and ate tteokbokki."],["t","와, 어디서 먹었어요? 많이 매웠어요?","Where did you eat? Was it very spicy?"],["s","집 근처에서요. 매워서 맛있었어요.","Near my place. It was spicy, but good."]],
@@ -445,7 +547,7 @@ const names=Object.keys(topics);let cur=names[0];
 const draw=()=>{
   const t=topics[cur];
   $('chips').innerHTML=names.map(n=>`<button type="button" data-t="${n}" aria-pressed="${n===cur}">${n}</button>`).join('');
-  $('chat').innerHTML=t.c.map(([w,k,e])=>`<button type="button" class="msg ${w}" aria-expanded="false">${w==='t'?'Partner: ':'You: '}${k}<small>${e}</small></button>`).join('')+'<p class="hint">Tap a bubble to see the meaning</p>';
+  $('chat').innerHTML=t.c.map(([w,k,e])=>`<button type="button" class="msg ${w}" aria-expanded="false">${w==='t'?'Partner: ':'You: '}${k}<small data-no-i18n>${e}</small></button>`).join('')+'<p class="hint">Tap a bubble to see the meaning</p>';
   $('fixes').innerHTML=t.f.map(([a,b,c])=>`<div class="fix"><s>${a}</s><b>→ ${b}</b><em>${c}</em></div>`).join('');
   $('words').innerHTML=t.w.map(x=>`<span>${x}</span>`).join('');
 };
