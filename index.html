@@ -1,170 +1,171 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mina Korean 전화 한국어</title>
-<meta name="claude:search" content="A one-page website for a Korean language business that teaches through one-on-one phone calls. Visitors read how lessons work, compare levels and monthly plans, try a sample call phrase card, and fill in a trial lesson request form. Bold blue and red design with an illustrated phone and Hangul speech bubbles, like a language school landing page.">
+<title>Mina Korean</title>
+<meta name="claude:search" content="Website for Mina Korean, one-on-one Korean speaking calls with a tutor for foreign learners. Visitors see how 20 and 30 minute calls are structured, try a sample conversation, preview a level test result card with scores from Beginner 1 to Advanced 2, compare plans in US dollars and request a free level check. Bright yellow, playful language school landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1222);--ink:light-dark(#101a2e,#eef2fb);--mute:light-dark(#4a5670,#a9b4cc);
---blue:#1446b8;--blue2:light-dark(#e6eeff,#14213d);--red:#e5383b;--line:light-dark(#d6deee,#25324f);--card:light-dark(#ffffff,#111b31)}
+--bg:light-dark(#fff8d4,#17140a);--sun:light-dark(#ffd43b,#2a230b);--card:light-dark(#ffffff,#221d0d);
+--ink:light-dark(#1d1a12,#fbf3d2);--mute:light-dark(#5b5442,#c9bf9c);--line:light-dark(#efe2a8,#3a3218);
+--red:#e8443a;--blue:light-dark(#1f4fd1,#8fb0ff);--soft:light-dark(#fff0a8,#2a230b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
-h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
-p{margin:0 0 1em;max-width:62ch}
-a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Baloo 2","Noto Sans KR",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,5.6vw,64px)}h2{font-size:clamp(32px,3.8vw,46px)}h3{font-size:23px;font-weight:800}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.en{display:block;font:500 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffaa}
-.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-.logo{font:400 24px "Black Han Sans",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo svg{width:30px;height:30px}
-.links{display:flex;gap:18px;margin-left:auto;overflow-x:auto}
-.links a{text-decoration:none;font-weight:500;white-space:nowrap;padding:8px 0;opacity:.9}
-.links a:hover{opacity:1;text-decoration:underline}
-@media(max-width:640px){.links a:not(.cta){display:none}}
-.links .cta{background:var(--red);padding:8px 16px;border-radius:999px;opacity:1}
-
-/* hero */
-.hero{background:var(--blue);color:#fff;padding-top:clamp(24px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero p{font-size:18px;color:#dbe6ff}
-.hero .en{color:#b9ccff}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;padding-top:24px;border-top:1px solid #ffffff33}
-.facts b{display:block;font:400 30px "Black Han Sans",sans-serif;color:#fff}
-.facts span{font-size:14px;color:#b9ccff}
-.art{width:100%;height:auto;display:block}
-.bub{animation:pop 4s ease-in-out infinite}
-.bub.b2{animation-delay:1.3s}.bub.b3{animation-delay:2.6s}
-@keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;counter-reset:s}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{position:relative;padding:0 20px 0 0}
-.step .dot{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:400 24px "Black Han Sans",sans-serif;position:relative;z-index:1}
-.step:not(:last-child)::after{content:"";position:absolute;top:27px;left:56px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 14px)}
-@media(max-width:820px){.step::after{display:none}}
-.step h3{margin-top:16px}
-.step p{color:var(--mute);font-size:15px}
-
-/* why */
-.why{background:var(--blue2)}
-.why .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:18px;margin-top:8px}
-.bar label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:12px}
-.bar label span{font-weight:400;color:var(--mute);font-size:14px}
-.track{height:18px;background:var(--line);border-radius:9px;overflow:hidden}
-.fill{height:100%;border-radius:9px;background:var(--blue)}
-.fill.hot{background:var(--red)}
+.ko{display:block;font:500 16px/1.4 "Noto Sans KR",sans-serif;color:var(--mute);margin-top:2px}
+.lead{font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 
-/* levels */
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
-@media(max-width:820px){.levels{grid-template-columns:minmax(0,1fr)}}
-.lv{border-radius:20px;padding:28px;background:var(--card);border:1px solid var(--line)}
-.lv .tag{display:inline-block;font:700 14px "Noto Sans KR";padding:4px 12px;border-radius:999px;background:var(--blue2);color:var(--blue);margin-bottom:14px}
-:root[data-theme=dark] .lv .tag{color:#9fbaff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lv .tag{color:#9fbaff}}
-.lv ul{margin:0;padding-left:18px;color:var(--mute)}
-.lv li{margin-bottom:4px}
-.lv .say{margin-top:16px;padding:12px 16px;border-radius:14px 14px 14px 4px;background:var(--blue);color:#fff;font-weight:500}
-.lv .say small{display:block;color:#b9ccff;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:62px;padding-inline:max(5vw,16px)}
+.logo{font:800 26px "Baloo 2",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:32px;height:32px;flex:none}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-weight:500;white-space:nowrap;padding:8px 0}
+.links a:hover{text-decoration:underline}
+.links .cta{background:var(--red);color:#fff;padding:8px 16px;border-radius:999px}
+@media(max-width:760px){.links a:not(.cta){display:none}}
 
-/* try */
-.try{background:var(--red);color:#fff}
-.try .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-@media(max-width:820px){.try .wrap{grid-template-columns:minmax(0,1fr)}}
-.try p{color:#ffe1e1}
-.chat{background:#fff;color:#101a2e;border-radius:24px;padding:20px;box-shadow:0 18px 0 #b3202a}
-.msg{max-width:85%;padding:12px 16px;border-radius:18px;margin-bottom:10px;cursor:pointer;border:0;font:500 17px/1.45 "Noto Sans KR",sans-serif;text-align:left;display:block;width:fit-content}
-.msg.t{background:#e6eeff;color:#101a2e;border-bottom-left-radius:4px}
-.msg.s{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.msg small{display:block;font-size:14px;font-weight:400;opacity:.8;max-height:0;overflow:hidden;transition:max-height .25s}
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1 s{text-decoration-thickness:6px;text-decoration-color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;padding-top:22px;border-top:2px solid var(--ink)}
+.facts b{display:block;font:800 30px/1 "Baloo 2",sans-serif}
+.facts span{font-size:14px;color:var(--mute)}
+.art{width:100%;height:auto;display:block}
+.bub{animation:bob 4s ease-in-out infinite}.b2{animation-delay:1.3s}.b3{animation-delay:2.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px}
+.vs div.me{border-color:var(--ink);background:var(--soft)}
+.vs ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.vs .me ul{color:var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding-right:20px}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font:800 26px "Baloo 2";position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:27px;left:56px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
+@media(max-width:820px){.step::after{display:none}}
+.step h3{margin-top:14px}.step p{color:var(--mute);font-size:15px}
+
+.flow{background:var(--card);border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.tl{margin-top:22px}
+.tl h3{display:flex;justify-content:space-between;gap:12px}
+.tl h3 span{font:500 15px "Noto Sans KR";color:var(--mute)}
+.row{display:flex;height:64px;border-radius:16px;overflow:hidden;border:2px solid var(--ink);margin-bottom:6px}
+.seg{display:flex;flex-direction:column;justify-content:center;padding:0 10px;border-right:2px solid var(--ink);font-size:13px;line-height:1.25;overflow:hidden;white-space:nowrap}
+.seg:last-child{border-right:0}
+.seg b{font-size:14px}
+.seg.talk{background:#ffd43b;color:#1d1a12}.seg.c1{background:var(--soft)}.seg.c2{background:var(--card)}
+.seg.fix{background:var(--red);color:#fff}
+
+.try{background:var(--ink);color:var(--bg)}
+.try .ko{color:inherit;opacity:.75}
+.chat{background:#fff;color:#1d1a12;border-radius:24px;padding:20px;box-shadow:0 14px 0 #ffd43b}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;margin-bottom:10px;cursor:pointer;border:0;font:500 17px/1.45 "Noto Sans KR",sans-serif;text-align:left;display:block;width:fit-content}
+.msg.t{background:#fff0a8;color:#1d1a12;border-bottom-left-radius:4px}
+.msg.s{background:#1f4fd1;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:14px;font-weight:400;opacity:.85;max-height:0;overflow:hidden;transition:max-height .25s}
 .msg[aria-expanded=true] small{max-height:60px;margin-top:4px}
-.chat .hint{font-size:13px;color:#4a5670;margin:6px 0 0;text-align:center}
+.chat .hint{font-size:13px;color:#5b5442;margin:6px 0 0;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:700 15px "Noto Sans KR";cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--red)}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px "Noto Sans KR";cursor:pointer}
+.chips button[aria-pressed=true]{background:#ffd43b;color:#1d1a12;border-color:#ffd43b}
 
-/* price */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin:20px 0 8px}
+.ladder div{border-radius:10px 10px 0 0;background:var(--soft);border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;padding:6px 2px;font:700 12px/1.2 "Noto Sans KR";text-align:center}
+.ladder div.on{background:var(--red);color:#fff}
+.res{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.res .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:8px}
+.res .lvl{font:800 34px/1 "Baloo 2"}
+.res .avg{font:800 44px/1 "Baloo 2";color:var(--red)}
+.res .avg small{font:500 15px "Noto Sans KR";color:var(--mute)}
+.sk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.2em;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk label{font-weight:700;font-size:15px}
+.sk output{font:800 20px "Baloo 2";text-align:right}
+.sk p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px;padding:0;border:0;background:none}
+@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr) 2.2em}.sk input{grid-column:1/-1;grid-row:2}}
+.soon{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:15px}
+.soon b{background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+
+.toggle{display:inline-flex;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px;margin-top:14px}
+.toggle button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:700 15px "Noto Sans KR";cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 @media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{border-radius:20px;padding:28px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column}
-.plan.best{border-color:var(--red);position:relative}
-.plan.best::before{content:"가장 인기";position:absolute;top:-14px;left:24px;background:var(--red);color:#fff;font:700 13px "Noto Sans KR";padding:4px 12px;border-radius:999px}
-.price{font:400 44px "Black Han Sans",sans-serif;margin:6px 0 2px}
+.plan{border-radius:22px;padding:28px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;position:relative}
+.plan.best{border-color:var(--ink);background:var(--sun)}
+.plan.best::before{content:"Most talk time";position:absolute;top:-14px;left:24px;background:var(--red);color:#fff;font:700 13px "Noto Sans KR";padding:4px 12px;border-radius:999px}
+.price{font:800 50px/1 "Baloo 2";margin:10px 0 4px}
 .price span{font:500 16px "Noto Sans KR";color:var(--mute)}
-.plan ul{padding-left:18px;color:var(--mute);margin:12px 0 20px;flex:1}
-.plan .btn{background:var(--blue);color:#fff}
-.plan.best .btn{background:var(--red)}
-.toggle{display:inline-flex;background:var(--blue2);border-radius:999px;padding:4px;margin-top:12px}
-.toggle button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:700 15px "Noto Sans KR";cursor:pointer}
-.toggle button[aria-pressed=true]{background:var(--blue);color:#fff}
+.per{font-size:14px;color:var(--mute)}
+.plan ul{padding-left:18px;margin:14px 0 20px;flex:1}
 
-/* faq */
-.faq{background:var(--blue2)}
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
-@media(max-width:820px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.ways{background:var(--sun)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:820px){.cards3{grid-template-columns:minmax(0,1fr)}}
+.way{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.way svg{width:44px;height:44px;flex:none}
+.way p{margin:0;color:var(--mute);font-size:15px}
+
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}
 details[open] summary::after{content:"−"}
 details p{margin:10px 0 0;color:var(--mute)}
 
-/* form */
-.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media(max-width:820px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.book{background:var(--soft)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px)}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
-.f{display:grid;gap:6px}.f.full{grid-column:1/-1}
-.f label{font-weight:700;font-size:15px}
-input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.f{display:grid;gap:6px}.full{grid-column:1/-1}
+.f>label,.f>span{font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:96px;resize:vertical}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
-.slots input{width:auto;min-height:0;accent-color:var(--blue)}
-.slots label:has(input:checked){border-color:var(--blue);background:var(--blue2)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-weight:500;cursor:pointer}
+.pills input{width:auto;min-height:0;accent-color:var(--red)}
+.pills label:has(input:checked){border-color:var(--ink);background:#ffd43b;color:#1d1a12}
 form .btn{grid-column:1/-1;background:var(--red);color:#fff;min-height:52px;font-size:17px}
-.done{grid-column:1/-1;background:var(--blue2);border-radius:16px;padding:16px 18px;display:none}
+.err{color:var(--red);font-size:14px;margin:0}
+.done{grid-column:1/-1;background:#ffd43b;color:#1d1a12;border-radius:16px;padding:16px 18px;display:none}
 .done.on{display:block}
-.done b{color:var(--blue)}
-:root[data-theme=dark] .done b{color:#9fbaff}
-.err{color:var(--red);font-size:14px;min-height:0}
-.contact{margin-top:24px;display:grid;gap:10px}
-.contact div{display:flex;gap:10px;align-items:center;font-weight:500}
-.contact svg{width:22px;height:22px;flex:none;color:var(--red)}
 
-footer{background:#0b1430;color:#b9ccff;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer .logo{color:#fff}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
 
-<nav aria-label="주 메뉴">
-  <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e5383b"/><path d="M10 9c1-1 2.5-1 3 .3l1.2 3c.3.8 0 1.6-.6 2l-1.2.9a11 11 0 0 0 5 5l.9-1.2c.5-.6 1.3-.9 2-.6l3 1.2c1.3.5 1.3 2 .3 3l-1.3 1.3c-1 1-2.6 1.3-4 .7A18 18 0 0 1 8.4 14.2c-.6-1.4-.3-3 .7-4z" fill="#fff"/></svg>Mina Korean</a>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e8443a"/><path d="M10 9c1-1 2.5-1 3 .3l1.2 3c.3.8 0 1.6-.6 2l-1.2.9a11 11 0 0 0 5 5l.9-1.2c.5-.6 1.3-.9 2-.6l3 1.2c1.3.5 1.3 2 .3 3l-1.3 1.3c-1 1-2.6 1.3-4 .7A18 18 0 0 1 8.4 14.2c-.6-1.4-.3-3 .7-4z" fill="#fff"/></svg>Mina Korean</a>
     <div class="links">
-      <a href="#how">수업 방식</a><a href="#levels">레벨</a><a href="#try">맛보기</a><a href="#price">요금</a><a href="#faq">자주 묻는 질문</a>
-      <a class="cta" href="#book">무료 체험</a>
+      <a href="#how">How it works</a><a href="#level">Level test</a><a href="#price">Pricing</a><a href="#faq">FAQ</a>
+      <a class="cta" href="#book">Free level check</a>
     </div>
   </div>
 </nav>
@@ -172,176 +173,194 @@ footer .logo{color:#fff}
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <h1>전화 한 통이면<br>한국어가 입에 붙어요</h1>
-      <span class="en">Speak Korean with a real teacher, one phone call at a time.</span>
-      <p style="margin-top:20px">화면도, 앱도 필요 없어요. 정해진 시간에 선생님이 전화를 걸고, 20분 동안 오늘 하루 이야기를 한국어로 나눕니다. 출퇴근길, 산책길, 부엌에서도 수업이 됩니다.</p>
+      <h1>Don’t <s>study</s> Korean.<br>Enjoy Korean with Mina.</h1>
+      <span class="ko">공부 말고, 민아쌤이랑 한국어를 즐겨요.</span>
+      <p class="lead" style="margin-top:20px">Short 1:1 calls where you do most of the talking. Mina keeps the conversation going, catches your mistakes, and sends you notes afterward. No textbook, no screen to stare at.</p>
       <div class="acts">
-        <a class="btn red" href="#book">무료 체험 신청하기</a>
-        <a class="btn ghost" href="#try">통화 맛보기</a>
+        <a class="btn red" href="#book">Book a free level check</a>
+        <a class="btn line" href="#try">Try a sample call</a>
       </div>
       <div class="facts">
-        <div><b>1:1</b><span>선생님과 단둘이</span></div>
-        <div><b>20분</b><span>한 번 통화 길이</span></div>
-        <div><b>3단계</b><span>입문부터 고급까지</span></div>
+        <div><b>1:1</b><span>Just you and Mina</span></div>
+        <div><b>20 or 30</b><span>Minutes per call</span></div>
+        <div><b>6 levels</b><span>Beginner 1 to Advanced 2</span></div>
       </div>
     </div>
 
-    <svg class="art" viewBox="0 0 560 520" role="img" aria-label="휴대폰 화면에서 선생님과 학생이 한국어로 통화하는 모습">
+    <svg class="art" viewBox="0 0 560 520" role="img" aria-label="A phone on a call with Mina, with speech bubbles in Korean and English">
       <defs>
-        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b63e0"/><stop offset="1" stop-color="#0d2f80"/></linearGradient>
-        <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e2fb"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3326"/><stop offset="1" stop-color="#14120c"/></linearGradient>
+        <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e6bd"/></linearGradient>
       </defs>
-      <!-- far rings -->
-      <circle cx="280" cy="270" r="250" fill="#2357cc"/>
-      <circle cx="280" cy="270" r="190" fill="#2b62d9"/>
-      <circle cx="280" cy="270" r="130" fill="#336ce3"/>
-      <!-- shadow -->
-      <ellipse cx="290" cy="500" rx="140" ry="14" fill="#0a2a73" opacity=".55"/>
-      <!-- phone -->
+      <circle cx="280" cy="270" r="250" fill="#ffe066"/>
+      <circle cx="280" cy="270" r="190" fill="#ffe680"/>
+      <circle cx="280" cy="270" r="130" fill="#ffec99"/>
+      <ellipse cx="290" cy="500" rx="140" ry="14" fill="#c9a20e" opacity=".45"/>
       <g transform="rotate(-8 280 270)">
-        <rect x="178" y="40" width="204" height="430" rx="34" fill="#0a1f55"/>
-        <rect x="172" y="34" width="204" height="430" rx="34" fill="url(#body)"/>
+        <rect x="178" y="40" width="204" height="430" rx="34" fill="#1d1a12"/>
+        <rect x="172" y="34" width="204" height="430" rx="34" fill="url(#bd)"/>
         <rect x="186" y="50" width="176" height="398" rx="24" fill="url(#scr)"/>
-        <rect x="246" y="60" width="56" height="12" rx="6" fill="#0a1f55"/>
-        <!-- caller -->
+        <rect x="246" y="60" width="56" height="12" rx="6" fill="#1d1a12"/>
         <circle cx="274" cy="150" r="42" fill="#ffd9c2"/>
-        <path d="M232 150a42 42 0 0 1 84 0c-6-18-22-26-42-26s-36 8-42 26z" fill="#2a1a14"/>
-        <circle cx="260" cy="152" r="4" fill="#2a1a14"/><circle cx="288" cy="152" r="4" fill="#2a1a14"/>
-        <path d="M262 168q12 10 24 0" stroke="#c0392b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <text x="274" y="222" text-anchor="middle" fill="#fff" font-family="Black Han Sans, sans-serif" font-size="22">김 선생님</text>
-        <text x="274" y="246" text-anchor="middle" fill="#b9ccff" font-family="Noto Sans KR, sans-serif" font-size="15">통화 중 · 12:48</text>
-        <!-- wave -->
-        <g fill="#fff" opacity=".85">
+        <path d="M228 168c-4-40 14-66 46-66s50 26 46 66c-4-22-8-34-14-40-8 6-24 10-44 8-14 2-26 12-34 32z" fill="#2a1a14"/>
+        <circle cx="260" cy="154" r="4" fill="#2a1a14"/><circle cx="288" cy="154" r="4" fill="#2a1a14"/>
+        <circle cx="252" cy="166" r="6" fill="#ff9e9e" opacity=".6"/><circle cx="296" cy="166" r="6" fill="#ff9e9e" opacity=".6"/>
+        <path d="M263 170q11 10 22 0" stroke="#c0392b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <text x="274" y="222" text-anchor="middle" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="800" font-size="24">Mina</text>
+        <text x="274" y="246" text-anchor="middle" fill="#ffd43b" font-family="Noto Sans KR, sans-serif" font-size="15">On call · 12:48</text>
+        <g fill="#ffd43b">
           <rect x="222" y="282" width="6" height="18" rx="3"/><rect x="234" y="274" width="6" height="34" rx="3"/><rect x="246" y="266" width="6" height="50" rx="3"/><rect x="258" y="278" width="6" height="26" rx="3"/><rect x="270" y="270" width="6" height="42" rx="3"/><rect x="282" y="262" width="6" height="58" rx="3"/><rect x="294" y="276" width="6" height="30" rx="3"/><rect x="306" y="270" width="6" height="42" rx="3"/><rect x="318" y="282" width="6" height="18" rx="3"/>
         </g>
-        <!-- buttons -->
         <circle cx="230" cy="390" r="24" fill="#ffffff22"/><circle cx="318" cy="390" r="24" fill="#ffffff22"/>
-        <circle cx="274" cy="390" r="28" fill="#e5383b"/>
+        <circle cx="274" cy="390" r="28" fill="#e8443a"/>
         <path d="M260 392c8-8 20-8 28 0l-3 5-6-2v-4h-10v4l-6 2z" fill="#fff"/>
-        <rect x="372" y="140" width="6" height="50" rx="3" fill="#b8c8ec"/>
+        <rect x="372" y="140" width="6" height="50" rx="3" fill="#d9cc99"/>
       </g>
-      <!-- bubbles -->
       <g class="bub">
-        <path d="M24 70h196a20 20 0 0 1 20 20v44a20 20 0 0 1-20 20h-150l-26 22 6-22h-26a20 20 0 0 1-20-20v-44a20 20 0 0 1 20-20z" fill="#fff"/>
-        <text x="40" y="112" font-family="Black Han Sans, sans-serif" font-size="26" fill="#1446b8">오늘 뭐 했어요?</text>
-        <text x="40" y="138" font-family="Noto Sans KR, sans-serif" font-size="14" fill="#4a5670">What did you do today?</text>
+        <path d="M24 70h196a20 20 0 0 1 20 20v44a20 20 0 0 1-20 20h-150l-26 22 6-22h-26a20 20 0 0 1-20-20v-44a20 20 0 0 1 20-20z" fill="#fff" stroke="#1d1a12" stroke-width="2.5"/>
+        <text x="40" y="112" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="24" fill="#1d1a12">오늘 뭐 했어요?</text>
+        <text x="40" y="138" font-family="Noto Sans KR, sans-serif" font-size="14" fill="#5b5442">What did you do today?</text>
       </g>
       <g class="bub b2">
-        <path d="M356 210h176a20 20 0 0 1 20 20v44a20 20 0 0 1-20 20h-26l6 22-26-22h-130a20 20 0 0 1-20-20v-44a20 20 0 0 1 20-20z" fill="#e5383b"/>
-        <text x="372" y="252" font-family="Black Han Sans, sans-serif" font-size="24" fill="#fff">친구랑 떡볶이!</text>
-        <text x="372" y="278" font-family="Noto Sans KR, sans-serif" font-size="14" fill="#ffe1e1">Tteokbokki with a friend!</text>
+        <path d="M356 210h176a20 20 0 0 1 20 20v44a20 20 0 0 1-20 20h-26l6 22-26-22h-130a20 20 0 0 1-20-20v-44a20 20 0 0 1 20-20z" fill="#1f4fd1"/>
+        <text x="372" y="252" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="22" fill="#fff">친구랑 떡볶이!</text>
+        <text x="372" y="278" font-family="Noto Sans KR, sans-serif" font-size="14" fill="#d6e0ff">Tteokbokki with a friend!</text>
       </g>
       <g class="bub b3">
-        <path d="M30 380h150a20 20 0 0 1 20 20v28a20 20 0 0 1-20 20h-120l-22 18 4-18h-12a20 20 0 0 1-20-20v-28a20 20 0 0 1 20-20z" fill="#ffb703"/>
-        <text x="48" y="422" font-family="Black Han Sans, sans-serif" font-size="24" fill="#101a2e">와, 맛있겠다!</text>
+        <path d="M30 380h150a20 20 0 0 1 20 20v28a20 20 0 0 1-20 20h-120l-22 18 4-18h-12a20 20 0 0 1-20-20v-28a20 20 0 0 1 20-20z" fill="#e8443a"/>
+        <text x="48" y="422" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="22" fill="#fff">와, 맛있겠다!</text>
       </g>
-      <!-- sound arcs -->
-      <path d="M408 120a40 40 0 0 1 0 56" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
-      <path d="M426 104a64 64 0 0 1 0 88" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
+      <path d="M408 120a40 40 0 0 1 0 56" stroke="#1d1a12" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+      <path d="M426 104a64 64 0 0 1 0 88" stroke="#1d1a12" stroke-width="5" fill="none" stroke-linecap="round" opacity=".35"/>
     </svg>
   </div>
 </header>
 
-<section class="band" id="how">
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>You learn to speak by speaking</h2>
+      <span class="ko">말을 많이 해야 말이 늘어요.</span>
+      <p style="margin-top:16px">Mina’s students love her lessons, and many asked for one more thing: more time to just talk. Mina Korean is the answer. These calls are not lessons with slides. They are real conversations, built so that your voice fills most of the call.</p>
+    </div>
+    <div class="vs">
+      <div><h3>A regular lesson</h3><ul><li>50 minutes</li><li>New grammar and vocabulary</li><li>Teacher explains, you practise</li></ul></div>
+      <div class="me"><h3>A Mina Korean call</h3><ul><li>20 or 30 minutes</li><li>Topics from your own life</li><li>You talk, Mina listens and fixes</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band flow" id="how">
   <div class="wrap">
-    <h2>수업은 이렇게 진행돼요</h2>
-    <span class="en">How it works</span>
+    <h2>How it works</h2>
+    <span class="ko">수업은 이렇게 진행돼요</span>
     <div class="steps">
-      <div class="step"><div class="dot">1</div><h3>레벨 상담</h3><p>첫 10분 무료 통화로 지금 실력과 목표를 확인해요.</p></div>
-      <div class="step"><div class="dot">2</div><h3>시간 고르기</h3><p>내 시간대에 맞춰 주 2회 또는 3회, 고정 시간을 정해요.</p></div>
-      <div class="step"><div class="dot">3</div><h3>선생님이 전화</h3><p>정해진 시간에 선생님이 먼저 걸어요. 받기만 하면 수업 시작.</p></div>
-      <div class="step"><div class="dot">4</div><h3>통화 후 노트</h3><p>오늘 틀린 표현과 새 단어를 문자로 정리해 보내드려요.</p></div>
+      <div class="step"><div class="dot">1</div><h3>Free level check</h3><p>A short recorded chat with Mina. You get a level and a score card.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Pick your plan</h3><p>Choose 20 or 30 minutes, and fixed times that fit your time zone.</p></div>
+      <div class="step"><div class="dot">3</div><h3>Mina calls you</h3><p>On KakaoTalk or Microsoft Teams. Just pick up and start talking.</p></div>
+      <div class="step"><div class="dot">4</div><h3>Notes after the call</h3><p>Your mistakes, better ways to say it, and new words, sent by message.</p></div>
     </div>
-  </div>
-</section>
 
-<section class="band why">
-  <div class="wrap">
-    <div>
-      <h2>왜 꼭 전화일까요?</h2>
-      <span class="en">Why the phone works</span>
-      <p style="margin-top:16px">화면이 없으면 표정도 자막도 없어요. 귀와 입만으로 알아듣고 대답해야 하니, 실제 한국 생활에서 가장 어려운 순간을 미리 연습하게 됩니다. 식당 예약, 택배 기사님 전화, 병원 접수처럼요.</p>
+    <div class="two" style="margin-top:48px">
+      <div class="tl"><h3>20-minute call <span>Quick daily talk</span></h3><div class="row" id="t20"></div></div>
+      <div class="tl"><h3>30-minute call <span>Deeper conversation</span></h3><div class="row" id="t30"></div></div>
     </div>
-    <div>
-      <h3>한 번 수업에서 말하는 시간</h3>
-      <div class="bars" id="bars"></div>
-      <p class="note">비율은 예시 수치예요. 실제 수업 데이터가 생기면 바꿔 쓰세요. 그룹 수업은 4명 기준입니다.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="levels">
-  <div class="wrap">
-    <h2>나에게 맞는 레벨</h2>
-    <span class="en">Choose your level</span>
-    <div class="levels" id="lvls"></div>
+    <p class="note">Yellow blocks are your speaking time. Red is when Mina reviews your mistakes with you.</p>
   </div>
 </section>
 
 <section class="band try" id="try">
-  <div class="wrap">
+  <div class="wrap two" style="align-items:center">
     <div>
-      <h2>통화 맛보기</h2>
-      <span class="en" style="color:#ffe1e1">Try a sample call</span>
-      <p style="margin-top:16px">실제 수업에서 오가는 대화 예시예요. 주제를 고르고 말풍선을 누르면 영어 뜻이 보여요.</p>
-      <div class="chips" id="chips" role="group" aria-label="대화 주제"></div>
+      <h2>Try a sample call</h2>
+      <span class="ko">통화 맛보기</span>
+      <p style="margin-top:16px">Pick a topic, then tap a bubble to see the English.</p>
+      <div class="chips" id="chips" role="group" aria-label="Topic"></div>
     </div>
     <div class="chat" id="chat" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="band" id="price">
-  <div class="wrap">
-    <h2>요금 안내</h2>
-    <span class="en">Monthly plans</span>
-    <div class="toggle" role="group" aria-label="결제 기간">
-      <button type="button" id="m1" aria-pressed="true">월 결제</button>
-      <button type="button" id="m3" aria-pressed="false">3개월 결제 · 10% 할인</button>
+<section class="band" id="level">
+  <div class="wrap two">
+    <div>
+      <h2>Your level, scored</h2>
+      <span class="ko">레벨 테스트 결과표</span>
+      <p style="margin-top:16px">Your free level check is recorded, and every skill gets a score from 0 to 10. Your average places you on one of six levels, and each skill comes with a short tip on what to work on next.</p>
+      <div class="ladder" id="ladder" aria-hidden="true"></div>
+      <div class="soon"><b>Coming soon</b><span>Upload your recording and get this score card automatically.</span></div>
     </div>
-    <div class="plans" id="plans"></div>
-    <p class="note">요금과 시간표는 예시로 넣은 금액이에요. 실제 운영 금액으로 바꿔 쓰세요.</p>
+    <div class="res">
+      <div class="top">
+        <div><span class="note" style="margin:0">Sample result · move the sliders</span><div class="lvl" id="lvl"></div></div>
+        <div class="avg" id="avg"></div>
+      </div>
+      <div id="skills"></div>
+    </div>
   </div>
 </section>
 
-<section class="band faq" id="faq">
+<section class="band flow" id="price">
   <div class="wrap">
-    <div>
-      <h2>자주 묻는 질문</h2>
-      <span class="en">FAQ</span>
+    <h2>Simple monthly plans</h2>
+    <span class="ko">요금 안내 (USD)</span>
+    <div><div class="toggle" role="group" aria-label="Call length">
+      <button type="button" id="l20" aria-pressed="true">20-minute calls</button>
+      <button type="button" id="l30" aria-pressed="false">30-minute calls</button>
+    </div></div>
+    <div class="plans" id="plans"></div>
+    <p class="note">Your first level check is free. Plans renew monthly and you can cancel any time.</p>
+  </div>
+</section>
+
+<section class="band ways">
+  <div class="wrap">
+    <h2>Call the way you like</h2>
+    <span class="ko" style="color:var(--mute)">편한 방법으로 통화해요</span>
+    <div class="cards3">
+      <div class="way"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#fee500"/><path d="M22 11c-7.7 0-14 5-14 11 0 3.9 2.6 7.3 6.5 9.2L13 36l5.6-3.6c1.1.2 2.2.3 3.4.3 7.7 0 14-5 14-11s-6.3-11-14-11z" fill="#3c1e1e"/></svg><div><h3>KakaoTalk</h3><p>Free voice calls, the way people in Korea really talk.</p></div></div>
+      <div class="way"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#5059c9"/><text x="22" y="30" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="#fff">T</text></svg><div><h3>Microsoft Teams</h3><p>Free on any phone or computer. Good if you don’t use KakaoTalk.</p></div></div>
+      <div class="way"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#1d1a12"/><rect x="9" y="14" width="26" height="17" rx="3" fill="#ffd43b"/><rect x="9" y="18" width="26" height="4" fill="#1d1a12"/></svg><div><h3>Easy payment</h3><p>After your level check, Mina sends you a secure payment link for card or PayPal.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div><h2>Questions</h2><span class="ko">자주 묻는 질문</span></div>
     <div id="qs"></div>
   </div>
 </section>
 
 <section class="band book" id="book">
-  <div class="wrap">
+  <div class="wrap two">
     <div>
-      <h2>무료 체험 신청</h2>
-      <span class="en">Book a free 10-minute trial call</span>
-      <p style="margin-top:16px">편한 시간을 남겨 주시면 레벨 상담 통화를 잡아드려요. 해외에 계시면 시간대도 꼭 알려 주세요.</p>
-      <div class="contact">
-        <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>02-555-0123</div>
-        <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7L5.6 21l4-2.6c.8.1 1.6.2 2.4.2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡 채널 · Mina Korean</div>
-        <p class="note">전화번호와 채널명은 예시입니다.</p>
-      </div>
+      <h2>Book your free level check</h2>
+      <span class="ko">무료 레벨 테스트 신청</span>
+      <p style="margin-top:16px">Tell Mina a little about you and when you are free. She will reply within a day with a time for your level check call.</p>
     </div>
     <form id="f" novalidate>
-      <div class="f"><label for="name">이름</label><input id="name" name="name" autocomplete="name" placeholder="예: Emma"></div>
-      <div class="f"><label for="phone">연락처 (전화 또는 카카오톡 ID)</label><input id="phone" name="phone" autocomplete="tel" placeholder="+1 555 123 4567"></div>
-      <div class="f"><label for="level">지금 레벨</label>
-        <select id="level" name="level"><option value="">선택해 주세요</option><option>입문 · 한글을 읽을 수 있어요</option><option>중급 · 일상 대화가 조금 돼요</option><option>고급 · 더 자연스럽게 말하고 싶어요</option><option>잘 모르겠어요</option></select></div>
-      <div class="f"><label for="tz">사는 곳 시간대</label>
-        <select id="tz" name="tz"><option>한국 (KST)</option><option>미국 동부 (ET)</option><option>미국 서부 (PT)</option><option>영국 (GMT)</option><option>유럽 중부 (CET)</option><option>호주 동부 (AEST)</option><option>기타</option></select></div>
-      <div class="f full"><label id="slotL">편한 시간대 (여러 개 선택 가능)</label>
-        <div class="slots" role="group" aria-labelledby="slotL">
-          <label><input type="checkbox" id="s1" value="아침"> 아침 7–9시</label>
-          <label><input type="checkbox" id="s2" value="점심"> 점심 12–14시</label>
-          <label><input type="checkbox" id="s3" value="저녁"> 저녁 18–21시</label>
-          <label><input type="checkbox" id="s4" value="주말"> 주말</label>
+      <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Emma"></div>
+      <div class="f"><label for="contact">KakaoTalk ID or email</label><input id="contact" name="contact" placeholder="emma.k or emma@example.com"></div>
+      <div class="f"><label for="level">Your Korean now</label>
+        <select id="level" name="level"><option value="">Choose one</option><option>I can read Hangul but barely speak</option><option>I can handle simple conversations</option><option>I’m comfortable but want to sound natural</option><option>Not sure</option></select></div>
+      <div class="f"><label for="tz">Your time zone</label>
+        <select id="tz" name="tz"><option>US Eastern (ET)</option><option>US Central (CT)</option><option>US Pacific (PT)</option><option>UK (GMT)</option><option>Central Europe (CET)</option><option>Australia East (AEST)</option><option>Korea (KST)</option><option>Other</option></select></div>
+      <div class="f full"><span id="appL">Preferred app</span>
+        <div class="pills" role="group" aria-labelledby="appL">
+          <label><input type="radio" name="app" id="a1" value="KakaoTalk" checked> KakaoTalk</label>
+          <label><input type="radio" name="app" id="a2" value="Microsoft Teams"> Microsoft Teams</label>
+          <label><input type="radio" name="app" id="a3" value="Either"> Either is fine</label>
         </div></div>
-      <div class="f full"><label for="goal">배우고 싶은 이유나 목표</label><textarea id="goal" name="goal" placeholder="예: 한국 여행 가서 식당 예약을 직접 하고 싶어요"></textarea></div>
-      <p class="err f full" id="err" role="alert"></p>
-      <button class="btn" type="submit">체험 통화 신청하기</button>
+      <div class="f full"><span id="lenL">Call length you’re interested in</span>
+        <div class="pills" role="group" aria-labelledby="lenL">
+          <label><input type="radio" name="len" id="n1" value="20 minutes" checked> 20 minutes</label>
+          <label><input type="radio" name="len" id="n2" value="30 minutes"> 30 minutes</label>
+          <label><input type="radio" name="len" id="n3" value="Not sure yet"> Not sure yet</label>
+        </div></div>
+      <div class="f full"><label for="goal">What do you want to talk about in Korean?</label><textarea id="goal" name="goal" placeholder="K-dramas, my trip to Busan next spring, my job…"></textarea></div>
+      <p class="err full" id="err" role="alert"></p>
+      <button class="btn" type="submit">Request my level check</button>
       <div class="done" id="done" role="status"></div>
     </form>
   </div>
@@ -350,7 +369,7 @@ footer .logo{color:#fff}
 <footer class="band" style="padding-block:32px">
   <div class="wrap">
     <a class="logo" href="#top">Mina Korean</a>
-    <span>전화로 배우는 1:1 한국어 회화 · Korean lessons by phone</span>
+    <span>Don’t study Korean, enjoy Korean with Mina.</span>
     <span>© 2026 Mina Korean</span>
   </div>
 </footer>
@@ -360,65 +379,78 @@ footer .logo{color:#fff}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const bars=[["Mina Korean 1:1 전화","약 70%",70,1],["1:1 화상 수업","약 50%",50,0],["그룹 수업","약 15%",15,0]];
-$('bars').innerHTML=bars.map(([n,l,w,h])=>`<div class="bar"><label>${n}<span>${l}</span></label><div class="track"><div class="fill${h?' hot':''}" style="width:${w}%"></div></div></div>`).join('');
-
-const lv=[
- ["입문","Beginner",["한글은 읽지만 말은 처음인 분","인사, 자기소개, 숫자, 주문하기","천천히, 쉬운 문장으로 반복"],"이름이 뭐예요?","What's your name?"],
- ["중급","Intermediate",["간단한 대화는 되지만 막히는 분","하루 이야기, 약속 잡기, 길 묻기","틀린 표현을 바로 고쳐 드려요"],"주말에 시간 있어요?","Are you free this weekend?"],
- ["고급","Advanced",["드라마, 회사, 유학을 준비하는 분","뉴스 이야기, 존댓말과 반말, 전화 업무","원어민처럼 들리는 억양 연습"],"그럼 제가 다시 연락드릴게요.","Then I'll get back to you."]
-];
-$('lvls').innerHTML=lv.map(([k,e,li,s,t])=>`<div class="lv"><span class="tag">${k} · ${e}</span><h3>${k} 회화</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="say">${s}<small>${t}</small></div></div>`).join('');
+const tl={t20:[["c1","Warm-up",3],["talk","Your day",12],["fix","Fix it",4],["c2","Wrap",1]],
+          t30:[["c1","Warm-up",3],["talk","Topic talk",15],["talk","Role-play",6],["fix","Fix it",5],["c2","Wrap",1]]};
+for(const k in tl){const tot=tl[k].reduce((a,x)=>a+x[2],0);$(k).innerHTML=tl[k].map(([c,n,m])=>`<div class="seg ${c}" style="width:${m/tot*100}%" title="${n}">${m<3?'':`<b>${n}</b>`}${m} min</div>`).join('');}
 
 const topics={
- "카페 주문":[["t","어서 오세요. 뭐 드릴까요?","Welcome. What can I get you?"],["s","아이스 아메리카노 한 잔 주세요.","One iced americano, please."],["t","드시고 가세요? 가져가세요?","For here or to go?"],["s","가져갈게요.","To go, please."]],
- "택배 전화":[["t","안녕하세요, 택배입니다. 지금 집에 계세요?","Hi, it's the delivery. Are you home now?"],["s","아니요, 문 앞에 놔 주세요.","No, please leave it at the door."],["t","네, 알겠습니다.","Okay, got it."],["s","감사합니다. 수고하세요!","Thank you. Have a good day!"]],
- "식당 예약":[["t","네, 한식당입니다.","Hello, Korean restaurant."],["s","토요일 저녁 7시에 두 명 예약하고 싶어요.","I'd like to book for two, Saturday at 7 pm."],["t","성함이 어떻게 되세요?","May I have your name?"],["s","에마예요. 창가 자리 있어요?","It's Emma. Is there a window seat?"]],
- "오늘 하루":[["t","오늘 뭐 했어요?","What did you do today?"],["s","친구랑 떡볶이 먹었어요.","I ate tteokbokki with a friend."],["t","와, 맛있겠다! 많이 매웠어요?","Wow, sounds good! Was it very spicy?"],["s","조금 매웠는데 정말 맛있었어요.","A bit spicy, but really good."]]
+ "My day":[["t","오늘 뭐 했어요?","What did you do today?"],["s","친구랑 떡볶이 먹었어요.","I ate tteokbokki with a friend."],["t","와, 맛있겠다! 많이 매웠어요?","Wow, sounds good! Was it very spicy?"],["s","조금 매웠는데 정말 맛있었어요.","A bit spicy, but really good."]],
+ "Café order":[["t","어서 오세요. 뭐 드릴까요?","Welcome. What can I get you?"],["s","아이스 아메리카노 한 잔 주세요.","One iced americano, please."],["t","드시고 가세요? 가져가세요?","For here or to go?"],["s","가져갈게요.","To go, please."]],
+ "K-drama talk":[["t","요즘 무슨 드라마 봐요?","What drama are you watching these days?"],["s","로맨스 드라마 보고 있어요.","I'm watching a romance drama."],["t","주인공 중에 누가 제일 좋아요?","Who's your favourite character?"],["s","여주인공이요. 너무 멋있어요!","The female lead. She's so cool!"]],
+ "Restaurant booking":[["t","네, 한식당입니다.","Hello, Korean restaurant."],["s","토요일 저녁 7시에 두 명 예약하고 싶어요.","I'd like to book for two, Saturday at 7 pm."],["t","성함이 어떻게 되세요?","May I have your name?"],["s","에마예요. 창가 자리 있어요?","It's Emma. Is there a window seat?"]]
 };
-const names=Object.keys(topics);
-let cur=names[0];
+const names=Object.keys(topics);let cur=names[0];
 const drawChat=()=>{
   $('chips').innerHTML=names.map(n=>`<button type="button" data-t="${n}" aria-pressed="${n===cur}">${n}</button>`).join('');
-  $('chat').innerHTML=topics[cur].map(([w,k,e])=>`<button type="button" class="msg ${w}" aria-expanded="false">${w==='t'?'선생님: ':'나: '}${k}<small>${e}</small></button>`).join('')+'<p class="hint">말풍선을 누르면 뜻이 보여요</p>';
+  $('chat').innerHTML=topics[cur].map(([w,k,e])=>`<button type="button" class="msg ${w}" aria-expanded="false">${w==='t'?'Mina: ':'You: '}${k}<small>${e}</small></button>`).join('')+'<p class="hint">Tap a bubble to see the meaning</p>';
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.t;drawChat();}});
 $('chat').addEventListener('click',e=>{const b=e.target.closest('.msg');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');});
 drawChat();
 
-const plans=[
- ["라이트","주 2회 · 20분",89000,["월 8회 통화","통화 후 문자 노트","시간 변경 월 2회"],0],
- ["스탠다드","주 3회 · 20분",125000,["월 12회 통화","통화 후 문자 노트","주간 단어 퀴즈","시간 변경 월 4회"],1],
- ["집중","주 5회 · 30분",249000,["월 20회 통화","통화 후 문자 노트","월 1회 실력 리포트","전담 선생님 고정"],0]
+const levels=[["Beginner 1",0],["Beginner 2",1.7],["Intermediate 1",3.4],["Intermediate 2",5],["Advanced 1",6.7],["Advanced 2",8.4]];
+const skills=[
+ ["voc","Vocabulary",6,["Build everyday words first: food, time, family, places.","Good range. Start using linking words like 그래서 and 그런데.","Rich vocabulary. Try idioms and set phrases to sound native."]],
+ ["gra","Grammar",5,["Practise the -요 present and past endings until they feel automatic.","Solid basics. Work on connecting clauses with -고, -서 and -는데.","Accurate and flexible. Polish honorifics and indirect speech."]],
+ ["flu","Fluency",7,["Pauses are long. Short daily calls will build your speaking rhythm.","You keep the conversation going. Aim for longer answers.","Smooth and natural. Push into debates and storytelling."]],
+ ["pro","Pronunciation",6,["Focus on vowel pairs like ㅓ/ㅗ and ㅐ/ㅔ.","Clear overall. Watch sound changes such as 합니다 → [함니다].","Very clear. Work on natural intonation at the end of sentences."]],
+ ["lis","Listening",7,["Mina will slow down. Ask her to repeat: 다시 한번 말해 주세요.","You follow most of the call. Practise with faster speech.","You catch almost everything, even casual speech."]],
+ ["int","Confidence",8,["It’s okay to make mistakes. Try answering before translating in your head.","You respond well. Try asking Mina questions back.","Confident and engaging. You lead the conversation."]]
 ];
-let disc=false;
-const won=n=>n.toLocaleString('ko-KR');
-const drawPlans=()=>{
-  $('plans').innerHTML=plans.map(([n,f,p,li,b])=>{const v=disc?Math.round(p*.9/100)*100:p;return `<div class="plan${b?' best':''}"><h3>${n}</h3><span style="color:var(--mute)">${f}</span><div class="price">${won(v)}원<span> / 월</span></div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#book" data-p="${n}">${n} 시작하기</a></div>`}).join('');
-  $('m1').setAttribute('aria-pressed',!disc);$('m3').setAttribute('aria-pressed',disc);
+$('skills').innerHTML=skills.map(([id,n,v])=>`<div class="sk"><label for="r-${id}">${n}</label><input type="range" id="r-${id}" min="0" max="10" step="1" value="${v}"><output id="o-${id}" for="r-${id}"></output><p id="p-${id}"></p></div>`).join('');
+const drawRes=()=>{
+  let sum=0;
+  skills.forEach(([id,,,tips])=>{const v=+$('r-'+id).value;sum+=v;$('o-'+id).textContent=v;$('p-'+id).textContent=tips[v<4?0:v<7?1:2];});
+  const avg=sum/skills.length;
+  let li=0;levels.forEach(([,min],i)=>{if(avg>=min)li=i;});
+  $('lvl').textContent=levels[li][0];
+  $('avg').innerHTML=`${avg.toFixed(1)}<small> / 10 average</small>`;
+  $('ladder').innerHTML=levels.map(([n],i)=>`<div class="${i===li?'on':''}" style="height:${40+i*16}px">${n.replace(' ','<br>')}</div>`).join('');
 };
-$('m1').addEventListener('click',()=>{disc=false;drawPlans();});
-$('m3').addEventListener('click',()=>{disc=true;drawPlans();});
-$('plans').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a){const g=$('goal');if(!g.value)g.value=`${a.dataset.p} 요금제에 관심 있어요.`;}});
+$('skills').addEventListener('input',drawRes);
+drawRes();
+
+const plans={
+ 20:[["Pay as you go","Any time",16,1,["One 20-minute call","Notes after the call","Book when you like"]],["Twice a week","8 calls a month",120,8,["Fixed times each week","Notes after every call","Reschedule up to 2 calls"]],["Three times a week","12 calls a month",168,12,["Fixed times each week","Notes after every call","Monthly progress score card"]]],
+ 30:[["Pay as you go","Any time",22,1,["One 30-minute call","Notes after the call","Book when you like"]],["Twice a week","8 calls a month",168,8,["Fixed times each week","Notes after every call","Reschedule up to 2 calls"]],["Three times a week","12 calls a month",240,12,["Fixed times each week","Notes after every call","Monthly progress score card"]]]
+};
+let len=20;
+const drawPlans=()=>{
+  $('plans').innerHTML=plans[len].map(([n,f,p,c,li],i)=>`<div class="plan${i===2?' best':''}"><h3>${n}</h3><span class="per">${f}</span><div class="price">$${p}<span>${c>1?' / month':' / call'}</span></div><span class="per">${c>1?`$${(p/c).toFixed(0)} per call`:'Try it any time'}</span><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${i===2?' red':''}" href="#book" data-l="${len}">Start with a free level check</a></div>`).join('');
+  $('l20').setAttribute('aria-pressed',len===20);$('l30').setAttribute('aria-pressed',len===30);
+};
+$('l20').addEventListener('click',()=>{len=20;drawPlans();});
+$('l30').addEventListener('click',()=>{len=30;drawPlans();});
+$('plans').addEventListener('click',e=>{const a=e.target.closest('a[data-l]');if(a)$(a.dataset.l==='30'?'n2':'n1').checked=true;});
 drawPlans();
 
 const qs=[
- ["영상 없이 정말 실력이 늘까요?","네. 화면이 없으면 듣기에 온전히 집중하게 돼요. 통화가 끝나면 오늘 나온 표현을 문자로 보내드려서 눈으로도 복습할 수 있어요."],
- ["해외에 살아도 들을 수 있나요?","카카오톡이나 인터넷 전화로 연결해요. 국제전화 요금은 들지 않고, 사는 곳 시간대에 맞춰 일정을 잡아요."],
- ["수업 시간을 바꾸고 싶으면요?","수업 하루 전까지 카카오톡으로 알려 주시면 요금제별 횟수 안에서 바꿔 드려요."],
- ["선생님은 바꿀 수 있나요?","언제든지요. 첫 달 안에 잘 맞는 선생님을 찾을 수 있도록 도와드려요."],
- ["한글을 아예 몰라도 되나요?","입문 과정은 한글을 읽을 수 있는 분부터 시작해요. 한글이 처음이라면 체험 통화 때 말씀해 주세요. 한글 읽기 자료를 먼저 보내드려요."]
+ ["Is this a lesson or a conversation?","A conversation with structure. Every call follows a plan (warm-up, talk, a short review of your mistakes) but most of the time is yours to speak."],
+ ["Which level should I choose?","You don’t choose. The free level check places you, and Mina picks topics that fit your level."],
+ ["I already take lessons with Mina. Can I add calls?","Yes. Calls are made to go alongside regular lessons, so you can use what you learned out loud."],
+ ["What if I need to move a call?","Message Mina at least 24 hours before. Monthly plans include free rescheduling."],
+ ["Do I need a camera?","No. It’s a voice call, so you can talk from the bus, a walk, or your kitchen."]
 ];
 $('qs').innerHTML=qs.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
-  const n=$('name').value.trim(),p=$('phone').value.trim(),l=$('level').value;
-  const slots=['s1','s2','s3','s4'].filter(i=>$(i).checked).map(i=>$(i).value);
-  const miss=[!n&&'이름',!p&&'연락처',!l&&'레벨',!slots.length&&'편한 시간대'].filter(Boolean);
-  if(miss.length){$('err').textContent=`${miss.join(', ')}을(를) 입력해 주세요.`;$('done').classList.remove('on');return;}
+  const n=$('name').value.trim(),c=$('contact').value.trim(),l=$('level').value;
+  const miss=[!n&&'your name',!c&&'a KakaoTalk ID or email',!l&&'your level'].filter(Boolean);
+  if(miss.length){$('err').textContent=`Please add ${miss.join(', ')}.`;$('done').classList.remove('on');return;}
   $('err').textContent='';
-  $('done').innerHTML=`<b>${esc(n)}님, 신청 내용을 확인해 주세요.</b><br>${esc(l)} · ${esc($('tz').value)} · ${esc(slots.join(', '))}<br>연락처 ${esc(p)}로 하루 안에 체험 통화 시간을 안내해 드릴게요.<br><span class="note">지금은 미리보기 사이트라 신청서가 실제로 전송되지는 않아요.</span>`;
+  const app=document.querySelector('input[name=app]:checked').value,ln=document.querySelector('input[name=len]:checked').value;
+  $('done').innerHTML=`<b>Thanks, ${esc(n)}!</b><br>${esc(l)} · ${esc($('tz').value)} · ${esc(app)} · ${esc(ln)}<br>Mina will contact you at ${esc(c)} within a day.<br><small>This is a preview site, so the form is not sent yet.</small>`;
   $('done').classList.add('on');
 });
 }
