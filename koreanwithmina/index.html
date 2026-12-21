@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Korean with Mina</title>
-<meta name="claude:search" content="A bright yellow homepage for Korean with Mina, a Korean tutor offering online and in-café 1:1 lessons and a 20-day shadowing study. Visitors compare lessons, pick open time slots in a step-by-step booking request form, and read and write star-rated reviews. A tutor admin view manages requests, weekly open times, reviews and site text. It works like a tutor's landing page and booking-request form in one.">
+<meta name="claude:search" content="A bright yellow homepage for Korean with Mina, a Korean tutor offering online and in-café 1:1 lessons and a 20-day shadowing study. Visitors compare lessons, pick open time slots in a step-by-step booking request form, and read and write star-rated reviews. A tutor admin view manages requests, weekly open times, reviews and site text. An EN / 한국어 switch in the header shows the whole site in English or Korean. It works like a tutor's landing page and booking-request form in one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Jua&family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff8d4;--band:#ffd43b;--soft:#fff0a8;--ink:#2a2108;--mute:#6b5a1e;--line:#ecd77a;--acc:#e8453c;--acc2:#1d5fd1;--white:#fff;--r:18px}
 :root[data-theme=dark]{color-scheme:light}
@@ -45,7 +45,11 @@ nav a:hover{background:var(--soft)}
 .btn:hover{filter:brightness(1.12)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-@media(max-width:760px){nav{display:none}header .btn{margin-left:auto}}
+.lslot{display:flex}
+@media(max-width:760px){nav{display:none}.lslot{margin-left:auto}}
+@media(max-width:430px){.logo .nm{display:none}}
+html[lang=ko] body{font-family:Nunito,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{font-family:Fredoka,Jua,sans-serif;font-weight:500}
 
 /* hero */
 .hero{background:var(--band);padding-block:clamp(28px,5vw,64px)}
@@ -240,7 +244,7 @@ footer a{color:#fff8d4}
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="dot">민</span>Korean with Mina</a>
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true">민</span><span class="nm">Korean with Mina</span></a>
     <nav aria-label="Sections">
       <a href="#lessons">Lessons</a>
       <a href="#about">About</a>
@@ -249,6 +253,7 @@ footer a{color:#fff8d4}
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
+    <span data-lang-slot class="lslot"></span>
     <a class="btn" href="#book">Apply</a>
   </div>
 </header>
@@ -602,8 +607,384 @@ footer a{color:#fff8d4}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+window.I18N={
+"Korean with Mina": "Korean with Mina",
+"Lessons": "수업",
+"About": "소개",
+"How it works": "예약 방법",
+"Reviews": "리뷰",
+"FAQ": "자주 묻는 질문",
+"Contact": "연락처",
+"Apply": "신청하기",
+"1:1 Korean lessons · online & in Korea": "1:1 한국어 수업 · 온라인 & 한국 카페",
+"Just enjoy Korean with me": "나랑 같이 한국어를 즐겨요",
+"So you can love what you love even more. Online lessons from anywhere, coffee-shop lessons when you're in Korea, and a 20-day shadowing study on Discord.": "좋아하는 것을 더 깊이 좋아할 수 있도록. 어디서든 듣는 온라인 수업, 한국에 있을 때 카페에서 만나는 수업, 그리고 디스코드에서 함께하는 20일 쉐도잉 스터디가 있어요.",
+"Apply for a lesson": "수업 신청하기",
+"Read reviews": "리뷰 보기",
+"Pick the way you want to learn": "나에게 맞는 수업을 골라 보세요",
+"Every lesson is just you and Mina. We work on what you actually want to say, from your favourite dramas and songs to ordering coffee like a local.": "모든 수업은 나와 민아쌤 단둘이에요. 좋아하는 드라마와 노래부터 현지인처럼 커피 주문하기까지, 내가 정말 하고 싶은 말을 연습해요.",
+"In Korea": "한국에서",
+"Coffee & Korean, in person": "커피 한 잔과 한국어, 오프라인 수업",
+"Meet Mina at a café wherever you are in Korea. Talk over coffee, fix your pronunciation on the spot and learn the expressions people really use.": "한국 어디에 있든 가까운 카페에서 민아쌤을 만나요. 커피를 마시며 대화하고, 발음을 바로 교정하고, 실제로 쓰는 표현을 배워요.",
+"One-day class · 90 min": "원데이 클래스 · 90분",
+"4-class package · 90 min × 4": "4회 패키지 · 90분 × 4회",
+"Conversation, pronunciation, listening, grammar": "회화, 발음, 듣기, 문법",
+"Travel and daily-life Korean": "여행·일상 한국어",
+"Mina picks a café near you": "가까운 카페는 민아쌤이 골라요",
+"Apply in person": "오프라인 수업 신청",
+"From anywhere": "어디서든",
+"Online 1:1 lessons": "온라인 1:1 수업",
+"Lessons built around your goals and level. Book each lesson when it suits you, within Mina's open times. No fixed weekly slot needed.": "내 목표와 수준에 맞춘 수업이에요. 민아쌤의 열린 시간 안에서 원할 때마다 한 번씩 예약해요. 매주 고정 시간이 필요 없어요.",
+"Trial · 25 min": "체험 수업 · 25분",
+"Single · 50 min": "1회 수업 · 50분",
+"4-lesson pack": "4회 패키지",
+"8-lesson pack": "8회 패키지",
+"16-lesson pack": "16회 패키지",
+"Save $20": "$20 할인",
+"Flexible scheduling, lesson by lesson": "수업마다 자유롭게 예약",
+"Natural expressions and feedback": "자연스러운 표현과 피드백",
+"Start with a 25-min trial": "25분 체험 수업으로 시작",
+"More details on Notion ↗": "노션에서 자세히 보기 ↗",
+"Book a trial lesson": "체험 수업 신청",
+"December round on now": "12월 스터디 진행 중",
+"Next round": "다음 회차",
+"Next round soon": "다음 회차 곧 시작",
+"20-Day Shadowing Study": "20일 한국어 쉐도잉 스터디",
+"Shadow real Korean every weekday for 20 days with a study group on Discord. December round: Nov 30 to Dec 25 (KST).": "디스코드 스터디 그룹과 함께 20일 동안 평일마다 실제 한국어를 쉐도잉해요. 12월 회차: 11월 30일 ~ 12월 25일 (한국시간).",
+"Shadow real Korean every weekday for 20 days with a study group on Discord. New rounds are announced on Instagram.": "디스코드 스터디 그룹과 함께 20일 동안 평일마다 실제 한국어를 쉐도잉해요. 새 회차는 인스타그램에서 알려드려요.",
+"Weekdays only, 20 days": "평일만, 20일",
+"Study together on Discord": "디스코드에서 함께 공부",
+"Rounds open monthly": "매달 새 회차 오픈",
+"Join the next round": "다음 회차 참여하기",
+"20% off": "20% 할인",
+"Studied with Mina for a month or more (online 1:1, a study program or YouTube membership)? Your first in-person payment is 20% off.": "민아쌤과 한 달 이상 공부했나요? (온라인 1:1, 스터디 프로그램, 유튜브 멤버십) 오프라인 수업 첫 결제가 20% 할인돼요.",
+"Hi, I'm Mina": "안녕하세요, 민아쌤이에요",
+"Annyeong! I'm Mina, a Korean teacher who wants you to enjoy Korean, not just study it.": "안녕하세요! 한국어를 공부만 하는 게 아니라 즐기길 바라는 한국어 선생님 민아예요.",
+"I teach 1:1 lessons online, run study programs like the 20-day shadowing study, and share Korean on YouTube, Instagram and TikTok.": "온라인 1:1 수업을 하고, 20일 쉐도잉 스터디 같은 스터디 프로그램을 운영하고, 유튜브·인스타그램·틱톡에서 한국어를 나누고 있어요.",
+"Many of my online students met me for coffee lessons when they visited Korea. Now I'm opening those café lessons to everyone.": "온라인 학생들이 한국에 올 때마다 카페에서 만나 수업을 했었는데, 이제 그 카페 수업을 모두에게 열었어요.",
+"1:1 online lessons": "온라인 1:1 수업",
+"Café lessons in Korea": "한국 카페 수업",
+"20-day shadowing study": "20일 쉐도잉 스터디",
+"YouTube · Instagram · TikTok": "유튜브 · 인스타그램 · 틱톡",
+"How booking works": "예약은 이렇게 해요",
+"Your spot is confirmed once Mina replies. Until then it's a request.": "민아쌤이 답장하면 수업이 확정돼요. 그 전까지는 신청 상태예요.",
+"Send a request": "신청서 보내기",
+"Pick a lesson and up to 3 open times in the form below.": "아래 폼에서 수업과 가능한 시간을 최대 3개 골라요.",
+"Message Mina": "민아쌤에게 메시지",
+"Send the copied request by email or Instagram DM so she sees it fast.": "복사한 신청 내용을 이메일이나 인스타그램 DM으로 보내면 더 빨리 확인할 수 있어요.",
+"Mina confirms": "민아쌤 확정",
+"She replies with the exact time, the café or link, and payment.": "정확한 시간, 카페나 수업 링크, 결제 방법을 답장으로 알려드려요.",
+"Enjoy Korean": "한국어 즐기기",
+"Show up, have fun, and leave a review afterwards.": "즐겁게 수업하고, 끝나면 리뷰를 남겨 주세요.",
+"Four short steps, about two minutes. Pick a few dates that suit you and Mina will match a time.": "짧은 4단계, 2분 정도 걸려요. 가능한 시간을 몇 개 고르면 민아쌤이 맞춰 드려요.",
+"1. Which lesson?": "1. 어떤 수업인가요?",
+"Have you studied with Mina for 1 month or more?": "민아쌤과 1개월 이상 공부한 적이 있나요?",
+"Yes, 20% off": "네, 20% 할인",
+"Not yet": "아직이요",
+"Includes online 1:1 lessons, study programs and YouTube membership. The discount applies to in-person lessons.": "온라인 1:1 수업, 스터디 프로그램, 유튜브 멤버십 모두 포함돼요. 할인은 오프라인 수업에 적용돼요.",
+"2. About you": "2. 나에 대해",
+"Name": "이름",
+"Email": "이메일",
+"Korean phone, KakaoTalk ID or Instagram ID": "한국 전화번호, 카카오톡 ID 또는 인스타그램 ID",
+"Where are you from?": "어느 나라에서 왔나요?",
+"Where are you staying or living in Korea?": "한국 어디에 머물거나 살고 있나요?",
+"Your Korean level right now": "지금 한국어 수준",
+"Choose one": "하나 골라 주세요",
+"I can read Hangul and say simple greetings, but can't converse yet": "한글을 읽고 간단한 인사는 하지만 아직 대화는 어려워요",
+"I can introduce myself and hold simple daily conversations": "자기소개와 간단한 일상 대화를 할 수 있어요",
+"I can talk comfortably about most everyday topics": "대부분의 일상 주제로 편하게 이야기할 수 있어요",
+"I can have natural conversations and share opinions on many topics": "여러 주제로 자연스럽게 대화하고 의견을 말할 수 있어요",
+"What do you want to focus on?": "어떤 부분을 집중하고 싶나요?",
+"Conversation": "회화",
+"Pronunciation": "발음",
+"Listening": "듣기",
+"Grammar": "문법",
+"Travel & daily Korean": "여행·일상 한국어",
+"Natural expressions": "자연스러운 표현",
+"Other": "기타",
+"3. When suits you?": "3. 언제가 좋아요?",
+"No date needed.": "날짜는 고르지 않아도 돼요.",
+"The study runs on weekdays for 20 days. Mina will send you the next round's start date and Discord link.": "스터디는 평일 20일 동안 진행돼요. 민아쌤이 다음 회차 시작일과 디스코드 링크를 보내드려요.",
+"Pick a day with open times, then tap a time. Choose up to 3 options so Mina can find one that works": "예약 가능한 날을 고른 뒤 시간을 눌러 주세요. 민아쌤이 맞는 시간을 찾을 수 있게 최대 3개까지 골라 주세요",
+", and she'll tell you the café": ". 카페는 민아쌤이 알려드려요",
+"Open times": "예약 가능",
+"Your pick": "내가 고른 날",
+"Yellow days have open times.": "노란색 날짜에 예약 가능한 시간이 있어요.",
+"Yellow days have open times. These are sample times for this preview.": "노란색 날짜에 예약 가능한 시간이 있어요. 지금 시간은 미리보기용 예시예요.",
+"Your options": "내가 고른 시간",
+"No times picked yet": "아직 고른 시간이 없어요",
+"4. Check and send": "4. 확인하고 보내기",
+"Where did you hear about Mina?": "민아쌤을 어디서 알게 됐나요?",
+"Friend": "친구",
+"Anything else you'd like Mina to know?": "민아쌤이 알았으면 하는 게 있나요?",
+"I understand my lesson isn't confirmed until Mina replies, and that I'll message her by email or Instagram DM so she sees my request quickly.": "민아쌤이 답장하기 전까지는 수업이 확정되지 않는다는 것과, 빨리 확인할 수 있도록 이메일이나 인스타그램 DM을 보내야 한다는 것을 이해했어요.",
+"Request saved. One last step": "신청이 저장됐어요. 마지막 한 단계!",
+"Copy this message and send it to Mina by email or Instagram DM. She'll reply about time, place and payment.": "이 메시지를 복사해서 이메일이나 인스타그램 DM으로 민아쌤에게 보내 주세요. 시간, 장소, 결제 방법을 답장으로 알려드려요.",
+"Copy message": "메시지 복사",
+"Open Instagram": "인스타그램 열기",
+"Email:": "이메일:",
+"· Instagram:": "· 인스타그램:",
+"Start another request": "새로 신청하기",
+"Back": "이전",
+"Next": "다음",
+"Save request": "신청 저장",
+"Your total": "결제 금액",
+"Pick a lesson to see the price.": "수업을 고르면 금액이 보여요.",
+"Your requests": "내 신청 내역",
+"Saved in this browser only, so you can find what you sent. Online booking with live times is coming soon.": "보낸 신청을 다시 볼 수 있도록 이 브라우저에만 저장돼요. 실시간 온라인 예약은 곧 열려요.",
+"Nothing yet. Your requests will show here.": "아직 없어요. 신청하면 여기에 보여요.",
+"Copy message again": "메시지 다시 복사",
+"Waiting for Mina's reply": "민아쌤 답장 기다리는 중",
+"Confirmed": "확정",
+"Mina will suggest other times": "민아쌤이 다른 시간을 제안할 예정",
+"Done": "완료",
+"Mina will share the next round's fee and dates.": "다음 회차 비용과 일정은 민아쌤이 알려드려요.",
+"Returning student, 20% off first payment": "기존 수강생, 첫 결제 20% 할인",
+"Per lesson": "회당",
+"Total": "합계",
+"Paid after Mina confirms. Coffee not included.": "민아쌤이 확정한 뒤 결제해요. 커피값은 포함되지 않아요.",
+"Paid after Mina confirms. Book each lesson in Mina's open times.": "민아쌤이 확정한 뒤 결제해요. 수업은 매번 민아쌤의 열린 시간 안에서 예약해요.",
+"Please pick a lesson.": "수업을 골라 주세요.",
+"Please add your name.": "이름을 적어 주세요.",
+"Please add a valid email.": "올바른 이메일을 적어 주세요.",
+"Please add a phone, KakaoTalk or Instagram ID.": "전화번호, 카카오톡 또는 인스타그램 ID를 적어 주세요.",
+"Where are you staying in Korea?": "한국 어디에 머무는지 적어 주세요.",
+"Please choose your level.": "한국어 수준을 골라 주세요.",
+"Pick at least one focus.": "집중하고 싶은 부분을 하나 이상 골라 주세요.",
+"Pick at least one time.": "시간을 하나 이상 골라 주세요.",
+"Please tick the box to continue.": "계속하려면 체크박스를 눌러 주세요.",
+"Lesson": "수업",
+"Level": "수준",
+"Focus": "집중",
+"Times": "시간",
+"What students say": "학생들의 이야기",
+"Took a lesson or the shadowing study? A few honest lines help the next student decide.": "수업이나 쉐도잉 스터디를 해봤나요? 솔직한 몇 줄이 다음 학생에게 큰 도움이 돼요.",
+"No reviews yet": "아직 리뷰가 없어요",
+"Copy review link for students": "학생용 리뷰 링크 복사",
+"Write a review": "리뷰 쓰기",
+"Your rating": "별점",
+"Name or nickname": "이름 또는 닉네임",
+"Country": "나라",
+"Which class?": "어떤 수업이었나요?",
+"Online 1:1": "온라인 1:1",
+"In-café 1:1": "카페 1:1",
+"Shadowing study": "쉐도잉 스터디",
+"Your review": "리뷰 내용",
+"Mina may show this review on her site and social media.": "민아쌤이 이 리뷰를 사이트와 SNS에 소개해도 괜찮아요.",
+"Post review": "리뷰 올리기",
+"All": "전체",
+"Newest": "최신순",
+"Highest rated": "별점 높은 순",
+"Most helpful": "도움 많이 된 순",
+"Mina's pick": "민아쌤 추천",
+"Mina:": "민아쌤:",
+"Delete mine": "내 리뷰 삭제",
+"Tap again to delete": "한 번 더 누르면 삭제돼요",
+"Tap again to remove": "한 번 더 누르면 삭제돼요",
+"Be the first to leave a review": "첫 리뷰를 남겨 주세요",
+"No reviews for this class yet": "이 수업에는 아직 리뷰가 없어요",
+"Use the form above. It takes a minute.": "위 폼에서 1분이면 쓸 수 있어요.",
+"Please choose a star rating.": "별점을 골라 주세요.",
+"Please add your name or nickname.": "이름이나 닉네임을 적어 주세요.",
+"Please write at least a sentence.": "한 문장 이상 적어 주세요.",
+"Please tick the box so Mina can show your review.": "민아쌤이 리뷰를 소개할 수 있도록 체크박스를 눌러 주세요.",
+"Reviews are saved in this browser for now. They'll go to a shared list once the site goes live.": "지금은 리뷰가 이 브라우저에만 저장돼요. 저장 서버를 연결하면 모두가 함께 보는 목록으로 바뀌어요.",
+"Questions": "자주 묻는 질문",
+"Where do in-person lessons happen?": "오프라인 수업은 어디서 하나요?",
+"At a café in Korea, near where you are staying when possible. Mina confirms the exact place by message after you apply.": "한국의 카페에서 해요. 가능하면 머무는 곳 근처로 정해요. 신청 후 민아쌤이 정확한 장소를 메시지로 알려드려요.",
+"How do I pay?": "결제는 어떻게 하나요?",
+"Mina sends payment details after she confirms your lesson. Nothing is charged when you send a request.": "수업이 확정되면 민아쌤이 결제 방법을 보내드려요. 신청할 때는 결제되지 않아요.",
+"Is my lesson booked once I send the form?": "폼을 보내면 바로 예약되나요?",
+"Not yet. It is confirmed when Mina replies. Please also email or DM her so she sees your request quickly.": "아직이에요. 민아쌤이 답장하면 확정돼요. 빨리 확인할 수 있도록 이메일이나 DM도 꼭 보내 주세요.",
+"I can only read Hangul. Is that okay?": "한글만 읽을 수 있는데 괜찮을까요?",
+"Yes. Lessons start from where you are, whether that is simple greetings or natural conversations about anything.": "그럼요. 간단한 인사부터 자유로운 대화까지, 지금 수준에서 시작해요.",
+"How does online scheduling work?": "온라인 수업 시간은 어떻게 정하나요?",
+"There is no fixed weekly time. Book each lesson whenever it suits you within Mina's open times. With a pack, pick times for your first lesson in the form and book the rest as you go.": "매주 고정 시간은 없어요. 민아쌤의 열린 시간 안에서 원할 때마다 예약해요. 패키지라면 폼에서 첫 수업 시간을 고르고, 나머지는 그때그때 예약하면 돼요.",
+"Can I try a lesson first?": "먼저 체험해 볼 수 있나요?",
+"Yes. A 25-minute trial lesson is $20, so you can meet Mina and see how lessons feel before choosing a pack.": "네. 25분 체험 수업이 $20이에요. 패키지를 고르기 전에 민아쌤과 수업 분위기를 먼저 느껴 보세요.",
+"Who gets the 20% discount?": "20% 할인은 누가 받나요?",
+"Anyone who has studied with Mina for a month or more through online 1:1 lessons, a study program or YouTube membership. It applies to your first in-person payment.": "온라인 1:1 수업, 스터디 프로그램, 유튜브 멤버십으로 민아쌤과 한 달 이상 공부한 분이라면 누구나요. 오프라인 수업 첫 결제에 적용돼요.",
+"How does the shadowing study work?": "쉐도잉 스터디는 어떻게 진행되나요?",
+"You shadow Korean every weekday for 20 days with a study group on Discord. New rounds are announced on Instagram.": "디스코드 스터디 그룹과 함께 20일 동안 평일마다 한국어를 쉐도잉해요. 새 회차는 인스타그램에서 알려드려요.",
+"Can I book times directly on this site?": "이 사이트에서 바로 예약할 수 있나요?",
+"Soon. For now, pick a few preferred dates in the form and Mina will match a time with you.": "곧 가능해져요. 지금은 폼에서 원하는 시간을 몇 개 고르면 민아쌤이 맞춰 드려요.",
+"Say hi": "연락하기",
+"Lesson questions, collaborations or business inquiries are all welcome.": "수업 문의, 협업, 비즈니스 문의 모두 환영해요.",
+"Business inquiries too": "비즈니스 문의도 여기로",
+"Mina's page": "민아쌤 페이지",
+"Today at a glance": "오늘 한눈에 보기",
+"Back to site": "사이트로 돌아가기",
+"New requests": "새 신청",
+"Confirmed lessons": "확정된 수업",
+"Confirmed fees": "확정 금액",
+"Requests": "신청 관리",
+"Site text": "사이트 문구",
+"new": "새 신청",
+"confirmed": "확정",
+"declined": "거절",
+"done": "완료",
+"From": "출신",
+"Options": "고른 시간",
+"Booked": "확정 시간",
+"Found you": "알게 된 곳",
+"Note": "메모",
+"Which time?": "어느 시간으로 할까요?",
+"Café": "카페",
+"Confirm and copy reply": "확정하고 답장 복사",
+"Cancel": "취소",
+"Confirm…": "확정하기…",
+"Decline and copy reply": "거절하고 답장 복사",
+"Mark as done": "완료 처리",
+"Undo confirm": "확정 취소",
+"Copy request": "신청 내용 복사",
+"Remove": "삭제",
+"New requests from the form show up here.": "폼으로 들어온 새 신청이 여기에 보여요.",
+"Weekly open times (Korea time)": "요일별 수업 가능 시간 (한국시간)",
+"Tap a time to open or close it. Students only see open times, and a time disappears once you confirm a lesson in it.": "시간을 눌러서 열거나 닫아요. 학생에게는 열린 시간만 보이고, 수업을 확정한 시간은 자동으로 사라져요.",
+"Days off": "쉬는 날",
+"Date": "날짜",
+"Close this day": "이 날 닫기",
+"No days off": "쉬는 날 없음",
+"Hide a review to take it off the site, star one to show it at the top of the homepage, and reply as Mina.": "리뷰를 숨기면 사이트에서 내려가고, 대표 리뷰로 고르면 첫 화면 위쪽에 보여요. 민아쌤 이름으로 답글도 달 수 있어요.",
+"Your reply": "내 답글",
+"Save reply": "답글 저장",
+"Remove from homepage": "첫 화면에서 내리기",
+"Show on homepage": "첫 화면에 보이기",
+"Hide": "숨기기",
+"Show on site": "사이트에 다시 보이기",
+"Delete": "삭제",
+"Send students the review link from the Reviews section.": "리뷰 섹션에서 학생용 리뷰 링크를 복사해 보내 보세요.",
+"hidden": "숨김",
+"on homepage": "첫 화면 노출",
+"About Mina": "민아쌤 소개",
+"Leave a blank line between paragraphs.": "문단 사이에는 빈 줄을 하나 넣어 주세요.",
+"Shadowing study, next round": "쉐도잉 스터디 다음 회차",
+"Online lesson intro (replaces the default text)": "온라인 수업 소개 (기본 문구 대신 보여요)",
+"Save site text": "사이트 문구 저장",
+"Preview: what you change here is saved in this browser only. A real login and shared data come when the site goes live.": "미리보기: 여기서 바꾼 내용은 이 브라우저에만 저장돼요. 실제 로그인과 공유 저장은 저장 서버를 연결할 때 붙어요.",
+"Sections": "메뉴",
+"e.g. near Hongdae, Seoul": "예: 서울 홍대 근처",
+"Previous month": "이전 달",
+"Next month": "다음 달",
+"Favourite dramas, goals, a trip date…": "좋아하는 드라마, 목표, 여행 날짜 등…",
+"What did you like? What changed in your Korean?": "무엇이 좋았나요? 한국어가 어떻게 달라졌나요?",
+"Sort reviews": "리뷰 정렬",
+"e.g. January round opens Dec 28": "예: 1월 회차 12월 28일 오픈",
+"Platform, lesson length, how often…": "수업 플랫폼, 수업 길이, 횟수 등…",
+"Café name and area": "카페 이름과 지역",
+"Language": "언어",
+"Copied": "복사했어요",
+"Copy failed. Select the text and copy it.": "복사가 안 됐어요. 글자를 직접 선택해서 복사해 주세요.",
+"Up to 3 options": "최대 3개까지 고를 수 있어요",
+"감사합니다! Review posted": "감사합니다! 리뷰가 등록됐어요",
+"Confirmed. Reply copied": "확정했어요. 답장이 복사됐어요",
+"Reply saved": "답글을 저장했어요",
+"Site text saved": "사이트 문구를 저장했어요",
+"Reopen": "다시 열기",
+"Week": "요일",
+"@title": "Korean with Mina · 민아쌤 한국어"
+};
+window.I18N_RE=[[/^(\d+) min · (.+)$/,"$1분 · $2"],[/^90 min × 4 · (.+)$/,"90분 × 4회 · $1"],[/^(\d+) × 50 min · (.+)$/,"50분 × $1회 · $2"],[/^20 weekdays · fee shared by Mina$/,"평일 20일 · 비용은 민아쌤이 안내"],[/^(\d) stars?$/,"별 $1개"]];
+</script>
+<script>
+/* Mina Korean language switch (English / 한국어).
+   Each page sets window.I18N = { "English text": "한국어", ... } and optionally
+   window.I18N_RE = [[/regex/, "replacement"], ...] before loading this file.
+   English is the source text in the HTML; Korean is swapped in on text nodes and
+   placeholder / aria-label / title attributes, including text drawn later by scripts. */
+(() => {
+  const KEY = 'kwm-lang';
+  let lang = 'en';
+  try { lang = localStorage.getItem(KEY) || 'en'; } catch (_) {}
+  const D = window.I18N || {}, R = window.I18N_RE || [];
+  const ATTRS = ['placeholder', 'aria-label', 'title'];
+  const orig = new WeakMap(), mine = new WeakMap(), aorig = new WeakMap();
+
+  const tr = s => {
+    const t = s.trim();
+    if (!t) return null;
+    if (Object.prototype.hasOwnProperty.call(D, t)) return s.replace(t, D[t]);
+    for (const [re, f] of R) if (re.test(t)) return s.replace(t, t.replace(re, f));
+    return null;
+  };
+  const skip = el => !el || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(el.tagName) || el.closest('[data-no-i18n]');
+
+  function text(n) {
+    if (skip(n.parentElement)) return;
+    if (mine.has(n) && mine.get(n) !== n.data) { orig.delete(n); mine.delete(n); } // script changed it
+    const o = orig.has(n) ? orig.get(n) : n.data;
+    if (lang === 'ko') {
+      const k = tr(o);
+      if (k != null) { orig.set(n, o); if (n.data !== k) n.data = k; mine.set(n, k); }
+    } else if (orig.has(n)) { if (n.data !== o) n.data = o; orig.delete(n); mine.delete(n); }
+  }
+  function attrs(el) {
+    let m = aorig.get(el);
+    for (const a of ATTRS) {
+      if (!el.hasAttribute(a)) continue;
+      const cur = el.getAttribute(a);
+      if (!m) { m = {}; aorig.set(el, m); }
+      if (m[a] && m[a].set !== cur) delete m[a];
+      const o = m[a] ? m[a].o : cur;
+      if (lang === 'ko') { const k = tr(o); if (k != null) { m[a] = { o, set: k }; if (cur !== k) el.setAttribute(a, k); } }
+      else if (m[a]) { el.setAttribute(a, o); delete m[a]; }
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return text(root);
+    if (root.nodeType !== 1 || skip(root)) return;
+    attrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = w.nextNode())) n.nodeType === 3 ? text(n) : attrs(n);
+  }
+
+  const css = document.createElement('style');
+  css.textContent = '.mk-lang{display:inline-flex;border:2px solid #1d1a12;border-radius:999px;padding:2px;background:#fff;flex:none}' +
+    '.mk-lang button{min-height:36px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#1d1a12;font:700 14px Nunito,"Noto Sans KR",system-ui,sans-serif;cursor:pointer}' +
+    '.mk-lang button[aria-pressed=true]{background:#1d1a12;color:#fff}' +
+    '.mk-lang button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}' +
+    'html[lang=ko] .ko,html[lang=ko] [data-en-only],html:not([lang=ko]) [data-ko-only]{display:none!important}';
+  document.head.appendChild(css);
+
+  function set(l) {
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (_) {}
+    document.documentElement.lang = l;
+    document.querySelectorAll('.mk-lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    walk(document.body);
+    document.title = l === 'ko' && D['@title'] ? D['@title'] : (D['@title_en'] || document.title);
+    dispatchEvent(new CustomEvent('mk-lang', { detail: l }));
+  }
+  window.mkLang = () => lang;
+
+  function boot() {
+    D['@title_en'] = document.title;
+    const host = document.querySelector('header') || document.body;
+    const box = document.createElement('div');
+    box.className = 'mk-lang'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
+    box.setAttribute('data-no-i18n', '');
+    box.innerHTML = '<button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ko" lang="ko">한국어</button>';
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) set(b.dataset.l); });
+    const slot = host.querySelector('[data-lang-slot]');
+    slot ? slot.appendChild(box) : host.appendChild(box);
+    new MutationObserver(recs => {
+      if (lang !== 'ko' && !recs.some(r => r.type === 'characterData')) return;
+      for (const r of recs) {
+        if (r.type === 'childList') r.addedNodes.forEach(walk);
+        else if (r.type === 'characterData') text(r.target);
+        else if (r.type === 'attributes') attrs(r.target);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    set(lang);
+  }
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', boot) : boot();
+})();
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
+const isKo=()=>!!(window.mkLang&&mkLang()==='ko'),K=(e,k)=>isKo()?k:e,LC=()=>isKo()?'ko-KR':'en-US';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
@@ -632,15 +1013,18 @@ const LAP='<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" f
 const MIC='<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd43b"/><rect x="25" y="14" width="14" height="24" rx="7" fill="#fff" stroke="#2a2108" stroke-width="3"/><path d="M20 32a12 12 0 0 0 24 0M32 44v6M25 50h14" stroke="#2a2108" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 
 const LESSONS=[
- {id:'offline1',grp:'offline',name:'In-café 1:1 · One-day class',short:'One-day class, 90 min',price:70000,len:'90 min',inKorea:true},
- {id:'offline4',grp:'offline',name:'In-café 1:1 · 4-class package',short:'4 classes × 90 min',price:260000,len:'90 min × 4',inKorea:true,n:4},
- {id:'trial',grp:'online',name:'Online 1:1 · Trial lesson',short:'Trial lesson, 25 min',price:20,cur:'USD',len:'25 min'},
- {id:'online',grp:'online',name:'Online 1:1 · Single lesson',short:'Single lesson, 50 min',price:40,cur:'USD',len:'50 min'},
- {id:'online4',grp:'online',name:'Online 1:1 · 4-lesson pack',short:'4 × 50 min',price:160,cur:'USD',len:'4 × 50 min',n:4},
- {id:'online8',grp:'online',name:'Online 1:1 · 8-lesson pack',short:'8 × 50 min',price:320,cur:'USD',len:'8 × 50 min',n:8},
- {id:'online16',grp:'online',name:'Online 1:1 · 16-lesson pack',short:'16 × 50 min',price:620,was:640,cur:'USD',len:'16 × 50 min',n:16},
- {id:'study',grp:'study',name:'20-Day Shadowing Study',short:'Weekdays on Discord, next round',price:null,len:'20 weekdays'}
+ {id:'offline1',grp:'offline',name:'In-café 1:1 · One-day class',short:'One-day class, 90 min',nameKo:'카페 1:1 · 원데이 클래스',shortKo:'원데이 클래스, 90분',price:70000,len:'90 min',inKorea:true},
+ {id:'offline4',grp:'offline',name:'In-café 1:1 · 4-class package',short:'4 classes × 90 min',nameKo:'카페 1:1 · 4회 패키지',shortKo:'90분 × 4회',price:260000,len:'90 min × 4',inKorea:true,n:4},
+ {id:'trial',grp:'online',name:'Online 1:1 · Trial lesson',short:'Trial lesson, 25 min',nameKo:'온라인 1:1 · 체험 수업',shortKo:'체험 수업, 25분',price:20,cur:'USD',len:'25 min'},
+ {id:'online',grp:'online',name:'Online 1:1 · Single lesson',short:'Single lesson, 50 min',nameKo:'온라인 1:1 · 1회 수업',shortKo:'1회 수업, 50분',price:40,cur:'USD',len:'50 min'},
+ {id:'online4',grp:'online',name:'Online 1:1 · 4-lesson pack',short:'4 × 50 min',nameKo:'온라인 1:1 · 4회 패키지',shortKo:'50분 × 4회',price:160,cur:'USD',len:'4 × 50 min',n:4},
+ {id:'online8',grp:'online',name:'Online 1:1 · 8-lesson pack',short:'8 × 50 min',nameKo:'온라인 1:1 · 8회 패키지',shortKo:'50분 × 8회',price:320,cur:'USD',len:'8 × 50 min',n:8},
+ {id:'online16',grp:'online',name:'Online 1:1 · 16-lesson pack',short:'16 × 50 min',nameKo:'온라인 1:1 · 16회 패키지',shortKo:'50분 × 16회',price:620,was:640,cur:'USD',len:'16 × 50 min',n:16},
+ {id:'study',grp:'study',name:'20-Day Shadowing Study',short:'Weekdays on Discord, next round',nameKo:'20일 쉐도잉 스터디',shortKo:'디스코드에서 평일, 다음 회차',price:null,len:'20 weekdays'}
 ];
+for(const l of LESSONS){I18N[l.name]=l.nameKo;I18N[l.short]=l.shortKo}
+const LN=r=>{const l=LESSONS.find(x=>x.id===r.lid);return l&&isKo()?l.nameKo:r.lesson};
+const TN=t=>isKo()?({'Online 1:1':'온라인 1:1','In-café 1:1':'카페 1:1','Shadowing study':'쉐도잉 스터디'})[t]||t:t;
 const money=(n,c)=>c==='USD'?'$'+n.toLocaleString('en-US'):won(n);
 const GROUPS={offline:'In-café 1:1',online:'Online 1:1',study:'Shadowing study'};
 /* settings Mina can edit */
@@ -684,10 +1068,10 @@ const kst=new Date(Date.now()+9*36e5);
 const today=new Date(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pday=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const pretty=k=>pday(k).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const pretty=k=>pday(k).toLocaleDateString(LC(),{weekday:'short',month:'short',day:'numeric'});
 const inKST=new Date().getTimezoneOffset()===-540;
-const local=s=>inKST?'':new Date(`${s.d}T${s.t}:00+09:00`).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
-const slotTxt=s=>s.t?`${pretty(s.d)}, ${s.t} KST${inKST?'':` (your time: ${local(s)})`}`:pretty(s.d);
+const local=s=>inKST?'':new Date(`${s.d}T${s.t}:00+09:00`).toLocaleString(LC(),{weekday:'short',hour:'numeric',minute:'2-digit'});
+const slotTxt=s=>s.t?(isKo()?`${pretty(s.d)} ${s.t} (한국시간)${inKST?'':` · 내 시간 ${local(s)}`}`:`${pretty(s.d)}, ${s.t} KST${inKST?'':` (your time: ${local(s)})`}`):pretty(s.d);
 let step=0,picks=[],curDay=null;
 let calM=new Date(today.getFullYear(),today.getMonth(),1);
 const lesson=()=>LESSONS.find(l=>$('L_'+l.id).checked);
@@ -699,22 +1083,22 @@ const taken=()=>getReqs().filter(r=>r.status==='confirmed'&&r.slot).map(r=>r.slo
 function openTimes(k){if(S.off.includes(k))return[];const tk=taken();return(S.slots[pday(k).getDay()]||[]).filter(t=>!tk.includes(k+' '+t)).sort()}
 
 function drawCal(){
-  $('calTitle').textContent=calM.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('calTitle').textContent=calM.toLocaleDateString(LC(),{month:'long',year:'numeric'});
   const first=calM.getDay(),n=new Date(calM.getFullYear(),calM.getMonth()+1,0).getDate();
   const max=new Date(today);max.setDate(max.getDate()+60);
-  let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span class="h">${d}</span>`).join('')+'<span></span>'.repeat(first);
+  let h=(isKo()?['일','월','화','수','목','금','토']:['Su','Mo','Tu','We','Th','Fr','Sa']).map(d=>`<span class="h">${d}</span>`).join('')+'<span></span>'.repeat(first);
   for(let d=1;d<=n;d++){const dt=new Date(calM.getFullYear(),calM.getMonth(),d),k=key(dt);
     const ok=dt>today&&dt<=max&&openTimes(k).length>0,sel=picks.some(p=>p.d===k);
-    h+=`<button type="button" data-d="${k}" ${ok?'':'disabled'} class="${ok?'has':''} ${sel?'sel':''} ${curDay===k?'cur':''}" aria-label="${pretty(k)}${ok?', open':''}">${d}</button>`}
+    h+=`<button type="button" data-d="${k}" ${ok?'':'disabled'} class="${ok?'has':''} ${sel?'sel':''} ${curDay===k?'cur':''}" aria-label="${pretty(k)}${ok?K(', open',', 예약 가능'):''}">${d}</button>`}
   $('calDays').innerHTML=h;
   $('calPrev').disabled=calM<=new Date(today.getFullYear(),today.getMonth(),1);
   $('calNext').disabled=new Date(calM.getFullYear(),calM.getMonth()+1,1)>max;
   drawSlots();
 }
 function drawSlots(){
-  $('slotBox').innerHTML=curDay?`<label class="f">${pretty(curDay)} · open times (Korea)</label><div class="chips">${openTimes(curDay).map(t=>{const on=picks.some(p=>p.d===curDay&&p.t===t);return`<button type="button" data-t="${t}" aria-pressed="${on}">${t}${inKST?'':`<small>${local({d:curDay,t})} yours</small>`}</button>`}).join('')}</div>`
+  $('slotBox').innerHTML=curDay?`<label class="f">${pretty(curDay)} · ${K('open times (Korea)','예약 가능 시간 (한국시간)')}</label><div class="chips">${openTimes(curDay).map(t=>{const on=picks.some(p=>p.d===curDay&&p.t===t);return`<button type="button" data-t="${t}" aria-pressed="${on}">${t}${inKST?'':`<small>${K(local({d:curDay,t})+' yours','내 시간 '+local({d:curDay,t}))}</small>`}</button>`}).join('')}</div>`
    :`<p class="muted small">Yellow days have open times. ${S.slotsEdited?'':'These are sample times for this preview.'}</p>`;
-  $('picked').innerHTML=picks.length?picks.map((p,i)=>`<span>${i+1}. ${esc(slotTxt(p))}<button type="button" data-rm="${i}" aria-label="Remove">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No times picked yet</span>';
+  $('picked').innerHTML=picks.length?picks.map((p,i)=>`<span>${i+1}. ${esc(slotTxt(p))}<button type="button" data-rm="${i}" aria-label="${K('Remove','삭제')}">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No times picked yet</span>';
 }
 $('calDays').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;curDay=b.dataset.d;drawCal()});
 $('slotBox').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t,i=picks.findIndex(p=>p.d===curDay&&p.t===t);
@@ -727,9 +1111,9 @@ $('calNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);
 function quote(){
   const l=lesson();let h;
   if(!l)h='<p class="muted">Pick a lesson to see the price.</p>';
-  else if(!l.price)h=`<p><b>${l.name}</b></p><p class="muted">Mina will share the next round's fee and dates.</p>`;
+  else if(!l.price)h=`<p><b>${K(l.name,l.nameKo)}</b></p><p class="muted">Mina will share the next round's fee and dates.</p>`;
   else{const disc=returning()&&l.inKorea?Math.round(l.price*.2):0,m=x=>money(x,l.cur);
-    h=`<div class="price"><div><span>${l.short}</span><b>${l.was?`<s style="font-size:16px;opacity:.6">${m(l.was)}</s> `:''}${m(l.price)}</b></div>${disc?`<div><span>Returning student, 20% off first payment</span><b style="color:var(--acc)">−${m(disc)}</b></div>`:''}${l.n?`<div><span>Per lesson</span><span>${m(Math.round((l.price-disc)/l.n))}</span></div>`:''}</div><div class="total"><span>Total</span><b>${m(l.price-disc)}</b></div><p class="note">${l.inKorea?'Paid after Mina confirms. Coffee not included.':'Paid after Mina confirms. Book each lesson in Mina\'s open times.'}</p>`}
+    h=`<div class="price"><div><span>${K(l.short,l.shortKo)}</span><b>${l.was?`<s style="font-size:16px;opacity:.6">${m(l.was)}</s> `:''}${m(l.price)}</b></div>${disc?`<div><span>Returning student, 20% off first payment</span><b style="color:var(--acc)">−${m(disc)}</b></div>`:''}${l.n?`<div><span>Per lesson</span><span>${m(Math.round((l.price-disc)/l.n))}</span></div>`:''}</div><div class="total"><span>Total</span><b>${m(l.price-disc)}</b></div><p class="note">${l.inKorea?'Paid after Mina confirms. Coffee not included.':'Paid after Mina confirms. Book each lesson in Mina\'s open times.'}</p>`}
   $('quote').innerHTML=h;
 }
 
@@ -751,7 +1135,7 @@ function validate(s){
 }
 function data(){const l=lesson();return{lid:l.id,lesson:l.name,inKorea:!!l.inKorea,cur:l.cur||'KRW',price:l.price?l.price-(returning()&&l.inKorea?Math.round(l.price*.2):0):null,returning:returning(),name:$('fName').value.trim(),email:$('fEmail').value.trim(),contact:$('fContact').value.trim(),from:$('fFrom').value.trim(),stay:l.inKorea?$('fStay').value.trim():'',level:$('fLevel').value,focus:FOCUS.filter((f,i)=>$('F_'+i).checked),slots:l.id==='study'?[]:picks.map(p=>({...p})),heard:$('fHeard').value,note:$('fNote').value.trim()}}
 function summary(){const d=data();
-  $('summary').innerHTML=`<dl><dt>Lesson</dt><dd>${esc(d.lesson)}</dd><dt>Name</dt><dd>${esc(d.name)}</dd><dt>Contact</dt><dd>${esc(d.email)} · ${esc(d.contact)}</dd>${d.stay?`<dt>In Korea</dt><dd>${esc(d.stay)}</dd>`:''}<dt>Level</dt><dd>${esc(d.level)}</dd><dt>Focus</dt><dd>${esc(d.focus.join(', '))}</dd><dt>Times</dt><dd>${d.slots.length?d.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd></dl>${d.price?`<div class="total"><span>Total</span><b>${money(d.price,d.cur)}</b></div>`:''}`}
+  $('summary').innerHTML=`<dl><dt>Lesson</dt><dd>${esc(LN(d))}</dd><dt>Name</dt><dd>${esc(d.name)}</dd><dt>Contact</dt><dd>${esc(d.email)} · ${esc(d.contact)}</dd>${d.stay?`<dt>${K('Staying','머무는 곳')}</dt><dd>${esc(d.stay)}</dd>`:''}<dt>Level</dt><dd>${esc(d.level)}</dd><dt>Focus</dt><dd>${esc(d.focus.join(', '))}</dd><dt>Times</dt><dd>${d.slots.length?d.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd></dl>${d.price?`<div class="total"><span>Total</span><b>${money(d.price,d.cur)}</b></div>`:''}`}
 function msg(d){return`Hi Mina! I just sent a lesson request on your site.
 Lesson: ${d.lesson}${d.price?` (${money(d.price,d.cur)})`:''}
 Name: ${d.name}
@@ -791,34 +1175,34 @@ $('lessonCards').addEventListener('click',e=>{const b=e.target.closest('[data-pi
 
 const ST={new:"Waiting for Mina's reply",confirmed:'Confirmed',declined:'Mina will suggest other times',done:'Done'};
 function drawReqs(){const all=getReqs();
-  $('reqs').innerHTML=all.length?all.slice(0,5).map((r,i)=>`<div class="req"><span class="st ${r.status}">${ST[r.status]}</span><div><b>${esc(r.lesson)}</b></div><div class="small muted">${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?esc(r.slots.map(s=>pretty(s.d)).join(', ')):'Next round'} · sent ${esc(new Date(r.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div><button type="button" class="mini" data-cp="${i}" style="margin-top:8px">Copy message again</button></div>`).join(''):'<p class="muted">Nothing yet. Your requests will show here.</p>';
+  $('reqs').innerHTML=all.length?all.slice(0,5).map((r,i)=>`<div class="req"><span class="st ${r.status}">${ST[r.status]}</span><div><b>${esc(LN(r))}</b></div><div class="small muted">${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?esc(r.slots.map(s=>pretty(s.d)).join(', ')):'Next round'} · ${K('sent','신청')} ${esc(new Date(r.at).toLocaleDateString(LC(),{month:'short',day:'numeric'}))}</div><button type="button" class="mini" data-cp="${i}" style="margin-top:8px">Copy message again</button></div>`).join(''):'<p class="muted">Nothing yet. Your requests will show here.</p>';
 }
 $('reqs').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(msg(getReqs()[+b.dataset.cp]))});
 
 /* reviews */
 const TYPES=['Online 1:1','In-café 1:1','Shadowing study'];
-$('rType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+$('rType').innerHTML=TYPES.map(t=>`<option value="${t}">${t}</option>`).join('');
 $('starIn').innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rStar" id="S${n}" value="${n}"><label for="S${n}" title="${n} star${n>1?'s':''}">★</label>`).join('');
 let filt='All';
 $('rvFilter').innerHTML=['All',...TYPES].map((t,i)=>`<label class="chip"><input type="radio" name="rvf" id="RF${i}" value="${t}"${i?'':' checked'}><span>${t}</span></label>`).join('');
 const starTxt=n=>'★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
 let reviews=store.get('kwm-reviews',[]),helped=store.get('kwm-helped',[]),mine=store.get('kwm-mine',reviews.map(r=>r.id));
 const saveRv=()=>{store.set('kwm-reviews',reviews);drawReviews();drawAdmin()};
-const fdate=t=>new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+const fdate=t=>new Date(t).toLocaleDateString(LC(),{year:'numeric',month:'short',day:'numeric'});
 function drawReviews(){
   const vis=reviews.filter(r=>!r.hidden),n=vis.length,avg=n?vis.reduce((a,r)=>a+r.stars,0)/n:0;
   $('avg').textContent=n?avg.toFixed(1):'–';
   $('avgStars').innerHTML=starTxt(Math.round(avg));
-  $('cnt').textContent=n?`${n} review${n>1?'s':''}`:'No reviews yet';
+  $('cnt').textContent=n?K(`${n} review${n>1?'s':''}`,`리뷰 ${n}개`):'No reviews yet';
   $('dist').innerHTML=[5,4,3,2,1].map(s=>{const c=vis.filter(r=>r.stars===s).length;return`<div><span>${s} ★</span><i><b style="width:${n?c/n*100:0}%"></b></i><span>${c}</span></div>`}).join('');
   let list=vis.filter(r=>filt==='All'||r.type===filt);
   const so=$('rvSort').value;
   list=[...list].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||(so==='high'?b.stars-a.stars||b.at-a.at:so==='help'?(b.help||0)-(a.help||0):b.at-a.at));
-  $('rvList').innerHTML=list.length?list.map(r=>`<article class="rv${r.featured?' featured':''}"><div class="who"><div class="av">${esc((r.name||'?')[0].toUpperCase())}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.from)}</div></div></div><div class="stars">${starTxt(r.stars)}</div><p>${esc(r.text)}</p><div class="meta"><span class="pill" style="margin:0">${esc(r.type)}</span><span>${esc(fdate(r.at))}</span>${r.featured?'<span><b>Mina\'s pick</b></span>':''}</div>${r.reply?`<div class="reply"><b>Mina:</b> ${esc(r.reply)}</div>`:''}<div class="acts"><button type="button" class="mini" data-help="${r.id}" aria-pressed="${helped.includes(r.id)}">${helped.includes(r.id)?'Helpful ✓':'Helpful'} · ${r.help||0}</button>${mine.includes(r.id)?`<button type="button" class="mini" data-del="${r.id}">Delete mine</button>`:''}</div></article>`).join('')
+  $('rvList').innerHTML=list.length?list.map(r=>`<article class="rv${r.featured?' featured':''}"><div class="who"><div class="av">${esc((r.name||'?')[0].toUpperCase())}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.from)}</div></div></div><div class="stars">${starTxt(r.stars)}</div><p>${esc(r.text)}</p><div class="meta"><span class="pill" style="margin:0">${esc(TN(r.type))}</span><span>${esc(fdate(r.at))}</span>${r.featured?'<span><b>Mina\'s pick</b></span>':''}</div>${r.reply?`<div class="reply"><b>Mina:</b> ${esc(r.reply)}</div>`:''}<div class="acts"><button type="button" class="mini" data-help="${r.id}" aria-pressed="${helped.includes(r.id)}">${helped.includes(r.id)?K('Helpful ✓','도움됐어요 ✓'):K('Helpful','도움돼요')} · ${r.help||0}</button>${mine.includes(r.id)?`<button type="button" class="mini" data-del="${r.id}">Delete mine</button>`:''}</div></article>`).join('')
    :`<div class="empty"><div class="ko" style="font-size:40px">첫 리뷰를 남겨 주세요</div><h3 style="margin-top:8px">${n?'No reviews for this class yet':'Be the first to leave a review'}</h3><p class="muted">Use the form above. It takes a minute.</p></div>`;
   const f=vis.find(r=>r.featured);
   $('feat').classList.toggle('hidden',!f);
-  if(f)$('feat').innerHTML=`<div class="stars">${starTxt(f.stars)}</div><blockquote>“${esc(f.text.length>170?f.text.slice(0,170)+'…':f.text)}”</blockquote><figcaption>${esc(f.name)}${f.from?', '+esc(f.from):''} · ${esc(f.type)}</figcaption>`;
+  if(f)$('feat').innerHTML=`<div class="stars">${starTxt(f.stars)}</div><blockquote>“${esc(f.text.length>170?f.text.slice(0,170)+'…':f.text)}”</blockquote><figcaption>${esc(f.name)}${f.from?', '+esc(f.from):''} · ${esc(TN(f.type))}</figcaption>`;
 }
 $('rvFilter').addEventListener('change',e=>{filt=e.target.value;drawReviews()});
 $('rvSort').onchange=drawReviews;
@@ -854,18 +1238,18 @@ function drawAdmin(){
   const conf=all.filter(r=>r.status==='confirmed');
   const fee=c2=>conf.filter(r=>(r.cur||'KRW')===c2).reduce((a,r)=>a+(r.price||0),0);
   const vis=reviews.filter(r=>!r.hidden),avg=vis.length?(vis.reduce((a,r)=>a+r.stars,0)/vis.length).toFixed(1):'–';
-  $('kpis').innerHTML=`<div class="${c('new')?'hot':''}"><b>${c('new')}</b>New requests</div><div><b>${conf.length}</b>Confirmed lessons</div><div><b>${won(fee('KRW'))}</b>${fee('USD')?'+ $'+fee('USD').toLocaleString('en-US')+' · ':''}Confirmed fees</div><div><b>${avg}</b>Rating · ${vis.length} reviews</div>`;
-  $('reqFilter').innerHTML=[['new','New'],['confirmed','Confirmed'],['declined','Declined'],['done','Done'],['all','All']].map(([k,t])=>`<label class="chip"><input type="radio" name="rqf" id="RQ_${k}" value="${k}"${rf===k?' checked':''}><span>${t} · ${k==='all'?all.length:c(k)}</span></label>`).join('');
+  $('kpis').innerHTML=`<div class="${c('new')?'hot':''}"><b>${c('new')}</b>New requests</div><div><b>${conf.length}</b>Confirmed lessons</div><div><b>${won(fee('KRW'))}</b>${fee('USD')?'+ $'+fee('USD').toLocaleString('en-US')+' · ':''}${K('Confirmed fees','확정 금액')}</div><div><b>${avg}</b>${K(`Rating · ${vis.length} reviews`,`평점 · 리뷰 ${vis.length}개`)}</div>`;
+  $('reqFilter').innerHTML=(isKo()?[['new','새 신청'],['confirmed','확정'],['declined','거절'],['done','완료'],['all','전체']]:[['new','New'],['confirmed','Confirmed'],['declined','Declined'],['done','Done'],['all','All']]).map(([k,t])=>`<label class="chip"><input type="radio" name="rqf" id="RQ_${k}" value="${k}"${rf===k?' checked':''}><span>${t} · ${k==='all'?all.length:c(k)}</span></label>`).join('');
   const list=all.filter(r=>rf==='all'||r.status===rf);
   $('reqList').innerHTML=list.length?list.map(r=>`<div class="ai"><div class="top"><b style="font-size:18px">${esc(r.name)}</b><span class="req" style="border:0;padding:0"><span class="st ${r.status}">${r.status}</span></span></div>
-   <div class="small muted">Sent ${esc(fdate(r.at))}</div>
-   <dl><dt>Lesson</dt><dd>${esc(r.lesson)}${r.price?' · '+money(r.price,r.cur):''}${r.returning&&r.inKorea?' · returning, 20% off':''}</dd><dt>Contact</dt><dd>${esc(r.email)} · ${esc(r.contact)}</dd><dt>From</dt><dd>${esc(r.from)}${r.stay?' · staying in '+esc(r.stay):''}</dd><dt>Level</dt><dd>${esc(r.level)}</dd><dt>Focus</dt><dd>${esc((r.focus||[]).join(', '))}</dd><dt>${r.status==='confirmed'?'Booked':'Options'}</dt><dd>${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?r.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd>${r.heard?`<dt>Found you</dt><dd>${esc(r.heard)}</dd>`:''}${r.note?`<dt>Note</dt><dd>${esc(r.note)}</dd>`:''}</dl>
-   ${confirming===r.id?`<div class="confirmbox"><label class="f">Which time?</label><div class="opts">${(r.slots.length?r.slots:[{d:key(today),t:''}]).map((s,i)=>`<label class="opt"><input type="radio" name="cs" id="CS_${i}" value="${i}"${i?'':' checked'}><span>${esc(r.slots.length?slotTxt(s):'Next round')}</span></label>`).join('')}</div>${r.inKorea?`<div class="field"><label class="f" for="cPlace">Café</label><input type="text" id="cPlace" placeholder="Café name and area"></div>`:''}<div class="acts"><button type="button" class="btn" data-ok="${r.id}">Confirm and copy reply</button><button type="button" class="mini" data-x="1">Cancel</button></div></div>`:''}
+   <div class="small muted">${K('Sent','신청일')} ${esc(fdate(r.at))}</div>
+   <dl><dt>Lesson</dt><dd>${esc(LN(r))}${r.price?' · '+money(r.price,r.cur):''}${r.returning&&r.inKorea?K(' · returning, 20% off',' · 기존 수강생 20% 할인'):''}</dd><dt>Contact</dt><dd>${esc(r.email)} · ${esc(r.contact)}</dd><dt>From</dt><dd>${esc(r.from)}${r.stay?K(' · staying in ',' · 머무는 곳: ')+esc(r.stay):''}</dd><dt>Level</dt><dd>${esc(r.level)}</dd><dt>Focus</dt><dd>${esc((r.focus||[]).join(', '))}</dd><dt>${r.status==='confirmed'?K('Booked','확정 시간'):K('Options','고른 시간')}</dt><dd>${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?r.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd>${r.heard?`<dt>Found you</dt><dd>${esc(r.heard)}</dd>`:''}${r.note?`<dt>Note</dt><dd>${esc(r.note)}</dd>`:''}</dl>
+   ${confirming===r.id?`<div class="confirmbox"><label class="f">Which time?</label><div class="opts">${(r.slots.length?r.slots:[{d:key(today),t:''}]).map((s,i)=>`<label class="opt"><input type="radio" name="cs" id="CS_${i}" value="${i}"${i?'':' checked'}><span>${esc(r.slots.length?slotTxt(s):K('Next round','다음 회차'))}</span></label>`).join('')}</div>${r.inKorea?`<div class="field"><label class="f" for="cPlace">Café</label><input type="text" id="cPlace" placeholder="Café name and area"></div>`:''}<div class="acts"><button type="button" class="btn" data-ok="${r.id}">Confirm and copy reply</button><button type="button" class="mini" data-x="1">Cancel</button></div></div>`:''}
    <div class="acts">${r.status==='new'||r.status==='declined'?`<button type="button" class="btn" data-conf="${r.id}">Confirm…</button>`:''}${r.status==='new'?`<button type="button" class="btn ghost" data-no="${r.id}">Decline and copy reply</button>`:''}${r.status==='confirmed'?`<button type="button" class="btn" data-done="${r.id}">Mark as done</button><button type="button" class="mini" data-back="${r.id}">Undo confirm</button>`:''}<button type="button" class="mini" data-copyr="${r.id}">Copy request</button><button type="button" class="mini" data-rmq="${r.id}">Remove</button></div></div>`).join('')
-   :`<div class="empty"><h3>No ${rf==='all'?'':rf+' '}requests</h3><p class="muted">New requests from the form show up here.</p></div>`;
-  $('weekGrid').innerHTML=WD.map(d=>`<div class="wd"><b>${WDN[d]}</b><div class="chips">${HOURS.map(t=>`<button type="button" data-wd="${d}" data-h="${t}" aria-pressed="${(S.slots[d]||[]).includes(t)}">${t}</button>`).join('')}</div></div>`).join('');
-  $('offList').innerHTML=S.off.length?S.off.map(k=>`<span>${esc(pretty(k))}<button type="button" data-off="${esc(k)}" aria-label="Reopen">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No days off</span>';
-  $('admRv').innerHTML=reviews.length?reviews.map(r=>`<div class="ai"><div class="top"><b>${esc(r.name)}${r.from?' · '+esc(r.from):''}</b><span class="stars">${starTxt(r.stars)}</span></div><div class="small muted">${esc(r.type)} · ${esc(fdate(r.at))}${r.hidden?' · <b>hidden</b>':''}${r.featured?' · <b>on homepage</b>':''}</div><p style="margin:8px 0">${esc(r.text)}</p><div class="field"><label class="f" for="rp_${r.id}">Your reply</label><textarea id="rp_${r.id}" style="min-height:70px">${esc(r.reply||'')}</textarea></div><div class="acts"><button type="button" class="btn" data-rp="${r.id}">Save reply</button><button type="button" class="mini" data-ft="${r.id}">${r.featured?'Remove from homepage':'Show on homepage'}</button><button type="button" class="mini" data-hd="${r.id}">${r.hidden?'Show on site':'Hide'}</button><button type="button" class="mini" data-rd="${r.id}">Delete</button></div></div>`).join('')
+   :`<div class="empty"><h3>${K(`No ${rf==='all'?'':rf+' '}requests`,'해당하는 신청이 없어요')}</h3><p class="muted">New requests from the form show up here.</p></div>`;
+  $('weekGrid').innerHTML=WD.map(d=>`<div class="wd"><b>${K(WDN[d],'일월화수목금토'[d])}</b><div class="chips">${HOURS.map(t=>`<button type="button" data-wd="${d}" data-h="${t}" aria-pressed="${(S.slots[d]||[]).includes(t)}">${t}</button>`).join('')}</div></div>`).join('');
+  $('offList').innerHTML=S.off.length?S.off.map(k=>`<span>${esc(pretty(k))}<button type="button" data-off="${esc(k)}" aria-label="${K('Reopen','다시 열기')}">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No days off</span>';
+  $('admRv').innerHTML=reviews.length?reviews.map(r=>`<div class="ai"><div class="top"><b>${esc(r.name)}${r.from?' · '+esc(r.from):''}</b><span class="stars">${starTxt(r.stars)}</span></div><div class="small muted">${esc(TN(r.type))} · ${esc(fdate(r.at))}${r.hidden?' · <b>hidden</b>':''}${r.featured?' · <b>on homepage</b>':''}</div><p style="margin:8px 0">${esc(r.text)}</p><div class="field"><label class="f" for="rp_${r.id}">Your reply</label><textarea id="rp_${r.id}" style="min-height:70px">${esc(r.reply||'')}</textarea></div><div class="acts"><button type="button" class="btn" data-rp="${r.id}">Save reply</button><button type="button" class="mini" data-ft="${r.id}">${r.featured?'Remove from homepage':'Show on homepage'}</button><button type="button" class="mini" data-hd="${r.id}">${r.hidden?'Show on site':'Hide'}</button><button type="button" class="mini" data-rd="${r.id}">Delete</button></div></div>`).join('')
    :'<div class="empty"><h3>No reviews yet</h3><p class="muted">Send students the review link from the Reviews section.</p></div>';
 }
 const setReq=(id,f)=>{const all=getReqs(),r=all.find(x=>x.id===id);if(r){f(r);putReqs(all)}return r};
@@ -898,6 +1282,7 @@ function fillTxt(){$('sAbout').value=S.about;$('sOnlineNote').value=S.onlineNote
 $('txtForm').addEventListener('submit',e=>{e.preventDefault();S.about=$('sAbout').value.trim()||DEF.about;S.onlineNote=$('sOnlineNote').value.trim();S.study=$('sStudy').value.trim();saveS();drawAbout();drawLessons();quote();toast('Site text saved')});
 function route(){const a=location.hash==='#mina';$('mina').classList.toggle('hidden',!a);$('top').classList.toggle('hidden',a);if(a){drawAdmin();scrollTo(0,0)}}
 addEventListener('hashchange',route);
+addEventListener('mk-lang',()=>{drawCal();quote();drawReqs();drawReviews();drawAdmin();if(step===3)summary()});
 
 /* faq */
 const FAQ=[
