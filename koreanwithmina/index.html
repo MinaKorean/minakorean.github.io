@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean with Mina</title>
+<meta name="claude:search" content="A bright yellow homepage for Korean with Mina, a Korean tutor offering online and in-café 1:1 lessons and a 20-day shadowing study. Visitors compare lessons, pick open time slots in a step-by-step booking request form, and read and write star-rated reviews. A tutor admin view manages requests, weekly open times, reviews and site text. It works like a tutor's landing page and booking-request form in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8d4;--band:#ffd43b;--soft:#fff0a8;--ink:#2a2108;--mute:#6b5a1e;--line:#ecd77a;--acc:#e8453c;--acc2:#1d5fd1;--white:#fff;--r:18px}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:600}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.ko{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.yellow{background:var(--band)}
+.soft{background:var(--soft)}
+.white{background:var(--white)}
+.lead{font-size:18px;max-width:62ch;color:var(--mute)}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px Fredoka,sans-serif;white-space:nowrap}
+.logo span.dot{width:36px;height:36px;border-radius:50%;background:var(--band);display:grid;place-items:center;font:20px Jua,sans-serif;border:2px solid var(--ink)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a:hover{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 16px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--band);padding-block:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1 .ko{display:block;font-size:.62em;margin-top:.35em}
+.tag{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;margin-bottom:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.socials a{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--ink)}
+.socials svg{width:16px;height:16px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1;max-width:560px;margin:auto}}
+
+/* lessons */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:28px}
+.card{background:#fff;border-radius:var(--r);padding:24px;border:2px solid var(--ink);display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.card .ico{width:64px;height:64px;margin-bottom:12px}
+.card ul{padding-left:20px;margin:0 0 16px}
+.card li{margin-bottom:4px}
+.price{display:flex;flex-direction:column;gap:6px;margin:6px 0 18px}
+.price div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.price b{font:600 22px Fredoka,sans-serif}
+.card .btn{margin-top:auto}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--soft);margin-bottom:10px;align-self:flex-start}
+.pill.live{background:var(--acc);color:#fff}
+.perk{margin-top:28px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.perk b{font:600 30px Fredoka,sans-serif;color:var(--band)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:28px;counter-reset:s}
+.step{position:relative;padding:20px 20px 0 0}
+.step .n{width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:600 20px Fredoka,sans-serif;margin-bottom:12px;position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:43px;left:46px;right:0;border-top:3px dotted var(--ink)}
+.step:last-child::before{display:none}
+@media(max-width:700px){.step::before{display:none}}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border-radius:var(--r);border:2px solid var(--ink);padding:clamp(18px,3vw,30px)}
+.progress{display:flex;gap:6px;margin-bottom:22px}
+.progress span{flex:1;height:8px;border-radius:9px;background:var(--soft)}
+.progress span.on{background:var(--ink)}
+.stage{display:none}.stage.on{display:block}
+label.f{display:block;font-weight:800;margin:0 0 6px}
+.field{margin-bottom:18px}
+input[type=text],input[type=email],select,textarea{width:100%;font:16px Nunito,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:#fffdf3}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt input{margin-top:4px;width:20px;height:20px;accent-color:var(--ink);flex:none}
+.opt small{display:block;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;background:#fffdf3;cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--acc2);outline-offset:2px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:wrap}
+.err{color:var(--acc);font-weight:700;font-size:14px;min-height:1.2em}
+.cal{user-select:none}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calhead button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:18px;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.days .h{font-size:13px;font-weight:800;color:var(--mute);padding:4px 0}
+.days button{aspect-ratio:1;min-height:40px;border:0;border-radius:12px;background:#fffdf3;font:700 15px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.days button:disabled{color:#c9bd8a;background:transparent;cursor:default}
+.days button.sel{background:var(--ink);color:#fff}
+.days button.today{box-shadow:inset 0 0 0 2px var(--band)}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.picked span{background:var(--soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.summary{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:16px}
+.summary dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.summary dt{font-weight:800}
+.summary dd{margin:0;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:12px;padding-top:10px}
+.total b{font:600 28px Fredoka,sans-serif}
+.side h3{margin-top:0}
+.side .panel+.panel{margin-top:18px}
+.reqs{display:grid;gap:10px}
+.req{border:2px dashed var(--line);border-radius:14px;padding:12px 14px}
+.req .st{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--band)}
+.done-box{text-align:center;padding:10px 0}
+.done-box .big{font-size:56px;line-height:1}
+pre.msg{white-space:pre-wrap;background:#fffdf3;border:2px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace;text-align:left;max-height:260px;overflow:auto}
+
+/* reviews */
+.rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:860px){.rv-top{grid-template-columns:minmax(0,1fr)}}
+.score{font:600 72px/1 Fredoka,sans-serif}
+.stars{color:var(--ink);letter-spacing:2px;font-size:20px}
+.stars .off{color:#d9c780}
+.dist{display:grid;gap:6px;margin-top:14px}
+.dist div{display:grid;grid-template-columns:2.4em minmax(0,1fr) 2em;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.dist i{display:block;height:12px;border-radius:9px;background:var(--soft);overflow:hidden}
+.dist i b{display:block;height:100%;background:var(--ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 16px}
+.toolbar select{width:auto;min-height:44px}
+.toolbar .chips{flex:1}
+.rvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.rv{background:#fff;border-radius:var(--r);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:8px}
+.rv .who{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:var(--band);border:2px solid var(--ink);display:grid;place-items:center;font:600 18px Fredoka,sans-serif;flex:none}
+.rv p{margin:0;overflow-wrap:anywhere}
+.rv .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.rv .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.mini{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fffdf3;font:700 14px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.mini:hover{border-color:var(--ink)}
+.reply{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:2px dashed var(--ink);border-radius:var(--r);padding:34px 20px}
+.starin{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.starin input{position:absolute;opacity:0;width:1px;height:1px}
+.starin label{font-size:36px;line-height:1;cursor:pointer;color:#d9c780;padding:2px}
+.starin input:checked~label,.starin label:hover,.starin label:hover~label{color:var(--ink)}
+.starin input:focus-visible+label{outline:3px solid var(--acc2);border-radius:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:14px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink);flex:none}
+
+/* faq */
+.faq{display:grid;gap:12px;margin-top:24px;max-width:900px}
+details{background:#fff;border-radius:14px;border:2px solid var(--ink)}
+summary{cursor:pointer;padding:16px 20px;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font:600 24px/1 Fredoka,sans-serif}
+details[open] summary::after{content:"–"}
+details>div{padding:0 20px 16px}
+
+/* contact & footer */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:24px}
+.contact a,.contact div.c{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.contact b{font:600 19px Fredoka,sans-serif}
+.contact span{overflow-wrap:anywhere}
+footer{background:var(--ink);color:#fff8d4;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hidden{display:none!important}
+/* v2 */
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:220px}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.facts span{background:var(--soft);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.feat{margin:20px 0 0;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:14px 16px;max-width:520px}
+.feat blockquote{margin:0 0 6px;font-weight:600}
+.feat figcaption{font-size:14px;color:var(--mute)}
+.legend{display:flex;gap:16px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px}
+.lg.open{background:var(--band)}.lg.sel{background:var(--ink)}
+.days button.has{background:var(--band)}
+.days button.cur{outline:3px solid var(--ink);outline-offset:-3px}
+.days button.has.sel{background:var(--ink);color:#fff}
+.slotbox{margin-top:14px}
+.slotbox .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:700 15px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.slotbox .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.slotbox .chips button small{font-weight:600;opacity:.7;margin-left:6px}
+.picked button{border:0;background:none;font:inherit;cursor:pointer;padding:0 0 0 6px}
+.admin{background:var(--bg);min-height:80vh}
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:18px 0 24px}
+.kpis div{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:16px}
+.kpis b{display:block;font:600 36px/1.1 Fredoka,sans-serif}
+.kpis div.hot{background:var(--band)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;border-bottom:2px solid var(--ink)}
+.tabs button{flex:none;min-height:46px;padding:0 18px;border:2px solid transparent;border-bottom:0;border-radius:14px 14px 0 0;background:none;font:800 16px Nunito,sans-serif;color:var(--ink);cursor:pointer;margin-bottom:-2px}
+.tabs button.on{background:#fff;border-color:var(--ink);border-bottom:2px solid #fff}
+.tabp{display:none}.tabp.on{display:block}
+.adm-list{display:grid;gap:14px}
+.ai{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:18px}
+.ai .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.ai dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0;font-size:15px}
+.ai dt{font-weight:800}.ai dd{margin:0;overflow-wrap:anywhere}
+.ai .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.st.new{background:var(--acc);color:#fff}.st.confirmed{background:var(--ink);color:#fff}.st.declined{background:#e4ddc0}.st.done{background:#cfe8c9}
+.confirmbox{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}
+.confirmbox .opts{gap:8px;margin-bottom:12px}
+.week{display:grid;gap:8px}
+.week .wd{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center}
+.week .wd b{font-family:Fredoka,sans-serif}
+.week .chips button{min-height:40px;min-width:62px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fffdf3;font:700 14px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.week .chips button[aria-pressed=true]{background:var(--band);border-color:var(--ink)}
+input[type=date]{width:100%;font:16px Nunito,sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:#fffdf3;color:var(--ink)}
+.save{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:4px}
+.rv.featured{box-shadow:6px 6px 0 var(--band)}
+footer a{color:#fff8d4}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="dot">민</span>Korean with Mina</a>
+    <nav aria-label="Sections">
+      <a href="#lessons">Lessons</a>
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#book">Apply</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <span class="tag">1:1 Korean lessons · online &amp; in Korea</span>
+      <h1>Just enjoy Korean with me<span class="ko">같이 한국어 즐겨요!</span></h1>
+      <p class="lead" style="color:var(--ink)">So you can love what you love even more. Online lessons from anywhere, coffee-shop lessons when you're in Korea, and a 20-day shadowing study on Discord.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Apply for a lesson</a>
+        <a class="btn light" href="#reviews">Read reviews</a>
+      </div>
+      <div class="socials" id="socials"></div>
+      <figure class="feat hidden" id="feat"></figure>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 560 460" role="img">
+        <defs>
+          <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffe680"/></linearGradient>
+          <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe6c4"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffe066"/></linearGradient>
+        </defs>
+        <!-- cafe window -->
+        <rect x="30" y="20" width="500" height="300" rx="28" fill="url(#win)" stroke="#2a2108" stroke-width="4"/>
+        <path d="M280 20v300M30 170h500" stroke="#2a2108" stroke-width="3" opacity=".25"/>
+        <!-- distant hills / city -->
+        <path d="M34 250 C120 200 180 230 250 205 S400 180 526 230 V316 H34Z" fill="#ffe27a"/>
+        <path d="M60 316v-70h34v70M110 316v-96h40v96M168 316v-58h28v58M370 316v-88h36v88M420 316v-62h30v62M462 316v-104h38v104" fill="#f6cf43"/>
+        <circle cx="430" cy="92" r="38" fill="#fff" opacity=".9"/>
+        <!-- speech bubbles -->
+        <g>
+          <path d="M70 62h170a22 22 0 0 1 22 22v40a22 22 0 0 1-22 22H120l-26 22 4-22H70a22 22 0 0 1-22-22V84a22 22 0 0 1 22-22z" fill="#fff" stroke="#2a2108" stroke-width="3.5"/>
+          <text x="155" y="114" text-anchor="middle" font-family="Jua, sans-serif" font-size="30" fill="#2a2108">안녕하세요!</text>
+        </g>
+        <g>
+          <path d="M318 120h150a20 20 0 0 1 20 20v34a20 20 0 0 1-20 20h-26l4 20-26-20h-102a20 20 0 0 1-20-20v-34a20 20 0 0 1 20-20z" fill="#2a2108"/>
+          <text x="393" y="165" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" font-weight="600" fill="#ffd43b">Hi, Mina!</text>
+        </g>
+        <!-- table -->
+        <ellipse cx="280" cy="438" rx="230" ry="16" fill="#2a2108" opacity=".18"/>
+        <path d="M20 340h520l-14 34H34z" fill="#c98b2e" stroke="#2a2108" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M34 374h492" stroke="#8c5a12" stroke-width="5"/>
+        <rect x="90" y="374" width="22" height="66" fill="#8c5a12"/><rect x="448" y="374" width="22" height="66" fill="#8c5a12"/>
+        <!-- laptop -->
+        <g>
+          <path d="M300 214h190a12 12 0 0 1 12 12v112H288V226a12 12 0 0 1 12-12z" fill="#2a2108"/>
+          <rect x="300" y="226" width="190" height="104" rx="6" fill="url(#scr)"/>
+          <circle cx="395" cy="268" r="22" fill="#fff" stroke="#2a2108" stroke-width="3"/>
+          <path d="M383 264q4-6 8 0M399 264q4-6 8 0M386 276q9 8 18 0" fill="none" stroke="#2a2108" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M361 326q34-44 68 0" fill="#fff" stroke="#2a2108" stroke-width="3"/>
+          <rect x="306" y="232" width="44" height="18" rx="9" fill="#e8453c"/>
+          <text x="328" y="245" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff">LIVE</text>
+          <path d="M270 338h250l-12 10H282z" fill="#5a4a1e" stroke="#2a2108" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+        <!-- notebook -->
+        <g transform="rotate(-6 150 320)">
+          <rect x="72" y="270" width="170" height="74" rx="6" fill="#fff" stroke="#2a2108" stroke-width="3.5"/>
+          <path d="M157 270v74" stroke="#2a2108" stroke-width="2"/>
+          <path d="M84 292h60M84 308h48M84 324h56M170 292h58M170 308h40" stroke="#d9c780" stroke-width="3" stroke-linecap="round"/>
+          <text x="114" y="300" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#1d5fd1">한국어</text>
+          <text x="198" y="330" text-anchor="middle" font-family="Jua, sans-serif" font-size="17" fill="#e8453c">재밌다!</text>
+        </g>
+        <!-- coffee -->
+        <g>
+          <path d="M226 322q4-26 2-40M244 318q6-20 0-38" fill="none" stroke="#2a2108" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+          <path d="M206 290h62l-8 50h-46z" fill="url(#cup)" stroke="#2a2108" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M266 300q22 2 16 20t-20 8" fill="none" stroke="#2a2108" stroke-width="3.5"/>
+          <rect x="210" y="302" width="54" height="12" fill="#ffd43b"/>
+          <ellipse cx="237" cy="342" rx="40" ry="6" fill="#fff" stroke="#2a2108" stroke-width="3"/>
+        </g>
+        <!-- pen -->
+        <path d="M60 356l120-20" stroke="#2a2108" stroke-width="7" stroke-linecap="round"/>
+        <path d="M60 356l120-20" stroke="#e8453c" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lessons">
+  <div class="wrap">
+    <h2>Pick the way you want to learn</h2>
+    <p class="lead">Every lesson is just you and Mina. We work on what you actually want to say, from your favourite dramas and songs to ordering coffee like a local.</p>
+    <div class="grid3" id="lessonCards"></div>
+    <div class="perk">
+      <b>20% off</b>
+      <span>Studied with Mina for a month or more (online 1:1, a study program or YouTube membership)? Your first in-person payment is 20% off.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="about">
+  <div class="wrap about">
+    <div class="portrait" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="146" fill="#ffd43b" stroke="#2a2108" stroke-width="4"/>
+        <path d="M58 300c6-66 44-96 92-96s86 30 92 96z" fill="#fff" stroke="#2a2108" stroke-width="4"/>
+        <path d="M128 206l22 26 22-26" fill="none" stroke="#2a2108" stroke-width="4"/>
+        <path d="M86 150c-8-70 24-104 64-104s74 34 64 104c-6 34-10 60-10 60H96s-4-26-10-60z" fill="#2a2108"/>
+        <ellipse cx="150" cy="140" rx="46" ry="54" fill="#ffe9c7" stroke="#2a2108" stroke-width="4"/>
+        <path d="M104 126c20-4 40-22 48-44 8 22 26 38 44 44-2-40-22-58-46-58s-46 18-46 58z" fill="#2a2108"/>
+        <path d="M128 138q6-6 12 0M160 138q6-6 12 0" stroke="#2a2108" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M134 164q16 14 32 0" stroke="#2a2108" stroke-width="4" fill="#fff" stroke-linecap="round"/>
+        <circle cx="122" cy="156" r="7" fill="#ffb3a0"/><circle cx="178" cy="156" r="7" fill="#ffb3a0"/>
+        <path d="M206 236h52a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-30l-14 12 2-12h-10a10 10 0 0 1-10-10v-24a10 10 0 0 1 10-10z" fill="#2a2108"/>
+        <text x="232" y="266" text-anchor="middle" font-family="Jua, sans-serif" font-size="20" fill="#ffd43b">민아</text>
+      </svg>
+    </div>
+    <div>
+      <h2>Hi, I'm Mina <span class="ko" style="font-size:.7em">민아쌤</span></h2>
+      <div id="aboutText" class="lead" style="color:var(--ink)"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band yellow" id="how">
+  <div class="wrap">
+    <h2>How booking works</h2>
+    <p class="lead" style="color:var(--ink)">Your spot is confirmed once Mina replies. Until then it's a request.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="book">
+  <div class="wrap">
+    <h2>Apply for a lesson</h2>
+    <p class="lead">Four short steps, about two minutes. Pick a few dates that suit you and Mina will match a time.</p>
+    <div class="book">
+      <form class="panel" id="bookForm" novalidate>
+        <div class="progress" id="prog"><span class="on"></span><span></span><span></span><span></span></div>
+
+        <div class="stage on" data-s="0">
+          <h3>1. Which lesson?</h3>
+          <div class="opts" id="lessonOpts"></div>
+          <div class="field" style="margin-top:18px">
+            <label class="f">Have you studied with Mina for 1 month or more?</label>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="returning" id="retYes" value="yes"><span>Yes, 20% off</span></label>
+              <label class="chip"><input type="radio" name="returning" id="retNo" value="no" checked><span>Not yet</span></label>
+            </div>
+            <p class="note">Includes online 1:1 lessons, study programs and YouTube membership. The discount applies to in-person lessons.</p>
+          </div>
+        </div>
+
+        <div class="stage" data-s="1">
+          <h3>2. About you</h3>
+          <div class="row2">
+            <div class="field"><label class="f" for="fName">Name</label><input type="text" id="fName" autocomplete="name"></div>
+            <div class="field"><label class="f" for="fEmail">Email</label><input type="email" id="fEmail" autocomplete="email"></div>
+            <div class="field"><label class="f" for="fContact">Korean phone, KakaoTalk ID or Instagram ID</label><input type="text" id="fContact"></div>
+            <div class="field"><label class="f" for="fFrom">Where are you from?</label><input type="text" id="fFrom" autocomplete="country-name"></div>
+          </div>
+          <div class="field" id="stayField"><label class="f" for="fStay">Where are you staying or living in Korea?</label><input type="text" id="fStay" placeholder="e.g. near Hongdae, Seoul"></div>
+          <div class="field">
+            <label class="f" for="fLevel">Your Korean level right now</label>
+            <select id="fLevel">
+              <option value="">Choose one</option>
+              <option>I can read Hangul and say simple greetings, but can't converse yet</option>
+              <option>I can introduce myself and hold simple daily conversations</option>
+              <option>I can talk comfortably about most everyday topics</option>
+              <option>I can have natural conversations and share opinions on many topics</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="f">What do you want to focus on?</label>
+            <div class="chips" id="focusChips"></div>
+          </div>
+        </div>
+
+        <div class="stage" data-s="2">
+          <h3>3. When suits you?</h3>
+          <div id="studyNote" class="summary hidden"><b>No date needed.</b> The study runs on weekdays for 20 days. Mina will send you the next round's start date and Discord link.</div>
+          <div id="slotPick">
+          <p class="muted small">Pick a day with open times, then tap a time. Choose up to 3 options so Mina can find one that works<span id="placeNote">, and she'll tell you the café</span>.</p>
+          <div class="cal">
+            <div class="calhead"><button type="button" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="Next month">›</button></div>
+            <div class="days" id="calDays"></div>
+            <div class="legend small muted"><span><i class="lg open"></i>Open times</span><span><i class="lg sel"></i>Your pick</span></div>
+          </div>
+          <div class="slotbox" id="slotBox"></div>
+          <div class="field" style="margin-top:14px">
+            <label class="f">Your options</label>
+            <div class="picked" id="picked"></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="stage" data-s="3">
+          <h3>4. Check and send</h3>
+          <div class="summary" id="summary"></div>
+          <div class="field"><label class="f" for="fHeard">Where did you hear about Mina?</label>
+            <select id="fHeard"><option value="">Choose one</option><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>Friend</option><option>Other</option></select></div>
+          <div class="field"><label class="f" for="fNote">Anything else you'd like Mina to know?</label><textarea id="fNote" placeholder="Favourite dramas, goals, a trip date…"></textarea></div>
+          <label class="check"><input type="checkbox" id="fAck"> I understand my lesson isn't confirmed until Mina replies, and that I'll message her by email or Instagram DM so she sees my request quickly.</label>
+        </div>
+
+        <div class="stage" data-s="4">
+          <div class="done-box">
+            <div class="big ko">고마워요!</div>
+            <h3 style="margin-top:12px">Request saved. One last step</h3>
+            <p>Copy this message and send it to Mina by email or Instagram DM. She'll reply about time, place and payment.</p>
+            <pre class="msg" id="msgOut"></pre>
+            <div class="cta" style="justify-content:center;margin:14px 0 6px">
+              <button type="button" class="btn" id="copyMsg">Copy message</button>
+              <a class="btn ghost" href="https://www.instagram.com/korean_withmina" target="_blank" rel="noopener">Open Instagram</a>
+            </div>
+            <p class="small muted">Email: <b>learnkoreanwithmina@gmail.com</b> · Instagram: <b>@korean_withmina</b></p>
+            <button type="button" class="mini" id="newReq">Start another request</button>
+          </div>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="nav2" id="navBtns">
+          <button type="button" class="btn ghost" id="back">Back</button>
+          <button type="button" class="btn" id="next">Next</button>
+        </div>
+      </form>
+
+      <aside class="side">
+        <div class="panel">
+          <h3>Your total</h3>
+          <div id="quote"></div>
+        </div>
+        <div class="panel">
+          <h3>Your requests</h3>
+          <div class="reqs" id="reqs"></div>
+          <p class="note">Saved in this browser only, so you can find what you sent. Online booking with live times is coming soon.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="reviews">
+  <div class="wrap">
+    <h2>What students say</h2>
+    <p class="lead">Took a lesson or the shadowing study? A few honest lines help the next student decide.</p>
+    <div class="rv-top">
+      <div class="panel">
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <div class="score" id="avg">–</div>
+          <div><div class="stars" id="avgStars"></div><div class="muted small" id="cnt">No reviews yet</div></div>
+        </div>
+        <div class="dist" id="dist"></div>
+        <button type="button" class="btn light" style="margin-top:18px;width:100%" id="shareRv">Copy review link for students</button>
+      </div>
+      <form class="panel" id="rvForm" novalidate>
+        <h3 id="write-review">Write a review</h3>
+        <div class="field">
+          <label class="f">Your rating</label>
+          <div class="starin" id="starIn"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="f" for="rName">Name or nickname</label><input type="text" id="rName"></div>
+          <div class="field"><label class="f" for="rFrom">Country</label><input type="text" id="rFrom"></div>
+        </div>
+        <div class="field"><label class="f" for="rType">Which class?</label><select id="rType"></select></div>
+        <div class="field"><label class="f" for="rText">Your review</label><textarea id="rText" maxlength="800" placeholder="What did you like? What changed in your Korean?"></textarea><div class="note" id="rCount">0 / 800</div></div>
+        <label class="check"><input type="checkbox" id="rOk"> Mina may show this review on her site and social media.</label>
+        <p class="err" id="rErr" role="alert"></p>
+        <button class="btn" type="submit">Post review</button>
+      </form>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="rvFilter"></div>
+      <select id="rvSort" aria-label="Sort reviews"><option value="new">Newest</option><option value="high">Highest rated</option><option value="help">Most helpful</option></select>
+    </div>
+    <div class="rvlist" id="rvList"></div>
+    <p class="note">Reviews are saved in this browser for now. They'll go to a shared list once the site goes live.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="band yellow" id="contact">
+  <div class="wrap">
+    <h2>Say hi</h2>
+    <p class="lead" style="color:var(--ink)">Lesson questions, collaborations or business inquiries are all welcome.</p>
+    <div class="contact" id="contactList"></div>
+  </div>
+</section>
+</main>
+
+<section id="mina" class="band hidden admin">
+  <div class="wrap">
+    <div class="adm-head">
+      <div><span class="tag">Mina's page</span><h2>Today at a glance</h2></div>
+      <a class="btn ghost" href="#top">Back to site</a>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="req" class="on">Requests</button>
+      <button type="button" role="tab" data-tab="av">Open times</button>
+      <button type="button" role="tab" data-tab="rv">Reviews</button>
+      <button type="button" role="tab" data-tab="txt">Site text</button>
+    </div>
+
+    <div class="tabp on" data-p="req">
+      <div class="chips" id="reqFilter" style="margin-bottom:16px"></div>
+      <div id="reqList" class="adm-list"></div>
+    </div>
+
+    <div class="tabp" data-p="av">
+      <div class="panel">
+        <h3>Weekly open times (Korea time)</h3>
+        <p class="muted small">Tap a time to open or close it. Students only see open times, and a time disappears once you confirm a lesson in it.</p>
+        <div id="weekGrid" class="week"></div>
+        <h3 style="margin-top:26px">Days off</h3>
+        <div class="row2" style="align-items:end">
+          <div class="field"><label class="f" for="offDate">Date</label><input type="date" id="offDate"></div>
+          <div class="field"><button type="button" class="btn" id="addOff">Close this day</button></div>
+        </div>
+        <div class="picked" id="offList"></div>
+      </div>
+    </div>
+
+    <div class="tabp" data-p="rv">
+      <p class="muted small">Hide a review to take it off the site, star one to show it at the top of the homepage, and reply as Mina.</p>
+      <div id="admRv" class="adm-list"></div>
+    </div>
+
+    <div class="tabp" data-p="txt">
+      <form class="panel" id="txtForm">
+        <div class="field"><label class="f" for="sAbout">About Mina</label><textarea id="sAbout" style="min-height:150px"></textarea><p class="note">Leave a blank line between paragraphs.</p></div>
+        <div class="row2">
+                    <div class="field"><label class="f" for="sStudy">Shadowing study, next round</label><input type="text" id="sStudy" placeholder="e.g. January round opens Dec 28"></div>
+        </div>
+        <div class="field"><label class="f" for="sOnlineNote">Online lesson intro (replaces the default text)</label><textarea id="sOnlineNote" placeholder="Platform, lesson length, how often…"></textarea></div>
+        <button class="btn" type="submit">Save site text</button>
+      </form>
+    </div>
+    <p class="note">Preview: what you change here is saved in this browser only. A real login and shared data come when the site goes live.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Korean with Mina</span>
+    <span>learnkoreanwithmina@gmail.com</span>
+    <a href="#mina">Mina's page</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy failed. Select the text and copy it.')}};
+const won=n=>'₩'+n.toLocaleString('en-US');
+
+const ICON={
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ yt:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+ tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h3a4 4 0 0 0 4 4v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>'
+};
+const LINKS=[
+ {k:'ig',n:'Instagram',h:'@korean_withmina',u:'https://www.instagram.com/korean_withmina'},
+ {k:'yt',n:'YouTube',h:'Korean with Mina',u:'https://www.youtube.com/channel/UCYBToQk7WhzdlxGTNK2e8Zw'},
+ {k:'tt',n:'TikTok',h:'@koreanwitmina',u:'https://www.tiktok.com/@koreanwitmina'}
+];
+$('socials').innerHTML=LINKS.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${ICON[l.k]}${l.n}</a>`).join('');
+$('contactList').innerHTML=`<div class="c">${ICON.mail.replace('<svg','<svg width="26" height="26"')}<b>Email</b><span>learnkoreanwithmina@gmail.com</span><span class="small muted">Business inquiries too</span></div>`+
+ LINKS.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${ICON[l.k].replace('<svg','<svg width="26" height="26"')}<b>${l.n}</b><span>${l.h}</span></a>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+/* lessons */
+const CUP='<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd43b"/><path d="M18 26h26l-3 20H21z" fill="#fff" stroke="#2a2108" stroke-width="3" stroke-linejoin="round"/><path d="M44 30q8 0 6 7t-8 5" fill="none" stroke="#2a2108" stroke-width="3"/><path d="M26 20q2-4 0-8M34 20q2-4 0-8" stroke="#2a2108" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+const LAP='<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd43b"/><rect x="14" y="18" width="36" height="24" rx="3" fill="#fff" stroke="#2a2108" stroke-width="3"/><path d="M10 46h44l-3 4H13z" fill="#2a2108"/><circle cx="32" cy="28" r="4" fill="#2a2108"/><path d="M25 38q7-8 14 0" stroke="#2a2108" stroke-width="3" fill="none"/></svg>';
+const MIC='<svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd43b"/><rect x="25" y="14" width="14" height="24" rx="7" fill="#fff" stroke="#2a2108" stroke-width="3"/><path d="M20 32a12 12 0 0 0 24 0M32 44v6M25 50h14" stroke="#2a2108" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+
+const LESSONS=[
+ {id:'offline1',grp:'offline',name:'In-café 1:1 · One-day class',short:'One-day class, 90 min',price:70000,len:'90 min',inKorea:true},
+ {id:'offline4',grp:'offline',name:'In-café 1:1 · 4-class package',short:'4 classes × 90 min',price:260000,len:'90 min × 4',inKorea:true,n:4},
+ {id:'trial',grp:'online',name:'Online 1:1 · Trial lesson',short:'Trial lesson, 25 min',price:20,cur:'USD',len:'25 min'},
+ {id:'online',grp:'online',name:'Online 1:1 · Single lesson',short:'Single lesson, 50 min',price:40,cur:'USD',len:'50 min'},
+ {id:'online4',grp:'online',name:'Online 1:1 · 4-lesson pack',short:'4 × 50 min',price:160,cur:'USD',len:'4 × 50 min',n:4},
+ {id:'online8',grp:'online',name:'Online 1:1 · 8-lesson pack',short:'8 × 50 min',price:320,cur:'USD',len:'8 × 50 min',n:8},
+ {id:'online16',grp:'online',name:'Online 1:1 · 16-lesson pack',short:'16 × 50 min',price:620,was:640,cur:'USD',len:'16 × 50 min',n:16},
+ {id:'study',grp:'study',name:'20-Day Shadowing Study',short:'Weekdays on Discord, next round',price:null,len:'20 weekdays'}
+];
+const money=(n,c)=>c==='USD'?'$'+n.toLocaleString('en-US'):won(n);
+const GROUPS={offline:'In-café 1:1',online:'Online 1:1',study:'Shadowing study'};
+/* settings Mina can edit */
+const WD=[1,2,3,4,5,6,0],WDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const HOURS=Array.from({length:14},(_,i)=>String(8+i).padStart(2,'0')+':00');
+const wk=['10:00','14:00','19:00'];
+const DEF={about:"Annyeong! I'm Mina, a Korean teacher who wants you to enjoy Korean, not just study it.\n\nI teach 1:1 lessons online, run study programs like the 20-day shadowing study, and share Korean on YouTube, Instagram and TikTok.\n\nMany of my online students met me for coffee lessons when they visited Korea. Now I'm opening those café lessons to everyone.",
+ online:'',onlineNote:'',study:'',slots:{0:[],1:wk,2:wk,3:wk,4:wk,5:['10:00','14:00'],6:['11:00','14:00']},off:[],slotsEdited:false};
+let S=Object.assign({},DEF,store.get('kwm-settings',{}));
+const saveS=()=>store.set('kwm-settings',S);
+
+function drawAbout(){
+  $('aboutText').innerHTML=S.about.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');
+  $('facts').innerHTML=['1:1 online lessons','Café lessons in Korea','20-day shadowing study','YouTube · Instagram · TikTok'].map(f=>`<span>${f}</span>`).join('');
+}
+function drawLessons(){
+  const decOn=today<=new Date(2026,11,25);
+  $('lessonCards').innerHTML=[
+   {ico:CUP,pill:'In Korea',t:'Coffee & Korean, in person',d:'Meet Mina at a café wherever you are in Korea. Talk over coffee, fix your pronunciation on the spot and learn the expressions people really use.',
+    pr:[['One-day class · 90 min',won(70000)],['4-class package · 90 min × 4',won(260000)]],li:['Conversation, pronunciation, listening, grammar','Travel and daily-life Korean','Mina picks a café near you'],b:'offline1',bt:'Apply in person'},
+   {ico:LAP,pill:'From anywhere',t:'Online 1:1 lessons',d:S.onlineNote?esc(S.onlineNote):'Lessons built around your goals and level. Book each lesson when it suits you, within Mina\'s open times. No fixed weekly slot needed.',
+    pr:[['Trial · 25 min','$20'],['Single · 50 min','$40'],['4-lesson pack','$160'],['8-lesson pack','$320'],['16-lesson pack <span class="save">Save $20</span>','<s>$640</s> $620']],li:['Flexible scheduling, lesson by lesson','Natural expressions and feedback','Start with a 25-min trial'],b:'trial',bt:'Book a trial lesson',ext:'https://fish-count-31a.notion.site/Enjoy-Korean-1-1-Class-with-Mina-21bf419665c48004a3caf573fbfb6475'},
+   {ico:MIC,pill:S.study?'Next round':decOn?'December round on now':'Next round soon',live:!S.study&&decOn,t:'20-Day Shadowing Study',d:'Shadow real Korean every weekday for 20 days with a study group on Discord. '+(S.study?esc(S.study):decOn?'December round: Nov 30 to Dec 25 (KST).':'New rounds are announced on Instagram.'),
+    pr:null,li:['Weekdays only, 20 days','Study together on Discord','Rounds open monthly'],b:'study',bt:'Join the next round'}
+  ].map(c=>`<article class="card">${c.ico}<span class="pill${c.live?' live':''}">${c.pill}</span><h3>${c.t}</h3><p>${c.d}</p>${c.pr?`<div class="price">${c.pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div>`:''}<ul>${c.li.map(x=>`<li>${x}</li>`).join('')}</ul>${c.ext?`<p><a href="${c.ext}" target="_blank" rel="noopener"><b>More details on Notion ↗</b></a></p>`:''}<button type="button" class="btn" data-pick="${c.b}">${c.bt}</button></article>`).join('');
+}
+
+$('steps').innerHTML=[
+ ['Send a request','Pick a lesson and up to 3 open times in the form below.'],
+ ['Message Mina','Send the copied request by email or Instagram DM so she sees it fast.'],
+ ['Mina confirms','She replies with the exact time, the café or link, and payment.'],
+ ['Enjoy Korean','Show up, have fun, and leave a review afterwards.']
+].map((s,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* booking */
+const FOCUS=['Conversation','Pronunciation','Listening','Grammar','Travel & daily Korean','Natural expressions','Other'];
+$('lessonOpts').innerHTML=LESSONS.map(l=>`<label class="opt"><input type="radio" name="lesson" id="L_${l.id}" value="${l.id}"><span><b>${l.name}</b><small>${l.len}${l.price?' · '+money(l.price,l.cur):' · fee shared by Mina'}</small></span></label>`).join('');
+$('focusChips').innerHTML=FOCUS.map((f,i)=>`<label class="chip"><input type="checkbox" id="F_${i}" value="${f}"><span>${f}</span></label>`).join('');
+
+const kst=new Date(Date.now()+9*36e5);
+const today=new Date(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pday=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const pretty=k=>pday(k).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const inKST=new Date().getTimezoneOffset()===-540;
+const local=s=>inKST?'':new Date(`${s.d}T${s.t}:00+09:00`).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
+const slotTxt=s=>s.t?`${pretty(s.d)}, ${s.t} KST${inKST?'':` (your time: ${local(s)})`}`:pretty(s.d);
+let step=0,picks=[],curDay=null;
+let calM=new Date(today.getFullYear(),today.getMonth(),1);
+const lesson=()=>LESSONS.find(l=>$('L_'+l.id).checked);
+const returning=()=>$('retYes').checked;
+
+const getReqs=()=>store.get('kwm-reqs',[]).map(r=>({...r,id:r.id||'q'+r.at,status:r.status||'new',slots:r.slots||(r.dates||[]).map(d=>({d,t:''}))}));
+const putReqs=a=>store.set('kwm-reqs',a);
+const taken=()=>getReqs().filter(r=>r.status==='confirmed'&&r.slot).map(r=>r.slot.d+' '+r.slot.t);
+function openTimes(k){if(S.off.includes(k))return[];const tk=taken();return(S.slots[pday(k).getDay()]||[]).filter(t=>!tk.includes(k+' '+t)).sort()}
+
+function drawCal(){
+  $('calTitle').textContent=calM.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  const first=calM.getDay(),n=new Date(calM.getFullYear(),calM.getMonth()+1,0).getDate();
+  const max=new Date(today);max.setDate(max.getDate()+60);
+  let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span class="h">${d}</span>`).join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=n;d++){const dt=new Date(calM.getFullYear(),calM.getMonth(),d),k=key(dt);
+    const ok=dt>today&&dt<=max&&openTimes(k).length>0,sel=picks.some(p=>p.d===k);
+    h+=`<button type="button" data-d="${k}" ${ok?'':'disabled'} class="${ok?'has':''} ${sel?'sel':''} ${curDay===k?'cur':''}" aria-label="${pretty(k)}${ok?', open':''}">${d}</button>`}
+  $('calDays').innerHTML=h;
+  $('calPrev').disabled=calM<=new Date(today.getFullYear(),today.getMonth(),1);
+  $('calNext').disabled=new Date(calM.getFullYear(),calM.getMonth()+1,1)>max;
+  drawSlots();
+}
+function drawSlots(){
+  $('slotBox').innerHTML=curDay?`<label class="f">${pretty(curDay)} · open times (Korea)</label><div class="chips">${openTimes(curDay).map(t=>{const on=picks.some(p=>p.d===curDay&&p.t===t);return`<button type="button" data-t="${t}" aria-pressed="${on}">${t}${inKST?'':`<small>${local({d:curDay,t})} yours</small>`}</button>`}).join('')}</div>`
+   :`<p class="muted small">Yellow days have open times. ${S.slotsEdited?'':'These are sample times for this preview.'}</p>`;
+  $('picked').innerHTML=picks.length?picks.map((p,i)=>`<span>${i+1}. ${esc(slotTxt(p))}<button type="button" data-rm="${i}" aria-label="Remove">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No times picked yet</span>';
+}
+$('calDays').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;curDay=b.dataset.d;drawCal()});
+$('slotBox').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t,i=picks.findIndex(p=>p.d===curDay&&p.t===t);
+  if(i>-1)picks.splice(i,1);else if(picks.length<3)picks.push({d:curDay,t});else{toast('Up to 3 options');return}
+  picks.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));drawCal()});
+$('picked').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){picks.splice(+b.dataset.rm,1);drawCal()}});
+$('calPrev').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);drawCal()};
+$('calNext').onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);drawCal()};
+
+function quote(){
+  const l=lesson();let h;
+  if(!l)h='<p class="muted">Pick a lesson to see the price.</p>';
+  else if(!l.price)h=`<p><b>${l.name}</b></p><p class="muted">Mina will share the next round's fee and dates.</p>`;
+  else{const disc=returning()&&l.inKorea?Math.round(l.price*.2):0,m=x=>money(x,l.cur);
+    h=`<div class="price"><div><span>${l.short}</span><b>${l.was?`<s style="font-size:16px;opacity:.6">${m(l.was)}</s> `:''}${m(l.price)}</b></div>${disc?`<div><span>Returning student, 20% off first payment</span><b style="color:var(--acc)">−${m(disc)}</b></div>`:''}${l.n?`<div><span>Per lesson</span><span>${m(Math.round((l.price-disc)/l.n))}</span></div>`:''}</div><div class="total"><span>Total</span><b>${m(l.price-disc)}</b></div><p class="note">${l.inKorea?'Paid after Mina confirms. Coffee not included.':'Paid after Mina confirms. Book each lesson in Mina\'s open times.'}</p>`}
+  $('quote').innerHTML=h;
+}
+
+function validate(s){
+  const l=lesson();
+  if(s===0&&!l)return'Please pick a lesson.';
+  if(s===1){
+    if(!$('fName').value.trim())return'Please add your name.';
+    if(!/^\S+@\S+\.\S+$/.test($('fEmail').value.trim()))return'Please add a valid email.';
+    if(!$('fContact').value.trim())return'Please add a phone, KakaoTalk or Instagram ID.';
+    if(!$('fFrom').value.trim())return'Where are you from?';
+    if(l.inKorea&&!$('fStay').value.trim())return'Where are you staying in Korea?';
+    if(!$('fLevel').value)return'Please choose your level.';
+    if(!FOCUS.some((f,i)=>$('F_'+i).checked))return'Pick at least one focus.';
+  }
+  if(s===2&&l.id!=='study'&&!picks.length)return'Pick at least one time.';
+  if(s===3){if(!$('fHeard').value)return'Where did you hear about Mina?';if(!$('fAck').checked)return'Please tick the box to continue.'}
+  return'';
+}
+function data(){const l=lesson();return{lid:l.id,lesson:l.name,inKorea:!!l.inKorea,cur:l.cur||'KRW',price:l.price?l.price-(returning()&&l.inKorea?Math.round(l.price*.2):0):null,returning:returning(),name:$('fName').value.trim(),email:$('fEmail').value.trim(),contact:$('fContact').value.trim(),from:$('fFrom').value.trim(),stay:l.inKorea?$('fStay').value.trim():'',level:$('fLevel').value,focus:FOCUS.filter((f,i)=>$('F_'+i).checked),slots:l.id==='study'?[]:picks.map(p=>({...p})),heard:$('fHeard').value,note:$('fNote').value.trim()}}
+function summary(){const d=data();
+  $('summary').innerHTML=`<dl><dt>Lesson</dt><dd>${esc(d.lesson)}</dd><dt>Name</dt><dd>${esc(d.name)}</dd><dt>Contact</dt><dd>${esc(d.email)} · ${esc(d.contact)}</dd>${d.stay?`<dt>In Korea</dt><dd>${esc(d.stay)}</dd>`:''}<dt>Level</dt><dd>${esc(d.level)}</dd><dt>Focus</dt><dd>${esc(d.focus.join(', '))}</dd><dt>Times</dt><dd>${d.slots.length?d.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd></dl>${d.price?`<div class="total"><span>Total</span><b>${money(d.price,d.cur)}</b></div>`:''}`}
+function msg(d){return`Hi Mina! I just sent a lesson request on your site.
+Lesson: ${d.lesson}${d.price?` (${money(d.price,d.cur)})`:''}
+Name: ${d.name}
+Email: ${d.email}
+Contact: ${d.contact}
+From: ${d.from}${d.stay?`\nStaying in Korea: ${d.stay}`:''}
+Level: ${d.level}
+Focus: ${d.focus.join(', ')}
+Times that work for me:${d.slots.length?d.slots.map((s,i)=>`\n  ${i+1}. ${slotTxt(s)}`).join(''):' next round'}
+Studied with you 1+ month: ${d.returning?'Yes':'No'}
+Heard about you on: ${d.heard}${d.note?`\nNote: ${d.note}`:''}`}
+
+function show(s){step=s;
+  document.querySelectorAll('.stage').forEach(el=>el.classList.toggle('on',+el.dataset.s===s));
+  document.querySelectorAll('#prog span').forEach((el,i)=>el.classList.toggle('on',i<=Math.min(s,3)));
+  $('back').style.visibility=s===0?'hidden':'visible';
+  $('navBtns').classList.toggle('hidden',s===4);
+  $('next').textContent=s===3?'Save request':'Next';
+  const l=lesson();
+  $('stayField').classList.toggle('hidden',!(l&&l.inKorea));
+  $('placeNote').classList.toggle('hidden',!(l&&l.inKorea));
+  $('studyNote').classList.toggle('hidden',!(l&&l.id==='study'));
+  $('slotPick').classList.toggle('hidden',!!(l&&l.id==='study'));
+  if(s===2)drawCal();
+  if(s===3)summary();
+  $('err').textContent='';
+}
+$('next').onclick=()=>{const e=validate(step);if(e){$('err').textContent=e;return}
+  if(step===3){const d=data();d.at=Date.now();d.id='q'+d.at;d.status='new';const all=getReqs();all.unshift(d);putReqs(all);$('msgOut').textContent=msg(d);drawReqs();drawAdmin();show(4);$('bookForm').scrollIntoView({block:'start'});return}
+  show(step+1)};
+$('back').onclick=()=>show(Math.max(0,step-1));
+$('copyMsg').onclick=()=>copy($('msgOut').textContent);
+$('newReq').onclick=()=>{$('bookForm').reset();picks=[];curDay=null;quote();show(0)};
+$('bookForm').addEventListener('change',()=>{quote();if(step===0){const l=lesson();$('stayField').classList.toggle('hidden',!(l&&l.inKorea))}});
+$('bookForm').addEventListener('submit',e=>e.preventDefault());
+$('lessonCards').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('L_'+b.dataset.pick).checked=true;quote();show(0);$('book').scrollIntoView()});
+
+const ST={new:"Waiting for Mina's reply",confirmed:'Confirmed',declined:'Mina will suggest other times',done:'Done'};
+function drawReqs(){const all=getReqs();
+  $('reqs').innerHTML=all.length?all.slice(0,5).map((r,i)=>`<div class="req"><span class="st ${r.status}">${ST[r.status]}</span><div><b>${esc(r.lesson)}</b></div><div class="small muted">${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?esc(r.slots.map(s=>pretty(s.d)).join(', ')):'Next round'} · sent ${esc(new Date(r.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div><button type="button" class="mini" data-cp="${i}" style="margin-top:8px">Copy message again</button></div>`).join(''):'<p class="muted">Nothing yet. Your requests will show here.</p>';
+}
+$('reqs').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b)copy(msg(getReqs()[+b.dataset.cp]))});
+
+/* reviews */
+const TYPES=['Online 1:1','In-café 1:1','Shadowing study'];
+$('rType').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+$('starIn').innerHTML=[5,4,3,2,1].map(n=>`<input type="radio" name="rStar" id="S${n}" value="${n}"><label for="S${n}" title="${n} star${n>1?'s':''}">★</label>`).join('');
+let filt='All';
+$('rvFilter').innerHTML=['All',...TYPES].map((t,i)=>`<label class="chip"><input type="radio" name="rvf" id="RF${i}" value="${t}"${i?'':' checked'}><span>${t}</span></label>`).join('');
+const starTxt=n=>'★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
+let reviews=store.get('kwm-reviews',[]),helped=store.get('kwm-helped',[]),mine=store.get('kwm-mine',reviews.map(r=>r.id));
+const saveRv=()=>{store.set('kwm-reviews',reviews);drawReviews();drawAdmin()};
+const fdate=t=>new Date(t).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+function drawReviews(){
+  const vis=reviews.filter(r=>!r.hidden),n=vis.length,avg=n?vis.reduce((a,r)=>a+r.stars,0)/n:0;
+  $('avg').textContent=n?avg.toFixed(1):'–';
+  $('avgStars').innerHTML=starTxt(Math.round(avg));
+  $('cnt').textContent=n?`${n} review${n>1?'s':''}`:'No reviews yet';
+  $('dist').innerHTML=[5,4,3,2,1].map(s=>{const c=vis.filter(r=>r.stars===s).length;return`<div><span>${s} ★</span><i><b style="width:${n?c/n*100:0}%"></b></i><span>${c}</span></div>`}).join('');
+  let list=vis.filter(r=>filt==='All'||r.type===filt);
+  const so=$('rvSort').value;
+  list=[...list].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0)||(so==='high'?b.stars-a.stars||b.at-a.at:so==='help'?(b.help||0)-(a.help||0):b.at-a.at));
+  $('rvList').innerHTML=list.length?list.map(r=>`<article class="rv${r.featured?' featured':''}"><div class="who"><div class="av">${esc((r.name||'?')[0].toUpperCase())}</div><div><b>${esc(r.name)}</b><div class="small muted">${esc(r.from)}</div></div></div><div class="stars">${starTxt(r.stars)}</div><p>${esc(r.text)}</p><div class="meta"><span class="pill" style="margin:0">${esc(r.type)}</span><span>${esc(fdate(r.at))}</span>${r.featured?'<span><b>Mina\'s pick</b></span>':''}</div>${r.reply?`<div class="reply"><b>Mina:</b> ${esc(r.reply)}</div>`:''}<div class="acts"><button type="button" class="mini" data-help="${r.id}" aria-pressed="${helped.includes(r.id)}">${helped.includes(r.id)?'Helpful ✓':'Helpful'} · ${r.help||0}</button>${mine.includes(r.id)?`<button type="button" class="mini" data-del="${r.id}">Delete mine</button>`:''}</div></article>`).join('')
+   :`<div class="empty"><div class="ko" style="font-size:40px">첫 리뷰를 남겨 주세요</div><h3 style="margin-top:8px">${n?'No reviews for this class yet':'Be the first to leave a review'}</h3><p class="muted">Use the form above. It takes a minute.</p></div>`;
+  const f=vis.find(r=>r.featured);
+  $('feat').classList.toggle('hidden',!f);
+  if(f)$('feat').innerHTML=`<div class="stars">${starTxt(f.stars)}</div><blockquote>“${esc(f.text.length>170?f.text.slice(0,170)+'…':f.text)}”</blockquote><figcaption>${esc(f.name)}${f.from?', '+esc(f.from):''} · ${esc(f.type)}</figcaption>`;
+}
+$('rvFilter').addEventListener('change',e=>{filt=e.target.value;drawReviews()});
+$('rvSort').onchange=drawReviews;
+$('rText').oninput=()=>$('rCount').textContent=`${$('rText').value.length} / 800`;
+$('rvForm').addEventListener('submit',e=>{e.preventDefault();
+  const st=[1,2,3,4,5].find(n=>$('S'+n).checked);
+  const er=!st?'Please choose a star rating.':!$('rName').value.trim()?'Please add your name or nickname.':$('rText').value.trim().length<10?'Please write at least a sentence.':!$('rOk').checked?'Please tick the box so Mina can show your review.':'';
+  $('rErr').textContent=er;if(er)return;
+  const id='r'+Date.now();
+  reviews.unshift({id,stars:st,name:$('rName').value.trim(),from:$('rFrom').value.trim(),type:$('rType').value,text:$('rText').value.trim(),at:Date.now(),help:0});
+  mine.push(id);store.set('kwm-mine',mine);
+  $('rvForm').reset();$('rCount').textContent='0 / 800';saveRv();toast('감사합니다! Review posted');
+  $('rvList').scrollIntoView({block:'nearest'})});
+$('rvList').addEventListener('click',e=>{const h=e.target.closest('[data-help]'),d=e.target.closest('[data-del]');
+  if(h){const r=reviews.find(x=>x.id===h.dataset.help);if(!r)return;if(helped.includes(r.id)){helped=helped.filter(x=>x!==r.id);r.help=Math.max(0,(r.help||0)-1)}else{helped.push(r.id);r.help=(r.help||0)+1}store.set('kwm-helped',helped);saveRv()}
+  if(d){if(d.dataset.sure){reviews=reviews.filter(x=>x.id!==d.dataset.del);saveRv()}else{d.dataset.sure=1;d.textContent='Tap again to delete'}}});
+$('shareRv').onclick=()=>copy('Thank you for studying with me! It would mean a lot if you left a short review here: '+location.href.split('#')[0]+'#reviews');
+
+/* Mina's page */
+let rf='new',confirming=null;
+const replyOk=(r,s,place)=>`Hi ${r.name}! Thank you for applying. Your lesson is confirmed.
+
+Lesson: ${r.lesson}
+When: ${slotTxt(s)}${r.inKorea?`\nWhere: ${place||'(café to be shared)'}`:''}${r.price?`\nFee: ${money(r.price,r.cur)}`:''}
+
+I'll send the payment details separately. See you soon!
+Mina`;
+const replyNo=r=>`Hi ${r.name}! Thank you so much for your request. Unfortunately the times you picked don't work for me. Could you choose other times on my site, or tell me a few times that suit you?
+
+Mina`;
+function drawAdmin(){
+  const all=getReqs(),c=s=>all.filter(r=>r.status===s).length;
+  const conf=all.filter(r=>r.status==='confirmed');
+  const fee=c2=>conf.filter(r=>(r.cur||'KRW')===c2).reduce((a,r)=>a+(r.price||0),0);
+  const vis=reviews.filter(r=>!r.hidden),avg=vis.length?(vis.reduce((a,r)=>a+r.stars,0)/vis.length).toFixed(1):'–';
+  $('kpis').innerHTML=`<div class="${c('new')?'hot':''}"><b>${c('new')}</b>New requests</div><div><b>${conf.length}</b>Confirmed lessons</div><div><b>${won(fee('KRW'))}</b>${fee('USD')?'+ $'+fee('USD').toLocaleString('en-US')+' · ':''}Confirmed fees</div><div><b>${avg}</b>Rating · ${vis.length} reviews</div>`;
+  $('reqFilter').innerHTML=[['new','New'],['confirmed','Confirmed'],['declined','Declined'],['done','Done'],['all','All']].map(([k,t])=>`<label class="chip"><input type="radio" name="rqf" id="RQ_${k}" value="${k}"${rf===k?' checked':''}><span>${t} · ${k==='all'?all.length:c(k)}</span></label>`).join('');
+  const list=all.filter(r=>rf==='all'||r.status===rf);
+  $('reqList').innerHTML=list.length?list.map(r=>`<div class="ai"><div class="top"><b style="font-size:18px">${esc(r.name)}</b><span class="req" style="border:0;padding:0"><span class="st ${r.status}">${r.status}</span></span></div>
+   <div class="small muted">Sent ${esc(fdate(r.at))}</div>
+   <dl><dt>Lesson</dt><dd>${esc(r.lesson)}${r.price?' · '+money(r.price,r.cur):''}${r.returning&&r.inKorea?' · returning, 20% off':''}</dd><dt>Contact</dt><dd>${esc(r.email)} · ${esc(r.contact)}</dd><dt>From</dt><dd>${esc(r.from)}${r.stay?' · staying in '+esc(r.stay):''}</dd><dt>Level</dt><dd>${esc(r.level)}</dd><dt>Focus</dt><dd>${esc((r.focus||[]).join(', '))}</dd><dt>${r.status==='confirmed'?'Booked':'Options'}</dt><dd>${r.status==='confirmed'&&r.slot?esc(slotTxt(r.slot)):r.slots.length?r.slots.map(s=>esc(slotTxt(s))).join('<br>'):'Next round'}</dd>${r.heard?`<dt>Found you</dt><dd>${esc(r.heard)}</dd>`:''}${r.note?`<dt>Note</dt><dd>${esc(r.note)}</dd>`:''}</dl>
+   ${confirming===r.id?`<div class="confirmbox"><label class="f">Which time?</label><div class="opts">${(r.slots.length?r.slots:[{d:key(today),t:''}]).map((s,i)=>`<label class="opt"><input type="radio" name="cs" id="CS_${i}" value="${i}"${i?'':' checked'}><span>${esc(r.slots.length?slotTxt(s):'Next round')}</span></label>`).join('')}</div>${r.inKorea?`<div class="field"><label class="f" for="cPlace">Café</label><input type="text" id="cPlace" placeholder="Café name and area"></div>`:''}<div class="acts"><button type="button" class="btn" data-ok="${r.id}">Confirm and copy reply</button><button type="button" class="mini" data-x="1">Cancel</button></div></div>`:''}
+   <div class="acts">${r.status==='new'||r.status==='declined'?`<button type="button" class="btn" data-conf="${r.id}">Confirm…</button>`:''}${r.status==='new'?`<button type="button" class="btn ghost" data-no="${r.id}">Decline and copy reply</button>`:''}${r.status==='confirmed'?`<button type="button" class="btn" data-done="${r.id}">Mark as done</button><button type="button" class="mini" data-back="${r.id}">Undo confirm</button>`:''}<button type="button" class="mini" data-copyr="${r.id}">Copy request</button><button type="button" class="mini" data-rmq="${r.id}">Remove</button></div></div>`).join('')
+   :`<div class="empty"><h3>No ${rf==='all'?'':rf+' '}requests</h3><p class="muted">New requests from the form show up here.</p></div>`;
+  $('weekGrid').innerHTML=WD.map(d=>`<div class="wd"><b>${WDN[d]}</b><div class="chips">${HOURS.map(t=>`<button type="button" data-wd="${d}" data-h="${t}" aria-pressed="${(S.slots[d]||[]).includes(t)}">${t}</button>`).join('')}</div></div>`).join('');
+  $('offList').innerHTML=S.off.length?S.off.map(k=>`<span>${esc(pretty(k))}<button type="button" data-off="${esc(k)}" aria-label="Reopen">✕</button></span>`).join(''):'<span class="muted" style="background:none;padding:0">No days off</span>';
+  $('admRv').innerHTML=reviews.length?reviews.map(r=>`<div class="ai"><div class="top"><b>${esc(r.name)}${r.from?' · '+esc(r.from):''}</b><span class="stars">${starTxt(r.stars)}</span></div><div class="small muted">${esc(r.type)} · ${esc(fdate(r.at))}${r.hidden?' · <b>hidden</b>':''}${r.featured?' · <b>on homepage</b>':''}</div><p style="margin:8px 0">${esc(r.text)}</p><div class="field"><label class="f" for="rp_${r.id}">Your reply</label><textarea id="rp_${r.id}" style="min-height:70px">${esc(r.reply||'')}</textarea></div><div class="acts"><button type="button" class="btn" data-rp="${r.id}">Save reply</button><button type="button" class="mini" data-ft="${r.id}">${r.featured?'Remove from homepage':'Show on homepage'}</button><button type="button" class="mini" data-hd="${r.id}">${r.hidden?'Show on site':'Hide'}</button><button type="button" class="mini" data-rd="${r.id}">Delete</button></div></div>`).join('')
+   :'<div class="empty"><h3>No reviews yet</h3><p class="muted">Send students the review link from the Reviews section.</p></div>';
+}
+const setReq=(id,f)=>{const all=getReqs(),r=all.find(x=>x.id===id);if(r){f(r);putReqs(all)}return r};
+const refresh=()=>{drawAdmin();drawReqs();drawCal()};
+$('reqFilter').addEventListener('change',e=>{rf=e.target.value;confirming=null;drawAdmin()});
+$('reqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.conf){confirming=D.conf;drawAdmin()}
+  else if(D.x){confirming=null;drawAdmin()}
+  else if(D.ok){const i=+(document.querySelector('input[name=cs]:checked')?.value||0),place=$('cPlace')?.value.trim()||'';
+    const r=setReq(D.ok,r=>{r.slot=r.slots[i]||{d:key(today),t:''};r.place=place;r.status='confirmed'});confirming=null;refresh();copy(replyOk(r,r.slot,place));toast('Confirmed. Reply copied')}
+  else if(D.no){const r=setReq(D.no,r=>r.status='declined');refresh();copy(replyNo(r))}
+  else if(D.done){setReq(D.done,r=>r.status='done');refresh()}
+  else if(D.back){setReq(D.back,r=>{r.status='new';delete r.slot});refresh()}
+  else if(D.copyr){copy(msg(getReqs().find(r=>r.id===D.copyr)))}
+  else if(D.rmq){if(D.sure){putReqs(getReqs().filter(r=>r.id!==D.rmq));refresh()}else{D.sure=1;b.textContent='Tap again to remove'}}});
+$('weekGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const d=b.dataset.wd,t=b.dataset.h,a=S.slots[d]||[];
+  S.slots={...S.slots,[d]:a.includes(t)?a.filter(x=>x!==t):[...a,t].sort()};S.slotsEdited=true;saveS();refresh()});
+$('addOff').onclick=()=>{const v=$('offDate').value;if(!v)return;if(!S.off.includes(v))S.off=[...S.off,v].sort();saveS();$('offDate').value='';refresh()};
+$('offList').addEventListener('click',e=>{const b=e.target.closest('[data-off]');if(!b)return;S.off=S.off.filter(k=>k!==b.dataset.off);saveS();refresh()});
+$('admRv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,id=D.rp||D.ft||D.hd||D.rd,r=reviews.find(x=>x.id===id);if(!r)return;
+  if(D.rp){r.reply=$('rp_'+id).value.trim();toast('Reply saved')}
+  if(D.ft){const on=!r.featured;reviews.forEach(x=>x.featured=false);r.featured=on;if(on)r.hidden=false}
+  if(D.hd){r.hidden=!r.hidden;if(r.hidden)r.featured=false}
+  if(D.rd){if(!D.sure){D.sure=1;b.textContent='Tap again to delete';return}reviews=reviews.filter(x=>x.id!==id)}
+  saveRv()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.tab))});
+function fillTxt(){$('sAbout').value=S.about;$('sOnlineNote').value=S.onlineNote;$('sStudy').value=S.study}
+$('txtForm').addEventListener('submit',e=>{e.preventDefault();S.about=$('sAbout').value.trim()||DEF.about;S.onlineNote=$('sOnlineNote').value.trim();S.study=$('sStudy').value.trim();saveS();drawAbout();drawLessons();quote();toast('Site text saved')});
+function route(){const a=location.hash==='#mina';$('mina').classList.toggle('hidden',!a);$('top').classList.toggle('hidden',a);if(a){drawAdmin();scrollTo(0,0)}}
+addEventListener('hashchange',route);
+
+/* faq */
+const FAQ=[
+ ['Where do in-person lessons happen?','At a café in Korea, near where you are staying when possible. Mina confirms the exact place by message after you apply.'],
+ ['How do I pay?','Mina sends payment details after she confirms your lesson. Nothing is charged when you send a request.'],
+ ['Is my lesson booked once I send the form?','Not yet. It is confirmed when Mina replies. Please also email or DM her so she sees your request quickly.'],
+ ['I can only read Hangul. Is that okay?','Yes. Lessons start from where you are, whether that is simple greetings or natural conversations about anything.'],
+ ['How does online scheduling work?','There is no fixed weekly time. Book each lesson whenever it suits you within Mina\'s open times. With a pack, pick times for your first lesson in the form and book the rest as you go.'],
+ ['Can I try a lesson first?','Yes. A 25-minute trial lesson is $20, so you can meet Mina and see how lessons feel before choosing a pack.'],
+ ['Who gets the 20% discount?','Anyone who has studied with Mina for a month or more through online 1:1 lessons, a study program or YouTube membership. It applies to your first in-person payment.'],
+ ['How does the shadowing study work?','You shadow Korean every weekday for 20 days with a study group on Discord. New rounds are announced on Instagram.'],
+ ['Can I book times directly on this site?','Soon. For now, pick a few preferred dates in the form and Mina will match a time with you.']
+];
+$('faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><div><p>${f[1]}</p></div></details>`).join('');
+
+addEventListener('claude:export',e=>{e.detail.setRows('#rvList',reviews.map(r=>({Name:r.name,Country:r.from,Class:r.type,Stars:r.stars,Review:r.text,Date:new Date(r.at).toLocaleDateString()})))});
+
+drawAbout();drawLessons();fillTxt();drawCal();quote();drawReqs();drawReviews();drawAdmin();show(0);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
